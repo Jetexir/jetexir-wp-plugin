@@ -1,0 +1,55 @@
+@use "utilities/variables" as variables;
+
+#jetexir-first-order-coupon-modal {
+  //z-index: 100100;
+
+  .jetexir-first-order-coupon-body {
+    text-align: center;
+  }
+
+  .jetexir-first-order-coupon-description {
+    margin: 0 0 15px;
+    font-size: 0.875em;
+    line-height: 1.9;
+    color: var(--jetexir-text-color, variables.$text);
+  }
+
+  .jetexir-first-order-coupon-amount {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 1.75em;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--jetexir-primary-color, variables.$primary);
+  }
+
+  .jetexir-first-order-coupon-code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    border: 1.5px dashed color-mix(in srgb, var(--jetexir-primary-color, #{"#873eff"}) 45%, transparent);
+    border-radius: var(--jetexir-element-border-radius, 0);
+    background: color-mix(in srgb, var(--jetexir-primary-color, #{"#873eff"}) 7%, #fff);
+
+    .jetexir-first-order-coupon-code-text {
+      font-family: inherit;
+      font-size: 1.05em;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--jetexir-text-color, variables.$text);
+      background-color: transparent;
+      padding: 0;
+    }
+
+    .jetexir-first-order-coupon-copy {
+      flex-shrink: 0;
+    }
+  }
+
+  .jetexir-first-order-coupon-apply {
+    width: 100%;
+  }
+}
