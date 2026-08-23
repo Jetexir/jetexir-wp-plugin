@@ -642,7 +642,7 @@ class HTML {
   }
 
   public static function endinlineelements( $data ): string {
-    return '</div></div>'; // fieldset
+    return '</div>' . ( ! empty( $data['desc'] ) ? '<div class="' . self::prefix . 'description">' . wp_kses_post( $data['desc'] ) . '</div>' : '' ) . '</div>'; // fieldset
   }
 
   public static function startrepeatable( $data ): string {
