@@ -154,6 +154,9 @@ class FlyCart extends Addon implements AddonInterface {
         if ( $this->getSetting( 'fly_cart_subtotal', true ) ) {
           echo '<div class="jetexir-fly-cart-subtotal jetexir-fly-cart-meta jetexir-flex"><span>' . esc_html__( 'Subtotal', 'jetexir' ) . '</span>' . wp_kses_post( $cart->get_cart_subtotal() ) . '</div>';
         }
+        if ( $this->getSetting( 'fly_cart_discount', true ) && $cart->get_applied_coupons() ) {
+          echo '<div class="jetexir-fly-cart-discount jetexir-fly-cart-meta jetexir-flex"><span>' . esc_html__( 'Discount', 'jetexir' ) . '</span>-' . wp_kses_post( wc_price( $cart->get_discount_total() ) ) . '</div>';
+        }
         if ( $this->getSetting( 'fly_cart_total', true ) ) {
           echo '<div class="jetexir-fly-cart-total jetexir-fly-cart-meta jetexir-flex"><span>' . esc_html__( 'Total', 'jetexir' ) . '</span>' . wp_kses_post( $cart->get_cart_total() ) . '</div>';
         }
@@ -254,7 +257,7 @@ class FlyCart extends Addon implements AddonInterface {
       false, $pluginVersion );
 
     wp_enqueue_script( JETEXIR_PLUGIN_SLUG . '-fly-cart-script',
-      Assets::url( 'js/fly-cart.min.js' ),
+      Assets::url( 'js/fly-cart' . $debugName . '.js' ),
       [ JETEXIR_PLUGIN_SLUG . '-global' ], $pluginVersion, [ 'in_footer' => true ] );
 
     wp_localize_script( JETEXIR_PLUGIN_SLUG . '-fly-cart-script', JETEXIR_PLUGIN_KEYCAP . 'FlyCart', array(
@@ -377,6 +380,15 @@ class FlyCart extends Addon implements AddonInterface {
         'fly_cart_total'                    => array(
           'id'       => 'fly_cart_total',
           'title'    => esc_html__( 'Total', 'jetexir' ),
+          'type'     => 'toggle',
+          'value'    => 1,
+          'default'  => true,
+          'sanitize' => 'bool'
+        ),
+        'fly_cart_discount'                 => array(
+          'id'       => 'fly_cart_discount',
+          'title'    => esc_html__( 'Coupon discount', 'jetexir' ),
+          'desc'     => esc_html__( 'Display the active cart coupon discount amount.', 'jetexir' ),
           'type'     => 'toggle',
           'value'    => 1,
           'default'  => true,
