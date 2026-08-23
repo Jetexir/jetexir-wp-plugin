@@ -1,5 +1,28 @@
 jQuery(document).ready(function ($) {
-  let jetexirFlyCartChanged = false, jetexirFlyCartReloadTimer;
+  let jetexirFlyCartReloadTimer, jetexirPageRefreshing = false;
+
+  // Refresh the underlying cart/checkout page, same as first-order-coupon.js
+  const jetexirCartPageRefresh = function () {
+    const usesBlocks = $('.wp-block-woocommerce-cart, .wp-block-woocommerce-checkout').length > 0;
+
+    jetexirPageRefreshing = true;
+    setTimeout(function () {
+      jetexirPageRefreshing = false;
+    }, 2000);
+
+    if (usesBlocks && window.wp?.data?.dispatch) {
+      // Cart/Checkout blocks: invalidate their data store so they refetch the cart from the Store API
+      ['wc/store/cart', 'wc/store/checkout'].forEach(function (store) {
+        try {
+          window.wp.data.dispatch(store).invalidateResolutionForStore();
+        } catch (e) {}
+      });
+    } else {
+      // Classic cart/checkout shortcodes
+      $(document.body).trigger('update_checkout');
+      $(document.body).trigger('wc_fragment_refresh');
+    }
+  };
 
   const jetexirFlyCartUpdate = function (action = 'reload', productID = 0, itemKey = '', qty = 1) {
     let flyCartModal = $('#jetexir-fly-cart-modal'), flyCartModalBody = flyCartModal.find('.jetexir-modal-body'),
@@ -9,7 +32,6 @@ jQuery(document).ready(function ($) {
     jetexirAjax = true;
 
     flyCartLoader.css('display', '');
-    if (action !== 'reload') jetexirFlyCartChanged = true;
 
     $.post(Jetexir.ajaxUrl, {
       nonce: Jetexir.ajaxNonce,
@@ -25,6 +47,8 @@ jQuery(document).ready(function ($) {
         $('#jetexir-fly-icon-fly-cart').find('.jetexir-fly-icon-count').html(data.data.cart_items_count);
 
         jetexirFlyCartInit();
+
+        jetexirCartPageRefresh();
 
         if (data.data?.redirect && data.data.redirect !== '') window.location.href = data.data.redirect;
       })
@@ -80,15 +104,10 @@ jQuery(document).ready(function ($) {
     });
   }
 
-  window.addEventListener("jetexirModalClose", function (event) {
-    if (jetexirFlyCartChanged && (Jetexir.pageName === 'cart' || Jetexir.pageName === 'checkout')) {
-      window.location.reload(true);
-    }
-    jetexirFlyCartChanged = false;
-  });
-
   //@TODO: Fly cart update, Need optimizing with some use-case
   $(document).on("ajaxComplete", function (event, request, settings) {
+    if (jetexirPageRefreshing) return;
+
     if (!settings?.data.includes('jetexir_fly_cart')) {
       clearTimeout(jetexirFlyCartReloadTimer);
       jetexirFlyCartReloadTimer = setTimeout(function () {
