@@ -3,6 +3,32 @@
 namespace Jetexir\Helper;
 
 class WooCommerce {
+  /**
+   * Whether the customer has at least one processing/completed order.
+   *
+   * @param int $userID
+   * @param string $email
+   *
+   * @return bool
+   */
+  public static function userHasBought( int $userID = 0, string $email = '' ): bool {
+    $args = array(
+      'status' => array( 'wc-processing', 'wc-completed' ),
+      'limit'  => 1,
+      'return' => 'ids',
+    );
+
+    if ( $userID > 0 ) {
+      $args['customer_id'] = $userID;
+    } elseif ( $email ) {
+      $args['billing_email'] = $email;
+    } else {
+      return false;
+    }
+
+    return ! empty( wc_get_orders( $args ) );
+  }
+
   public static function isComingSoon(): bool {
     return wc_string_to_bool( get_option( 'woocommerce_coming_soon' ) );
   }
