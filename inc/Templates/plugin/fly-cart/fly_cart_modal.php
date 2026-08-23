@@ -1,7 +1,6 @@
 <?php
 
 use Jetexir\Helper\WooCommerce;
-use Jetexir\Settings\Settings;
 
 defined( 'ABSPATH' ) or die();
 ?>
@@ -11,8 +10,7 @@ defined( 'ABSPATH' ) or die();
   <div class="jetexir-modal-dialog">
     <div class="jetexir-modal-content">
       <div class="jetexir-modal-header">
-                        <span class="jetexir-modal-title"
-                              id="flyCartModalLabel"><?php esc_html_e( 'Cart', 'jetexir' ) ?></span>
+        <span class="jetexir-modal-title" id="flyCartModalLabel"><?php esc_html_e( 'Cart', 'jetexir' ) ?></span>
         <button type="button" class="jetexir-button jetexir-button-close" data-jetexir-dismiss="modal"
                 aria-label="<?php esc_html_e( 'Close', 'jetexir' ) ?>"></button>
       </div>
@@ -29,21 +27,21 @@ defined( 'ABSPATH' ) or die();
       </div>
 
       <?php
-      $cart     = Settings::get( 'fly_cart_cart_button_enable', true ) && ! WooCommerce::isCart();
-      $checkout = Settings::get( 'fly_cart_checkout_button_enable', true ) && ! WooCommerce::isCheckout();
+      $showCartButton     = ! empty( $args['cart_button_enable'] ) && ! WooCommerce::isCart();
+      $showCheckoutButton = ! empty( $args['checkout_button_enable'] ) && ! WooCommerce::isCheckout();
 
-      if ( $cart || $checkout ) {
+      if ( $showCartButton || $showCheckoutButton ) {
         echo '<div class="jetexir-modal-footer">';
 
-        if ( $cart ) {
-          echo '<a href="' . esc_url( wc_get_cart_url() ) . '" type="button" class="jetexir-button jetexir-button-secondary">' .
-               esc_html( Settings::get( 'fly_cart_cart_button', esc_html__( 'Cart', 'jetexir' ) ) )
+        if ( $showCartButton ) {
+          echo '<a href="' . esc_url( wc_get_cart_url() ) . '" class="jetexir-button jetexir-button-secondary">' .
+               esc_html( $args['cart_button_title'] ?? '' )
                . '</a>';
         }
 
-        if ( $checkout ) {
-          echo '<a href="' . esc_url( wc_get_checkout_url() ) . '" type="button" class="jetexir-button jetexir-button-primary">' .
-               esc_html( Settings::get( 'fly_cart_checkout_button', esc_html__( 'Checkout', 'jetexir' ) ) )
+        if ( $showCheckoutButton ) {
+          echo '<a href="' . esc_url( wc_get_checkout_url() ) . '" class="jetexir-button jetexir-button-primary">' .
+               esc_html( $args['checkout_button_title'] ?? '' )
                . '</a>';
         }
 

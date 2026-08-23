@@ -169,7 +169,12 @@ class FlyCart extends Addon implements AddonInterface {
   }
 
   public function printCart(): void {
-    Templates::load( Templates::getPath( 'fly-cart/fly_cart_modal.php' ) );
+    Templates::load( Templates::getPath( 'fly-cart/fly_cart_modal.php' ), array(
+      'cart_button_enable'     => (bool) $this->getSetting( 'fly_cart_cart_button_enable', true ),
+      'cart_button_title'      => (string) $this->getSetting( 'fly_cart_cart_button', esc_html__( 'Cart', 'jetexir' ) ),
+      'checkout_button_enable' => (bool) $this->getSetting( 'fly_cart_checkout_button_enable', true ),
+      'checkout_button_title'  => (string) $this->getSetting( 'fly_cart_checkout_button', esc_html__( 'Checkout', 'jetexir' ) ),
+    ) );
   }
 
   public function addFlyIcon( $icons ) {
