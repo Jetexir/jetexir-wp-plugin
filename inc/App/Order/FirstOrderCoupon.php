@@ -5,8 +5,7 @@ namespace Jetexir\App\Order;
 defined( 'ABSPATH' ) || exit;
 
 use Jetexir\Addons\Addon;
-use Jetexir\Helper\{Assets, Nonce, Param, Templates, UserMeta};
-use Jetexir\Helper\WooCommerce;
+use Jetexir\Helper\{Assets, Nonce, Param, Templates, UserMeta, WooCommerce};
 use Jetexir\Interfaces\AddonInterface;
 use WC_Coupon;
 
@@ -264,16 +263,17 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
    */
   public function couponField( $couponID, $coupon ): void {
     woocommerce_wp_checkbox( array(
-      'id'          => self::META_KEY,
-      'label'       => esc_html__( 'First order discount', 'jetexir' ),
-      'description' => esc_html__( 'Only for customers without any processing/completed order.', 'jetexir' ),
-      'desc_tip'    => true,
-      'cbvalue'     => 1,
+      'id'              => self::META_KEY,
+      'label'           => esc_html__( 'First order discount', 'jetexir' ),
+      'description'     => esc_html__( 'Only for customers without any processing/completed order.', 'jetexir' ),
+      'desc_tip'        => true,
+      'checked_value'   => 1,
+      'unchecked_value' => 0,
     ) );
   }
 
   /**
-   * Save the first order discount coupon meta data.
+   * Save the first order discount coupon metadata.
    *
    * Hooked to the `woocommerce_coupon_options_save` action.
    *
@@ -496,11 +496,34 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
       'desc'         => esc_html__( 'First order discount coupon', 'jetexir' ),
       'settings_key' => $this->addonID,
       'settings'     => array(
-        'first_order_coupon_start_grid' => array(
+        'first_order_discount_start_grid' => array(
+          'title' => esc_html__( 'First order discount', 'jetexir' ),
+          'type'  => 'startgrid',
+        ),
+        'first_order_discount_notice'     => array(
+          'id'      => 'first_order_discount_notice',
+          'notices' => array(
+            array(
+              'message' => sprintf(
+              /* translators: %s: WooCommerce coupons admin URL */
+                wp_kses( __( 'To mark a coupon as a first-order discount, edit it under <a href="%s">WooCommerce &rarr; Marketing &rarr; Coupons</a> and enable the "First order discount" option in the Usage restriction tab.', 'jetexir' ), [
+                  'a' => [ 'href' => [] ],
+                ] ),
+                esc_url( admin_url( 'edit.php?post_type=shop_coupon' ) )
+              ),
+              'type'    => 'info',
+            )
+          ),
+          'type'    => 'notice',
+        ),
+        'first_order_discount_end_grid'   => array(
+          'type' => 'endgrid',
+        ),
+        'first_order_coupon_start_grid'   => array(
           'title' => esc_html__( 'Coupon offer sheet', 'jetexir' ),
           'type'  => 'startgrid',
         ),
-        'offer_sheet'                   => array(
+        'offer_sheet'                     => array(
           'id'       => 'offer_sheet',
           'title'    => esc_html__( 'Offer sheet', 'jetexir' ),
           'desc'     => esc_html__( 'Show the first-order discount offer sheet to eligible customers.', 'jetexir' ),
@@ -509,7 +532,7 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
           'default'  => false,
           'sanitize' => 'bool'
         ),
-        'modal_title'                   => array(
+        'modal_title'                     => array(
           'id'          => 'modal_title',
           'title'       => esc_html__( 'Title', 'jetexir' ),
           'desc'        => esc_html__( 'Coupon offer modal title.', 'jetexir' ),
@@ -518,7 +541,7 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
           'placeholder' => esc_html__( 'Discount on your first order', 'jetexir' ),
           'sanitize'    => 'text'
         ),
-        'modal_description'             => array(
+        'modal_description'               => array(
           'id'          => 'modal_description',
           'title'       => esc_html__( 'Description', 'jetexir' ),
           'desc'        => esc_html__( 'Description text displayed above the coupon code.', 'jetexir' ),
@@ -527,7 +550,7 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
           'placeholder' => esc_html__( 'Use the discount code below for your first order.', 'jetexir' ),
           'sanitize'    => 'text'
         ),
-        'display_pages'                 => array(
+        'display_pages'                   => array(
           'id'        => 'display_pages',
           'title'     => esc_html__( 'Display on pages', 'jetexir' ),
           'desc'      => esc_html__( 'Choose where to display the coupon offer sheet.', 'jetexir' ),
@@ -540,7 +563,7 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
           'default'   => [ 'checkout' ],
           'sanitize'  => 'array'
         ),
-        'first_order_coupon_end_grid'   => array(
+        'first_order_coupon_end_grid'     => array(
           'type' => 'endgrid',
         ),
       )
