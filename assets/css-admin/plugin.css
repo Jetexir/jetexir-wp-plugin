@@ -1689,8 +1689,10 @@ body.rtl.jetexir-notices .jetexir-notice {
   -moz-appearance: textfield;
   appearance: textfield;
 }
-.jetexir-wrap .jetexir-fields-wrap :is(.jetexir-inline-elements-group, .jetexir-radio-group, .jetexir-checkbox-group) legend {
-  margin-bottom: 1em;
+.jetexir-wrap .jetexir-fields-wrap :is(.jetexir-inline-elements-group, .jetexir-radio-group, .jetexir-checkbox-group) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .jetexir-wrap .jetexir-fields-wrap :is(.jetexir-inline-elements-group, .jetexir-radio-group, .jetexir-checkbox-group) :is(.jetexir-inline-elements-group-options, .jetexir-radio-group-options, .jetexir-checkbox-group-options) {
   display: flex;

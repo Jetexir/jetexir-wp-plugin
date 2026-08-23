@@ -101,8 +101,12 @@
     }
 
     :is( .jetexir-inline-elements-group, .jetexir-radio-group, .jetexir-checkbox-group) {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
       legend {
-        margin-bottom: 1em;
+        //margin-bottom: 1em;
       }
 
       :is(.jetexir-inline-elements-group-options, .jetexir-radio-group-options, .jetexir-checkbox-group-options) {
