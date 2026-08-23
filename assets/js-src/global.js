@@ -34,6 +34,8 @@ jQuery(document).ready(function ($) {
     }
   }
 
+  window.jetexirToggleModal = jetexirToggleModal;
+
   $('[data-jetexir-toggle="modal"]').on('click', function () {
     let $this = $(this), modalTarget = $this.data('jetexir-target');
 
