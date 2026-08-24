@@ -1,0 +1,676 @@
+/**
+ * Jetexir - Variation Image Swatches addon
+ * Front-end styles for the variation swatches widget (handle: jetexir-swatches).
+ *
+ * Class template: jetexir-vis-<class-name> (dash-separated sections).
+ */
+
+@use "utilities/variables" as variables;
+
+$summary-border: rgba(127, 127, 127, .22);
+$summary-bg: rgba(127, 127, 127, .045);
+$summary-divider: rgba(127, 127, 127, .16);
+$control-border: rgba(127, 127, 127, .28);
+$control-hover-bg: rgba(127, 127, 127, .07);
+$control-active-bg: rgba(127, 127, 127, .14);
+$surface-color: #1f1f1f;
+
+.jetexir-vis-widget {
+  --jetexir-vis-gap: 10px;
+
+  font: inherit;
+  width: 100%;
+  color: inherit;
+  margin: 1em 0;
+
+  // Selection summary box
+  .jetexir-vis-summary {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border: 1px solid $summary-border;
+    border-radius: 14px;
+    background: $summary-bg;
+    font: inherit;
+    color: inherit;
+    transition: all .2s ease;
+
+    &-chosen {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    &-label {
+      white-space: nowrap;
+      opacity: .66;
+    }
+
+    &-value {
+      overflow-wrap: anywhere;
+      font-weight: 650;
+    }
+
+    &-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px 14px;
+      flex-wrap: wrap;
+    }
+
+    &-price .price {
+      margin: 0 !important;
+      font: inherit !important;
+      color: inherit !important;
+    }
+
+    &-stock {
+      font-size: .92em;
+      opacity: .82;
+    }
+
+    // Layout variants (explicit element classes inside modifiers:
+    // nested "& &-element" would double-prefix under the widget wrapper)
+    &-stacked {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+
+      .jetexir-vis-summary-chosen {
+        width: 100%;
+      }
+
+      .jetexir-vis-summary-meta {
+        width: 100%;
+        padding-top: 10px;
+        border-top: 1px solid $summary-divider;
+      }
+    }
+
+    &-stats {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, .8fr);
+      align-items: stretch;
+
+      .jetexir-vis-summary-chosen,
+      .jetexir-vis-summary-price,
+      .jetexir-vis-summary-stock {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .jetexir-vis-summary-meta {
+        display: contents;
+      }
+
+      .jetexir-vis-summary-price,
+      .jetexir-vis-summary-stock {
+        padding-inline-start: 14px;
+        border-inline-start: 1px solid $summary-divider;
+      }
+    }
+
+    &-pill {
+      display: inline-flex;
+      width: auto;
+      max-width: 100%;
+      margin-inline-start: 0;
+      padding: 9px 14px;
+      border-radius: 999px;
+
+      .jetexir-vis-summary-label {
+        display: none;
+      }
+
+      .jetexir-vis-summary-meta {
+        gap: 8px;
+      }
+    }
+
+    &-highlight {
+      overflow: hidden;
+      border-width: 1px;
+      padding-inline-start: 20px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: 5px;
+        background: currentColor;
+        opacity: .8;
+      }
+
+      .jetexir-vis-summary-chosen {
+        flex: 1 1 220px;
+      }
+
+      .jetexir-vis-summary-value {
+        font-weight: 750;
+      }
+    }
+  }
+
+  .jetexir-vis-editor-preview-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 5px 9px;
+    border: 1px dashed rgba(127, 127, 127, .3);
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1.4;
+    opacity: .65;
+  }
+
+  // Attribute groups & option cards
+  .jetexir-vis-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .jetexir-vis-group-title {
+    display: block;
+    margin: 0 0 9px;
+    font: inherit;
+    font-weight: 650;
+    color: inherit;
+  }
+
+  .jetexir-vis-options {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: var(--jetexir-vis-gap);
+  }
+
+  .jetexir-vis-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    max-width: 100%;
+    min-width: 74px;
+    padding: 8px 11px;
+    overflow: hidden;
+    border: 1px solid $control-border;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.3;
+    text-align: start;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, transform .18s ease;
+
+    &:hover {
+      border-color: currentColor;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    &.jetexir-vis-active {
+      border-color: currentColor;
+      box-shadow: 0 0 0 1px currentColor;
+    }
+
+    &.jetexir-vis-disabled {
+      cursor: not-allowed;
+      filter: grayscale(.35);
+      opacity: .34;
+      transform: none;
+    }
+
+    .jetexir-vis-option-image {
+      display: block;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      object-fit: cover;
+      transition: inherit;
+
+      &.jetexir-vis-option-demo {
+        background: var(--jetexir-vis-demo-color, #ddd);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+      }
+    }
+
+    .jetexir-vis-option-label {
+      display: block;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .jetexir-vis-no-product {
+    padding: 12px 14px;
+    border: 1px dashed rgba(127, 127, 127, .35);
+    border-radius: 10px;
+    font: inherit;
+    color: inherit;
+    opacity: .8;
+  }
+
+  // Quantity + Add to cart
+  .jetexir-vis-cart {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+    font: inherit;
+    color: inherit;
+
+    &.jetexir-vis-sold-individually .jetexir-vis-quantity {
+      display: none !important;
+    }
+
+    .jetexir-vis-cart-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      min-height: 48px;
+      padding: 11px 20px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: $surface-color;
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      line-height: 1.25;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: transform .18s ease, opacity .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: .42;
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    .jetexir-vis-quantity {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      min-width: 116px;
+      min-height: 48px;
+      overflow: hidden;
+      border: 1px solid $control-border;
+      border-radius: 12px;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      transition: all .18s ease;
+
+      .jetexir-vis-quantity-button {
+        display: inline-flex;
+        align-self: stretch;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        padding: 0 8px;
+        border: 0;
+        background: $control-hover-bg;
+        color: inherit;
+        font: inherit;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        transition: all .18s ease;
+
+        &:hover {
+          background: $control-active-bg;
+        }
+
+        &:disabled {
+          cursor: not-allowed;
+          opacity: .35;
+        }
+      }
+
+      .jetexir-vis-quantity-input {
+        width: 48px;
+        min-width: 0;
+        padding: 0 4px;
+        border: 0 !important;
+        outline: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: inherit !important;
+        font: inherit !important;
+        line-height: 1 !important;
+        text-align: center;
+        -moz-appearance: textfield;
+        appearance: textfield;
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+          margin: 0;
+          -webkit-appearance: none;
+        }
+      }
+    }
+
+    // Cart layouts
+    &.jetexir-vis-cart-row {
+      flex-direction: row;
+    }
+
+    &.jetexir-vis-cart-stacked {
+      flex-direction: column;
+
+      .jetexir-vis-cart-button {
+        width: 100%;
+      }
+    }
+
+    &.jetexir-vis-cart-split {
+      display: grid;
+      grid-template-columns: minmax(110px, .42fr) minmax(0, 1.58fr);
+    }
+
+    &.jetexir-vis-cart-compact {
+      display: inline-flex;
+      gap: 4px;
+      width: auto;
+      max-width: 100%;
+      padding: 4px;
+      border: 1px solid rgba(127, 127, 127, .24);
+      border-radius: 999px;
+
+      .jetexir-vis-quantity {
+        background: transparent;
+        border: 0;
+      }
+
+      .jetexir-vis-cart-button {
+        padding-inline: 18px;
+        border-radius: 999px;
+      }
+    }
+
+    &.jetexir-vis-cart-full {
+      display: grid;
+      grid-template-columns: 1fr;
+
+      .jetexir-vis-quantity {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .jetexir-vis-cart-button {
+        width: 100%;
+      }
+    }
+  }
+
+  // Quantity style variants
+  &.jetexir-vis-qty-style-pill {
+    .jetexir-vis-quantity {
+      border-radius: 999px;
+    }
+
+    .jetexir-vis-quantity-button:first-child {
+      border-radius: 999px 0 0 999px;
+    }
+
+    .jetexir-vis-quantity-button:last-child {
+      border-radius: 0 999px 999px 0;
+    }
+  }
+
+  &.jetexir-vis-qty-style-minimal {
+    .jetexir-vis-quantity {
+      gap: 4px;
+      overflow: visible;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .jetexir-vis-quantity-button {
+      align-self: auto;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border: 1px solid rgba(127, 127, 127, .24);
+      border-radius: 9px;
+      background: transparent;
+    }
+  }
+}
+
+// Hidden shell around the synced native variations form
+.jetexir-vis-native-form-shell,
+form.variations_form.jetexir-vis-hide-native-cart-ui .woocommerce-variation-add-to-cart {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+form.variations_form.jetexir-vis-hide-native-cart-ui .woocommerce-variation-add-to-cart {
+  pointer-events: none !important;
+}
+
+form.variations_form.jetexir-vis-hide-native-selects table.variations {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Option card layouts (modifier classes on the widget root)
+.jetexir-vis-layout-horizontal .jetexir-vis-option {
+  flex-direction: row;
+}
+
+.jetexir-vis-layout-vertical {
+  .jetexir-vis-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+
+  .jetexir-vis-option {
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+
+    .jetexir-vis-option-image {
+      flex-basis: 64px;
+      width: 64px;
+      height: 64px;
+    }
+  }
+}
+
+.jetexir-vis-layout-circle {
+  .jetexir-vis-option {
+    min-width: 72px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5px;
+    overflow: visible;
+    border-color: transparent;
+    background: transparent;
+    text-align: center;
+
+    &:hover,
+    &.jetexir-vis-active {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .jetexir-vis-option-image {
+      flex-basis: 58px;
+      width: 58px;
+      height: 58px;
+      padding: 2px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(127, 127, 127, .25);
+    }
+
+    &.jetexir-vis-active .jetexir-vis-option-image {
+      box-shadow: 0 0 0 2px currentColor;
+    }
+
+    .jetexir-vis-option-label {
+      font-size: .88em;
+    }
+  }
+}
+
+.jetexir-vis-layout-pill .jetexir-vis-option {
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  .jetexir-vis-option-image {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+}
+
+.jetexir-vis-layout-tile {
+  .jetexir-vis-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+
+  .jetexir-vis-option {
+    width: 100%;
+    min-width: 0;
+    min-height: 120px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 8px;
+    text-align: center;
+
+    .jetexir-vis-option-image {
+      flex: 0 0 90px;
+      width: 100%;
+      height: 90px;
+      border-radius: 8px;
+    }
+
+    .jetexir-vis-option-label {
+      width: 100%;
+      padding: 3px 2px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .jetexir-vis-widget {
+    .jetexir-vis-cart-row,
+    .jetexir-vis-cart-split {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .jetexir-vis-cart-compact {
+      display: flex;
+      width: 100%;
+      border-radius: 16px;
+
+      .jetexir-vis-cart-button {
+        flex: 1 1 auto;
+      }
+    }
+
+    .jetexir-vis-cart-button {
+      width: 100%;
+    }
+
+    .jetexir-vis-summary {
+      align-items: flex-start;
+
+      &-meta {
+        width: 100%;
+      }
+
+      &-pill {
+        display: flex;
+        width: 100%;
+        border-radius: 18px;
+      }
+
+      &-stats {
+        grid-template-columns: 1fr;
+
+        .jetexir-vis-summary-meta {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .jetexir-vis-summary-price,
+        .jetexir-vis-summary-stock {
+          padding-inline-start: 0;
+          padding-top: 8px;
+          border-inline-start: 0;
+        }
+      }
+    }
+
+    .jetexir-vis-option {
+      min-width: 0;
+    }
+  }
+
+  .jetexir-vis-layout-vertical .jetexir-vis-options,
+  .jetexir-vis-layout-tile .jetexir-vis-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

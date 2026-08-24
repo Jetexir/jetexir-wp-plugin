@@ -24,6 +24,8 @@
     "jetexir-fly-cart-compressed-css": "sass --watch assets/scss/fly-cart.scss:assets/css/fly-cart.min.css --style compressed",
     "jetexir-first-order-coupon-css": "sass --watch assets/scss/first-order-coupon.scss:assets/css/first-order-coupon.css",
     "jetexir-first-order-coupon-compressed-css": "sass --watch assets/scss/first-order-coupon.scss:assets/css/first-order-coupon.min.css --style compressed",
+    "jetexir-variation-image-swatches-css": "sass --watch assets/scss/variation-image-swatches.scss:assets/css/variation-image-swatches.css",
+    "jetexir-variation-image-swatches-compressed-css": "sass --watch assets/scss/variation-image-swatches.scss:assets/css/variation-image-swatches.min.css --style compressed",
     "jetexir-announcement-bar-css": "sass --watch assets/scss/announcement-bar.scss:assets/css/announcement-bar.css",
     "jetexir-announcement-bar-compressed-css": "sass --watch assets/scss/announcement-bar.scss:assets/css/announcement-bar.min.css --style compressed",
     "jetexir-owl-carousel-css": "sass --watch assets/scss/owl-carousel.scss:assets/css/owl-carousel.css",
