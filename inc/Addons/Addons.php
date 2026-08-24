@@ -143,7 +143,7 @@ class Addons {
               self_admin_url( 'plugins.php?action=activate&plugin=' . $requirePluginPath ),
               'activate-plugin_' . $requirePluginPath
             );
-            $actionTitle = esc_html__( 'Activate required addon', 'jetexir' );
+            $actionTitle = esc_html__( 'Activate required plugin', 'jetexir' );
 
           } elseif ( isset( $requirePlugin['is_wp_plugin'] ) && $requirePlugin['is_wp_plugin'] ) {
             $pluginSlug = WordPress::pluginPathToSlug( $requirePluginPath );
@@ -152,7 +152,7 @@ class Addons {
               self_admin_url( 'update.php?action=install-plugin&plugin=' . $pluginSlug ),
               'install-plugin_' . $pluginSlug
             );
-            $actionTitle = esc_html__( 'Install required addon', 'jetexir' );
+            $actionTitle = esc_html__( 'Install required plugin', 'jetexir' );
 
           } elseif ( ! empty( $requirePlugin['plugin_link'] ) && Validating::isUrl( $requirePlugin['plugin_link'] ) ) {
             $actionLink  = $requirePlugin['plugin_link'];
