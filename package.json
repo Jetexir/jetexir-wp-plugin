@@ -30,11 +30,15 @@
     "jetexir-announcement-bar-compressed-css": "sass --watch assets/scss/announcement-bar.scss:assets/css/announcement-bar.min.css --style compressed",
     "jetexir-owl-carousel-css": "sass --watch assets/scss/owl-carousel.scss:assets/css/owl-carousel.css",
     "jetexir-owl-carousel-compressed-css": "sass --watch assets/scss/owl-carousel.scss:assets/css/owl-carousel.min.css --style compressed",
-    "jetexir-build-js": "webpack --config webpack.config.js"
+    "jetexir-build-js": "webpack --config webpack.config.js",
+    "jetexir-build": "webpack --config webpack.config.js --no-watch"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
+    "css-loader": "^7.1.4",
+    "css-minimizer-webpack-plugin": "^8.0.0",
     "extract-loader": "^4.0.3",
+    "mini-css-extract-plugin": "^2.10.2",
     "sass": "^1.85.1",
     "sass-loader": "^16.0.5",
     "terser-webpack-plugin": "^5.3.11",

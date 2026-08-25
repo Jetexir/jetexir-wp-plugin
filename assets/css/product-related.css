@@ -1,3 +1,6 @@
+/*!*******************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./assets/scss/product-related.scss ***!
+  \*******************************************************************************************************************************************************/
 :is(.related, .jetexir-related-products) .products .product {
   width: auto !important;
   margin: 0 !important;
@@ -33,5 +36,3 @@
   background-color: var(--jetexir-element-hover-bg-color, rgb(247.35, 247.35, 247.35));
   border-color: var(--jetexir-element-hover-border-color, #E6E2F5);
 }
-
-/*# sourceMappingURL=product-related.css.map */

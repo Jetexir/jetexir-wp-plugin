@@ -1,16 +1,17 @@
+/*!************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./assets/scss/fly-cart.scss ***!
+  \************************************************************************************************************************************************/
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity {
   display: flex;
   border-radius: 3px;
   overflow: hidden;
   background-color: #ededed;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity .quantity {
   width: auto !important;
   min-width: 0 !important;
   margin: 0 !important;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity input, #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity button {
   border: none;
   outline: none;
@@ -20,51 +21,39 @@
   font-size: 0.9em;
   height: 100%;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity input:hover, #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity input:focus, #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity button:hover, #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity button:focus {
   border: none;
   outline: none;
   background-color: transparent;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity input {
   width: 60px;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity button {
   padding: 5px 10px;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity button:hover, #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity button:focus {
   background-color: #e3e3e3;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity .jetexir-fly-cart-item-quantity-value {
   padding: 5px 10px;
   display: inline-block;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-items .jetexir-fly-cart-item .jetexir-fly-cart-item-quantity.jetexir-fly-cart-item-quantity-buttons input {
   width: 40px;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-meta {
   justify-content: space-between;
   font-size: 0.9em;
 }
-
 #jetexir-fly-cart-modal .jetexir-fly-cart-meta > span:nth-child(even) {
   font-weight: 600;
 }
-
 #jetexir-fly-cart-modal .jetexir-modal-footer {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
-
 #jetexir-fly-cart-modal .jetexir-modal-footer > * {
   flex-basis: 50%;
   flex-grow: 0;
 }
-
-/*# sourceMappingURL=fly-cart.css.map */

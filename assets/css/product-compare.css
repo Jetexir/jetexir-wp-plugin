@@ -1,3 +1,6 @@
+/*!*******************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./assets/scss/product-compare.scss ***!
+  \*******************************************************************************************************************************************************/
 .jetexir-product-compare-button {
   display: inline-flex;
   align-items: center;
@@ -83,5 +86,3 @@
   width: auto;
   margin: 0 auto;
 }
-
-/*# sourceMappingURL=product-compare.css.map */

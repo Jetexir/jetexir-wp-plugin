@@ -1,3 +1,6 @@
+/*!****************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./assets/scss/variation-image-swatches.scss ***!
+  \****************************************************************************************************************************************************************/
 /**
  * Jetexir - Variation Image Swatches addon
  * Front-end styles for the variation swatches widget (handle: jetexir-swatches).
@@ -557,5 +560,3 @@ form.variations_form.jetexir-vis-hide-native-selects table.variations {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-/*# sourceMappingURL=variation-image-swatches.css.map */
