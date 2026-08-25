@@ -8,5 +8,6 @@ class Cart {
   public function __construct() {
     new FlyCart();
     new MenuCart();
+    new CartToastNotices();
   }
 }

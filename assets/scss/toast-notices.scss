@@ -1,0 +1,137 @@
+/**
+ * Jetexir - Toast Notices addon
+ * Toastify-based WooCommerce notice toasts.
+ *
+ * Class template: jetexir-toast-<class-name> (dash-separated sections).
+ */
+
+$toast-bg: rgba(17, 24, 39, .96);
+$toast-success: #22c55e;
+$toast-error: #ef4444;
+$toast-info: #3b82f6;
+
+.toastify.jetexir-toast {
+  --jetexir-toast-accent: #{$toast-info};
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: min(390px, calc(100vw - 28px));
+  min-height: 68px;
+  max-width: none;
+  padding: 13px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 16px;
+  background: $toast-bg !important;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .22);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: start;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--jetexir-toast-accent);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: var(--jetexir-toast-accent);
+    animation: jetexir-toast-progress 5.2s linear forwards;
+  }
+
+  [dir='rtl'] &::after {
+    transform-origin: right;
+  }
+
+  [dir='ltr'] &::after {
+    transform-origin: left;
+  }
+
+  &:hover::after {
+    animation-play-state: paused;
+  }
+
+  &-success {
+    --jetexir-toast-accent: #{$toast-success} !important;
+  }
+
+  &-error {
+    --jetexir-toast-accent: #{$toast-error} !important;
+  }
+
+  &-info {
+    --jetexir-toast-accent: #{$toast-info} !important;
+  }
+
+  .toast-close {
+    order: 3;
+    margin: 0;
+    padding: 4px;
+    font-size: 20px;
+    line-height: 1;
+    color: #fff;
+    opacity: .55;
+    transition: .2s ease;
+
+    &:hover {
+      transform: rotate(90deg);
+      opacity: 1;
+    }
+  }
+}
+
+.jetexir-toast-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.jetexir-toast-icon {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .08);
+  color: var(--jetexir-toast-accent);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.jetexir-toast-text {
+  min-width: 0;
+  font-weight: 600;
+}
+
+@keyframes jetexir-toast-progress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+@media (max-width: 480px) {
+  .toastify.jetexir-toast {
+    top: 14px !important;
+    inset-inline: 14px !important;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toastify.jetexir-toast::after {
+    animation: none;
+  }
+}
