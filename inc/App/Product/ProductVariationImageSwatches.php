@@ -1328,7 +1328,7 @@ JS;
   /**
    * Get the addon information.
    *
-   * Requires WooCommerce. When Elementor is active the widget version loads;
+   * When Elementor is active the widget version loads;
    * otherwise the swatches render through WooCommerce hooks on single product pages.
    *
    * @return array Addon title, description, tags, category, icon, requirements, and more info link.
@@ -1344,12 +1344,7 @@ JS;
       'cat'              => 'product',
       'icon'             => $icon,
       'more_info_link'   => '{jetexir_website}/addons/variation-image-swatches',
-      'settings_key'     => $this->addonID,
-      'requires_plugins' => array(
-        'woocommerce/woocommerce.php' => array(
-          'function_check' => 'WC'
-        ),
-      ),
+      'settings_key'     => $this->addonID
     );
   }
 }
