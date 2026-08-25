@@ -1,3 +1,4 @@
+- **requires_plugins**: NEVER list `woocommerce/woocommerce.php` here. WooCommerce is already a hard requirement of Jetexir itself (the plugin header declares `Requires Plugins: woocommerce`) and WordPress verifies it before activation. Only declare extra third-party dependencies beyond WooCommerce/WordPress, e.g. `elementor/elementor.php` => `[ class_check => '\Elementor\Plugin' ]`.
 ---
 name: jetexir-addon-converter
 description: Convert a standalone PHP file with WordPress/WooCommerce hooks into a Jetexir addon (inc/App class extending Addon). Use when asked to "convert this file to a Jetexir addon", "make this a Jetexir addon", or when porting existing hook-based code into the Jetexir plugin structure.
@@ -9,16 +10,16 @@ Port standalone WordPress/WooCommerce hook-based PHP into the Jetexir addon arch
 
 ## Architecture map
 
-| Path | Purpose |
-|---|---|
+| Path | Purpose                                                                                                                                        |
+|---|------------------------------------------------------------------------------------------------------------------------------------------------|
 | `inc/Addons/Addon.php` | Abstract base class. Constructor auto-registers the addon (`jetexir_addons` filter), settings sections, dashboard link, and lifecycle bridges. |
-| `inc/Addons/Addons.php` | Registry + addons page rendering, categories, activation state. |
-| `inc/Interfaces/AddonInterface.php` | Contract: only requires `info(): array`. |
-| `inc/App/<Category>/<Category>.php` | Category loaders — instantiate every addon of that category in the constructor. |
-| `inc/App/<Category>/<Tab><AddonName>.php` | The addon class itself (one file per addon), PascalCase with the tab name prefixed. |
-| `inc/Templates/plugin/<addon-id>/` | Frontend templates loaded via `Templates::load()`. |
-| `assets/js-src/<addon-id>.js`, `assets/scss/<addon-id>.scss` | Asset sources compiled to `assets/js|css/<addon-id>(.min).*`. |
-| `inc/Helper/` | `Nonce`, `Param`, `Sanitizing`, `Validating`, `User`, `Assets`, `Templates`, `Notice`, `WooCommerce`, `WordPress`. |
+| `inc/Addons/Addons.php` | Registry + addons page rendering, categories, activation state.                                                                                |
+| `inc/Interfaces/AddonInterface.php` | Contract: only requires `info(): array`.                                                                                                       |
+| `inc/App/<Category>/<Category>.php` | Category loaders — instantiate every addon of that category in the constructor.                                                                 |
+| `inc/App/<Category>/<Tab><AddonName>.php` | The addon class itself (one file per addon), PascalCase with the tab name prefixed.                                                            |
+| `inc/Templates/plugin/<addon-id>/` | Frontend templates loaded via `Templates::load()`.                                                                                             |
+| `assets/js-src/<addon-id>.js`, `assets/scss/<addon-id>.scss` | Asset sources compiled to `assets/js                                                                                                           |css/<addon-id>(.min).*`. |
+| `inc/Helper/` | `Nonce`, `Param`, `Sanitizing`, `Validating`, `User`, `Assets`, `Templates`, `Notice`, `WooCommerce`, `WordPress`.                             |
 
 ## Lifecycle methods (all optional except `info()`)
 
@@ -108,11 +109,12 @@ class OrderMyFeature extends Addon implements AddonInterface {
 
 Rules:
 - **File & class name**: `<Tab><AddonName>` in PascalCase — the tab name is always the first word (e.g., `ProductVariationImageSwatches`, `CartFlyCart`, `OrderFirstOrderCoupon`). If the addon name already starts with the tab word, keep it only once (`Order` + Order Status → `OrderOrderStatus` is wrong; use `OrderStatus`).
+- **No WooCommerce/WC/Woo words in names**: Jetexir IS a WooCommerce plugin - never use `WooCommerce`, `Woo`, or `WC in the addon name, class, file, `addonID`, title, or slug. Name the feature itself: a notices-to-toast addon is CartToastNotices / addonID toast-notices, NOT CartWcToast / wc-toast. Same applies to helper classes and asset handles derived from them.
 - `$addonID`: lowercase kebab-case, unique, used as settings option group and prefix everywhere (`internal_addon_<id>`).
 - `$currentTab` must be an existing admin tab/category: `recommended`, `product`, `cart`, `checkout`, `order`, `marketing`, `payments`, `merchandising`, `shipping`, `customizations`, `conversion`, `seo`, `utility`.
 - `info()['cat']` uses the same keys. Unknown cats fall back to "Other".
 - `more_info_link` MUST use the `{jetexir_website}` placeholder (auto-replaced by the `JETEXIR_WEBSITE` constant) — never hardcode domains.
-- `icon`: self-contained inline `<svg>` (24x24 viewBox, `stroke="#873eff"`, minimal paths — see existing addons). Optional extras: `force_enable => true` (always-on), `requires_plugins => [ 'path/plugin.php' => [ 'function_check' => '...' ] ]`, `menu_title`, `has_page`.
+- `icon`: self-contained inline `<svg>` (24x24 viewBox, `stroke="#873eff"`, minimal paths - see existing addons). Optional extras: `force_enable => true` (always-on), `requires_plugins` (extra dependencies only - never WooCommerce), `menu_title`, `has_page`.
 
 ### 3. Register the addon
 
@@ -296,7 +298,34 @@ public function addSectionSettings( $sections ): array {
   - Prefer nesting with `&-element` / `&-modifier` over descendant repetition; only nest descendants when the DOM relationship is required.
   - Extract repeated values (colors, gaps, radii) into SCSS variables or CSS custom properties on the root block.
   - Keep media queries nested inside their blocks (`@media (...) { & { ... } }`) rather than duplicating full selector chains.
-- Build both: `npx webpack --config webpack.config.js --no-watch` (emits `assets/js/<name>[.min].js`) and `npx sass --no-source-map [--style=compressed] src dest` (emits `assets/css/<name>[.min].css`). Add matching npm scripts to `package.json` when introducing new files.
+- **RTL / LTR direction (mandatory):** never hardcode document direction (`direction: rtl` or `direction: ltr` on a layout root) - the page direction comes from the `<html dir="...">` attribute and addons must follow it:
+  - Use CSS **logical properties** everywhere: `margin-inline-*`, `padding-inline-*`, `inset-inline-*`, `border-inline-start/end`, `text-align: start/end`, `transform-origin: inline-end`. They flip automatically with the document direction.
+  - If a rule truly needs a per-direction override, scope it to the html attribute instead of hardcoding:
+    ```scss
+    .jetexir-vis-toast {
+      // inherits direction from <html>; no direction property here
+      text-align: start;
+    }
+
+    [dir='rtl'] .jetexir-vis-toast-progress { transform-origin: right; }
+    [dir='ltr'] .jetexir-vis-toast-progress { transform-origin: left; }
+    ```
+    Or nested under the root block: `[dir='rtl'] & { ... }`.
+  - JS-created markup must not set a `dir`/`direction` either - appended elements inherit the document direction automatically.
+  - Narrow exception: numeric inputs that must always read left-to-right (quantity steppers) may set `direction: ltr` deliberately, with a short comment explaining why.- **Remote libraries - vendor them locally (mandatory, never hotlink a CDN at runtime):**
+  - Download third-party JS to `' + 'assets/js-lib/' + $bt + '<lib>.min.js' + $bt + '` and CSS to `' + 'assets/css-lib/' + $bt + '<lib>.min.css' + $bt + '` (create the dirs when missing). Keep the library own file name and its minified build; pin ONE exact version and record it in the addon (a class const like `TOASTIFY_VERSION = ' + $bt + '1.12.0' + $bt + '` works well) - use that const as the wp_enqueue version.
+    ```bash
+    # example: Toastify from jsDelivr
+    https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js  -> assets/js-lib/toastify.min.js
+    https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css -> assets/css-lib/toastify.min.css
+    ```
+  - Enqueue from the vendored copies - never from `https://cdn.jsdelivr.net` (or any other CDN):
+    ```php
+    wp_enqueue_style( 'jetexir-toastify', Assets::url( 'css-lib/toastify.min.css' ), array(), self::TOASTIFY_VERSION );
+    wp_enqueue_script( 'jetexir-toastify', Assets::url( 'js-lib/toastify.min.js' ), array(), self::TOASTIFY_VERSION, true );
+    ```
+  - Addon assets stay where they were: compiled addon code goes to `assets/js|css/<addon-id>(.min).*`; `js-lib` / `css-lib` hold VENDORED THIRD-PARTY libraries only.
+  - These dirs are outside the build pipeline on purpose: `webpack` scans `assets/js-src` only and the style configs scan `assets/scss` only, so vendored files are copied verbatim by you, never rebuilt.- Build both: `npx webpack --config webpack.config.js --no-watch` (emits `assets/js/<name>[.min].js`) and `npx sass --no-source-map [--style=compressed] src dest` (emits `assets/css/<name>[.min].css`). Add matching npm scripts to `package.json` when introducing new files.
 - Enqueue pattern:
   ```php
   $debugName = JETEXIR_DEBUG_MODE ? '' : '.min';
@@ -310,7 +339,7 @@ public function addSectionSettings( $sections ): array {
 The plugin's source language is **English**. When porting code that contains hardcoded non-English strings (Persian, etc.), translate them to natural English and wire them through i18n:
 
 - **PHP**: wrap every user-facing string in `esc_html__( 'English text', 'jetexir' )` (or `esc_attr__()`, `__()`, `_n()` as appropriate). No raw literals in markup, labels, notices, error messages, aria-labels, or settings defaults/placeholders.
-- **JavaScript**: do NOT hardcode UI text inside js-src files. Pass translated labels from PHP via `wp_localize_script` into the addon's localized object and read them in JS:
+- **JavaScript**: do NOT hardcode any user-facing text inside js-src files, English included. Pass every label and default from PHP via `wp_localize_script` into the addon localized object and read them in JS. Mandatory for all strings; reference: https://developer.wordpress.org/reference/functions/wp_localize_script/
   ```php
   wp_localize_script( $handle, 'JetexirMyFeature', array(
     'emptyText'   => esc_html__( 'Nothing selected yet', 'jetexir' ),
@@ -329,10 +358,13 @@ The plugin's source language is **English**. When porting code that contains har
 2. Rebuild assets if any js-src/scss changed.
 3. Confirm the addon appears on the **Jetexir → Addons** page under the right category, activates/deactivates cleanly, and its settings section shows under the mapped tab.
 4. Confirm nothing runs while deactivated (lifecycle gating comes free from the base class — do not bypass it).
-5. Grep the new files for non-English literals — every user-facing string must be English through i18n functions (PHP) or localized data (JS).
+5. Grep the new files for non-English literals - every user-facing string must be English through i18n functions (PHP) or localized data (JS); js-src files must contain ZERO user-facing literals in any language (everything comes from wp_localize_script).
 6. Compile the SCSS and inspect the output: no duplicated selector chains that nesting should have collapsed.
 7. Identifier audit: every CSS class matches `jetexir-<name>-<class>` (dash-separated sections), JS logic lives in a single PascalCase class (`JetexirVis` / `JetexirVariationImageSwatches`) with methods on the instance, the same unique name is used across PHP markup, SCSS, and JS — rename anything off-template or generic that could collide with other addons.
 8. Declaration audit: no `var` in shipped JS; arrays/objects/functions/regex declared with `const`; `let` only where the value is reassigned.
-9. Naming audit: the PHP file and class are `<Tab><AddonName>` in PascalCase (tab name first), and the loader instantiates that exact class name.
+9. Naming audit: the PHP file and class are `<Tab><AddonName>` in PascalCase (tab name first) with NO WooCommerce/Woo/WC words, and the loader instantiates that exact class name.
+13. Vendoring audit: zero CDN/runtime-remote URLs in addon PHP and assets; every third-party library exists under assets/js-lib or assets/css-lib with a pinned version const used as the enqueue version.
+12. Requirements audit: `requires_plugins` never contains woocommerce/woocommerce.php (WordPress already enforces it for Jetexir); only extra third-party dependencies are declared.
+11. Direction audit: no hardcoded document-level `direction: rtl|ltr` on layout roots; logical properties (`margin-inline-*`, `inset-inline-*`, `text-align: start/end`) used for spacing/alignment, and per-direction overrides are scoped via `[dir='rtl']` / `[dir='ltr']`.
 10. Docblock audit: class references inside `@param`/`@return`/`@var`/`@throws` use a leading backslash (`\WP_Post`, `\WC_Product`, `\Exception`) — no namespace-relative names.
 11. Settings audit: every stored option id/name in `addSectionSettings()` is simple snake_case with no addon/tab/jetexir prefix, and matches the key used in `getSetting()`.
