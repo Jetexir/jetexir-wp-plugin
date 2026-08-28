@@ -13,7 +13,7 @@ class WooCommerce {
    */
   public static function userHasBought( int $userID = 0, string $email = '' ): bool {
     $args = array(
-      'status' => array( 'wc-processing', 'wc-completed' ),
+      'status' => array( 'wc-on-hold', 'wc-processing', 'wc-completed' ),
       'limit'  => 1,
       'return' => 'ids',
     );
