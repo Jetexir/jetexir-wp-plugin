@@ -1,0 +1,33 @@
+.jetexir-pex-groups {
+  margin: 1em 0;
+}
+.jetexir-pex-groups .jetexir-pex-group {
+  margin-bottom: 1em;
+}
+.jetexir-pex-groups .jetexir-pex-title {
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+.jetexir-pex-groups .jetexir-pex-field {
+  width: 100%;
+}
+.jetexir-pex-groups .jetexir-pex-field--text {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+.jetexir-pex-groups .jetexir-pex-text-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.jetexir-pex-groups .jetexir-pex-choice {
+  display: block;
+  margin-bottom: 0.25em;
+}
+.jetexir-pex-groups .jetexir-pex-price {
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: #666;
+  white-space: nowrap;
+}

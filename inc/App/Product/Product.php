@@ -18,6 +18,7 @@ class Product {
     new ProductCall();
     new ProductSaleProgressBar();
     new ProductVariationImageSwatches();
+    new ProductExtraFields();
   }
 
   /**
