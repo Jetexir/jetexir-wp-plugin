@@ -1,14 +1,15 @@
-/*!*****************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./assets/scss/toast-notices.scss ***!
-  \*****************************************************************************************************************************************************/
 /**
  * Jetexir - Toast Notices addon
  * Toastify-based WooCommerce notice toasts.
  *
  * Class template: jetexir-toast-<class-name> (dash-separated sections).
  */
+:root {
+  --jetexir-toast-accent: #873eff;
+  --jetexir-toast-radius: 16px;
+}
+
 .toastify.jetexir-toast {
-  --jetexir-toast-accent: #3b82f6;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -18,7 +19,7 @@
   padding: 13px 14px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
+  border-radius: var(--jetexir-toast-radius);
   background: rgba(17, 24, 39, 0.96) !important;
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
   color: #fff;
@@ -28,6 +29,9 @@
   text-align: start;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+.toastify.jetexir-toast .jetexir-toast-icon {
+  border-radius: calc(var(--jetexir-toast-radius) * 0.7);
 }
 .toastify.jetexir-toast::before {
   content: "";
@@ -53,14 +57,43 @@
 .toastify.jetexir-toast:hover::after {
   animation-play-state: paused;
 }
-.toastify.jetexir-toast-success {
-  --jetexir-toast-accent: #22c55e !important;
+.toastify.jetexir-toast.jetexir-toast-style-default.jetexir-toast-success {
+  --jetexir-toast-accent: #22c55e;
 }
-.toastify.jetexir-toast-error {
-  --jetexir-toast-accent: #ef4444 !important;
+.toastify.jetexir-toast.jetexir-toast-style-default.jetexir-toast-error {
+  --jetexir-toast-accent: #ef4444;
 }
-.toastify.jetexir-toast-info {
-  --jetexir-toast-accent: #3b82f6 !important;
+.toastify.jetexir-toast.jetexir-toast-style-default.jetexir-toast-info {
+  --jetexir-toast-accent: #3b82f6;
+}
+.toastify.jetexir-toast.jetexir-toast-style-modern {
+  border-color: transparent;
+  background: var(--jetexir-toast-accent) !important;
+}
+.toastify.jetexir-toast.jetexir-toast-style-modern::before, .toastify.jetexir-toast.jetexir-toast-style-modern::after {
+  display: none;
+}
+.toastify.jetexir-toast.jetexir-toast-style-modern .jetexir-toast-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.toastify.jetexir-toast.jetexir-toast-style-minimal {
+  border-color: var(--jetexir-toast-accent);
+  background: transparent !important;
+  color: var(--jetexir-toast-accent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+}
+.toastify.jetexir-toast.jetexir-toast-style-minimal::before, .toastify.jetexir-toast.jetexir-toast-style-minimal::after {
+  display: none;
+}
+.toastify.jetexir-toast.jetexir-toast-style-minimal .jetexir-toast-icon {
+  background: rgba(135, 62, 255, 0.12);
+}
+.toastify.jetexir-toast.jetexir-toast-style-minimal .toast-close {
+  color: var(--jetexir-toast-accent);
+  opacity: 0.7;
 }
 .toastify.jetexir-toast .toast-close {
   order: 3;
@@ -123,3 +156,5 @@
     animation: none;
   }
 }
+
+/*# sourceMappingURL=cart-toast-notices.css.map */

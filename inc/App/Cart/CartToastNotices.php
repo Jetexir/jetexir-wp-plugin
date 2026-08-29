@@ -72,18 +72,31 @@ class CartToastNotices extends Addon implements AddonInterface {
       Assets::url( 'js-lib/toastify.min.js' ),
       array(), self::TOASTIFY_VERSION, true );
 
-    wp_enqueue_style( 'jetexir-toast',
-      Assets::url( 'css/toast-notices' . $debugName . '.css' ),
+    wp_enqueue_style( 'jetexir-cart-toast-notices',
+      Assets::url( 'css/cart-toast-notices' . $debugName . '.css' ),
       [ 'jetexir-toastify' ], $pluginVersion );
 
-    wp_enqueue_script( 'jetexir-toast',
-      Assets::url( 'js/toast-notices' . $debugName . '.js' ),
+    wp_enqueue_script( 'jetexir-cart-toast-notices',
+      Assets::url( 'js/cart-toast-notices' . $debugName . '.js' ),
       [ 'jetexir-toastify' ], $pluginVersion, true );
 
-    wp_localize_script( 'jetexir-toast', 'JetexirToastNotices', array(
+    wp_localize_script( 'jetexir-cart-toast-notices', 'JetexirToastNotices', array(
       'added'        => esc_html__( 'Added to cart.', 'jetexir' ),
       /* translators: %s: product name. */
       'addedProduct' => esc_html__( '%s added to cart.', 'jetexir' ),
+      'settings'     => array(
+        'position'            => $this->getSetting( 'toast_position', 'bottom-right' ),
+        'duration'            => (int) $this->getSetting( 'toast_duration', 5 ) * 1000,
+        'closeButton'         => (bool) $this->getSetting( 'toast_close_button', true ),
+        'pauseOnHover'        => (bool) $this->getSetting( 'toast_pause_on_hover', true ),
+        'offset'              => (int) $this->getSetting( 'toast_offset', 18 ),
+        'style'               => $this->getSetting( 'toast_style', 'default' ),
+        'accentColor'         => $this->getSetting( 'toast_accent_color', '#873eff' ),
+        'radius'              => (int) $this->getSetting( 'toast_radius', 16 ),
+        'showIcon'            => (bool) $this->getSetting( 'toast_show_icon', true ),
+        'convertWcNotices'    => (bool) $this->getSetting( 'toast_convert_wc_notices', true ),
+        'customAddedText'     => $this->getSetting( 'toast_added_text', '' ),
+      ),
     ) );
   }
 
@@ -110,6 +123,161 @@ class CartToastNotices extends Addon implements AddonInterface {
   }
 
   /**
+   * Register the addon settings under the Cart tab.
+   *
+   * @param array $sections Existing settings sections.
+   *
+   * @return array Modified settings sections.
+   */
+  public function addSectionSettings( $sections ): array {
+    $sections[ $this->currentSection ] = array(
+      'title'        => esc_html__( 'Toast Notices', 'jetexir' ),
+      'desc'         => esc_html__( 'Control how WooCommerce notices and add-to-cart feedback appear as Toastify popups.', 'jetexir' ),
+      'settings_key' => $this->addonID,
+      'settings'     => array(
+        'toast_behavior_start_grid' => array(
+          'title' => esc_html__( 'Behavior', 'jetexir' ),
+          'type'  => 'startGrid',
+        ),
+        'toast_position'            => array(
+          'id'      => 'toast_position',
+          'title'   => esc_html__( 'Position', 'jetexir' ),
+          'desc'    => esc_html__( 'Corner where toasts appear.', 'jetexir' ),
+          'type'    => 'select',
+          'default' => 'bottom-right',
+          'options' => array(
+            'bottom-right' => esc_html__( 'Bottom right', 'jetexir' ),
+            'bottom-left'  => esc_html__( 'Bottom left', 'jetexir' ),
+            'top-right'    => esc_html__( 'Top right', 'jetexir' ),
+            'top-left'     => esc_html__( 'Top left', 'jetexir' ),
+          ),
+          'sanitize' => 'text',
+        ),
+        'toast_duration'            => array(
+          'id'         => 'toast_duration',
+          'title'      => esc_html__( 'Auto dismiss (seconds)', 'jetexir' ),
+          'desc'       => esc_html__( 'Seconds before a toast disappears. Set 0 to keep it until closed.', 'jetexir' ),
+          'type'       => 'number',
+          'default'    => 5,
+          'attributes' => array(
+            'placeholder' => 5,
+            'step'        => 1,
+            'min'         => 0,
+            'max'         => 60,
+          ),
+          'sanitize'   => 'int',
+        ),
+        'toast_close_button'        => array(
+          'id'       => 'toast_close_button',
+          'title'    => esc_html__( 'Show close button', 'jetexir' ),
+          'type'     => 'toggle',
+          'value'    => 1,
+          'default'  => true,
+          'sanitize' => 'bool',
+        ),
+        'toast_pause_on_hover'      => array(
+          'id'       => 'toast_pause_on_hover',
+          'title'    => esc_html__( 'Pause on hover', 'jetexir' ),
+          'type'     => 'toggle',
+          'value'    => 1,
+          'default'  => true,
+          'sanitize' => 'bool',
+        ),
+        'toast_offset'              => array(
+          'id'         => 'toast_offset',
+          'title'      => esc_html__( 'Edge offset', 'jetexir' ),
+          'desc'       => esc_html__( 'Distance in pixels from the screen edge.', 'jetexir' ),
+          'type'       => 'number',
+          'default'    => 18,
+          'attributes' => array(
+            'placeholder' => 18,
+            'step'        => 1,
+            'min'         => 0,
+            'max'         => 120,
+          ),
+          'sanitize'   => 'int',
+        ),
+        'toast_convert_wc_notices'  => array(
+          'id'       => 'toast_convert_wc_notices',
+          'title'    => esc_html__( 'Convert WooCommerce notices', 'jetexir' ),
+          'desc'     => esc_html__( 'Turn default WooCommerce notices into toasts. Disable to keep native notices.', 'jetexir' ),
+          'type'     => 'toggle',
+          'value'    => 1,
+          'default'  => true,
+          'sanitize' => 'bool',
+        ),
+        'toast_behavior_end_grid'   => array(
+          'type' => 'endgrid',
+        ),
+
+        'toast_view_start_grid'     => array(
+          'title' => esc_html__( 'View', 'jetexir' ),
+          'type'  => 'startGrid',
+        ),
+        'toast_style'               => array(
+          'id'      => 'toast_style',
+          'title'   => esc_html__( 'Style', 'jetexir' ),
+          'desc'    => esc_html__( 'Visual preset for the toast box.', 'jetexir' ),
+          'type'    => 'select',
+          'default' => 'default',
+          'options' => array(
+            'default' => esc_html__( 'Default', 'jetexir' ),
+            'colored' => esc_html__( 'Colored (accent bar)', 'jetexir' ),
+            'modern'  => esc_html__( 'Modern (solid accent)', 'jetexir' ),
+            'minimal' => esc_html__( 'Minimal (outline)', 'jetexir' ),
+          ),
+          'sanitize' => 'text',
+        ),
+        'toast_accent_color'        => array(
+          'id'       => 'toast_accent_color',
+          'title'    => esc_html__( 'Accent color', 'jetexir' ),
+          'desc'     => esc_html__( 'Used for the side bar, icon and progress on the colored style.', 'jetexir' ),
+          'type'     => 'wpcolorpicker',
+          'default'  => '#873eff',
+          'sanitize' => 'text',
+        ),
+        'toast_radius'              => array(
+          'id'         => 'toast_radius',
+          'title'      => esc_html__( 'Corner radius', 'jetexir' ),
+          'type'       => 'number',
+          'default'    => 16,
+          'attributes' => array(
+            'placeholder' => 16,
+            'step'        => 1,
+            'min'         => 0,
+            'max'         => 40,
+          ),
+          'sanitize'   => 'int',
+        ),
+        'toast_show_icon'           => array(
+          'id'       => 'toast_show_icon',
+          'title'    => esc_html__( 'Show icon', 'jetexir' ),
+          'type'     => 'toggle',
+          'value'    => 1,
+          'default'  => true,
+          'sanitize' => 'bool',
+        ),
+        'toast_added_text'          => array(
+          'id'         => 'toast_added_text',
+          'title'      => esc_html__( 'Custom added text', 'jetexir' ),
+          'desc'       => esc_html__( 'Override the add-to-cart message. Use %s for the product name. Leave empty for the default.', 'jetexir' ),
+          'type'       => 'text',
+          'default'    => '',
+          'attributes' => array(
+            'placeholder' => esc_html__( '%s added to cart.', 'jetexir' ),
+          ),
+          'sanitize'   => 'text',
+        ),
+        'toast_view_end_grid'       => array(
+          'type' => 'endgrid',
+        ),
+      ),
+    );
+
+    return $sections;
+  }
+
+  /**
    * Get the addon information.
    *
    * No extra plugin dependencies; the Toastify library is vendored locally (js-lib/css-lib) pinned by TOASTIFY_VERSION
@@ -118,17 +286,17 @@ class CartToastNotices extends Addon implements AddonInterface {
    * @return array Addon title, description, tags, category, icon, requirements, and more info link.
    */
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><path stroke-linecap="round" d="M4 5h11l-2.2 8.8a1.5 1.5 0 0 1-1.46 1.14H7.66a1.5 1.5 0 0 1-1.46-1.14L4 5Zm3 15a1.5 1.5 0 1 0 0-.01M16 20a1.5 1.5 0 1 0 0-.01"/><path stroke-linecap="round" d="M6.5 9h8"/></g></svg>';
+    $icon = '<svg width="256px" height="256px" viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#000000" stroke-width="1.44"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M17 4C18.1046 4 19 4.89543 19 6C19 7.10457 18.1046 8 17 8V17C17 17.5523 16.5523 18 16 18H6C5.44772 18 5 17.5523 5 17V8C3.89543 8 3 7.10457 3 6C3 4.89543 3.89543 4 5 4H17ZM16.9999 8.592L20.6585 9.57249C21.573 9.81753 22.1157 10.7575 21.8707 11.6721C21.6257 12.5866 20.6857 13.1293 19.7711 12.8842L19.7368 12.8744L17.7477 20.2978C17.621 20.7709 17.1347 21.0516 16.6616 20.9248L8.23253 18.6663C7.90188 18.5777 7.66519 18.3134 7.59593 18.0008L16 18C16.5523 18 17 17.5523 17 17L16.9999 8.592Z" stroke="#873eff" stroke-linejoin="round"></path> </g></svg>';
 
     return array(
-      'id'               => $this->addonID,
-      'title'            => esc_html__( 'Toast Notices', 'jetexir' ),
-      'desc'             => esc_html__( 'Turn WooCommerce notices into modern Toastify popups with product names in add-to-cart messages.', 'jetexir' ),
-      'tags'             => [ esc_html__( 'Cart', 'jetexir' ), esc_html__( 'Notices', 'jetexir' ) ],
-      'cat'              => 'cart',
-      'icon'             => $icon,
-      'more_info_link'   => '{jetexir_website}/addons/toast-notices',
-      'settings_key'     => $this->addonID,
+      'id'             => $this->addonID,
+      'title'          => esc_html__( 'Toast Notices', 'jetexir' ),
+      'desc'           => esc_html__( 'Turn WooCommerce notices into modern Toastify popups with product names in add-to-cart messages.', 'jetexir' ),
+      'tags'           => [ esc_html__( 'Cart', 'jetexir' ), esc_html__( 'Notices', 'jetexir' ) ],
+      'cat'            => 'cart',
+      'icon'           => $icon,
+      'more_info_link' => '{jetexir_website}/addons/toast-notices',
+      'settings_key'   => $this->addonID,
     );
   }
 }

@@ -6,13 +6,13 @@
  */
 
 $toast-bg: rgba(17, 24, 39, .96);
-$toast-success: #22c55e;
-$toast-error: #ef4444;
-$toast-info: #3b82f6;
+
+:root {
+  --jetexir-toast-accent: #873eff;
+  --jetexir-toast-radius: 16px;
+}
 
 .toastify.jetexir-toast {
-  --jetexir-toast-accent: #{$toast-info};
-
   display: flex;
   align-items: center;
   gap: 11px;
@@ -22,7 +22,7 @@ $toast-info: #3b82f6;
   padding: 13px 14px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 16px;
+  border-radius: var(--jetexir-toast-radius);
   background: $toast-bg !important;
   box-shadow: 0 18px 55px rgba(0, 0, 0, .22);
   color: #fff;
@@ -32,6 +32,10 @@ $toast-info: #3b82f6;
   text-align: start;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+
+  .jetexir-toast-icon {
+    border-radius: calc(var(--jetexir-toast-radius) * .7);
+  }
 
   &::before {
     content: '';
@@ -62,16 +66,60 @@ $toast-info: #3b82f6;
     animation-play-state: paused;
   }
 
-  &-success {
-    --jetexir-toast-accent: #{$toast-success} !important;
+  // Default style uses WooCommerce's native semantic notice colors
+  // (success / error / info) and ignores the accent color option.
+  &.jetexir-toast-style-default {
+    &.jetexir-toast-success {
+      --jetexir-toast-accent: #22c55e;
+    }
+
+    &.jetexir-toast-error {
+      --jetexir-toast-accent: #ef4444;
+    }
+
+    &.jetexir-toast-info {
+      --jetexir-toast-accent: #3b82f6;
+    }
   }
 
-  &-error {
-    --jetexir-toast-accent: #{$toast-error} !important;
+  // Modern: solid accent background, no side bar, white text.
+  &.jetexir-toast-style-modern {
+    border-color: transparent;
+    background: var(--jetexir-toast-accent) !important;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    .jetexir-toast-icon {
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+    }
   }
 
-  &-info {
-    --jetexir-toast-accent: #{$toast-info} !important;
+  // Minimal: transparent background, accent outline, accent text.
+  &.jetexir-toast-style-minimal {
+    border-color: var(--jetexir-toast-accent);
+    background: transparent !important;
+    color: var(--jetexir-toast-accent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .12);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    .jetexir-toast-icon {
+      background: rgba(135, 62, 255, .12);
+    }
+
+    .toast-close {
+      color: var(--jetexir-toast-accent);
+      opacity: .7;
+    }
   }
 
   .toast-close {
@@ -118,8 +166,12 @@ $toast-info: #3b82f6;
 }
 
 @keyframes jetexir-toast-progress {
-  from { transform: scaleX(1); }
-  to   { transform: scaleX(0); }
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
 }
 
 @media (max-width: 480px) {
