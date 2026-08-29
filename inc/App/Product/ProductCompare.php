@@ -468,7 +468,7 @@ class ProductCompare extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Products Compare', 'jetexir' ),
-      'desc'           => esc_html__( 'Enables customers to compare products.', 'jetexir' ),
+      'desc'           => esc_html__( 'Let customers compare products side by side on a dedicated compare page.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

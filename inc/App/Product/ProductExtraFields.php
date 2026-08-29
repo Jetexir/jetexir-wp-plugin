@@ -971,7 +971,7 @@ class ProductExtraFields extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Product Extra Fields', 'jetexir' ),
-      'desc'           => esc_html__( 'Extra product fields with priced options - stored as cart item meta data and copied into orders.', 'jetexir' ),
+      'desc'           => esc_html__( 'Add priced extra product fields saved as order item meta data.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ), esc_html__( 'Cart', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

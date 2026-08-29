@@ -208,7 +208,7 @@ class ProductSaleProgressBar extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Sale progress bar', 'jetexir' ),
-      'desc'           => esc_html__( 'Sales progress bar for products', 'jetexir' ),
+      'desc'           => esc_html__( 'Display a progress bar showing how close a product is to its sale.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

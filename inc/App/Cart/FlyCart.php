@@ -532,7 +532,7 @@ class FlyCart extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Fly Cart', 'jetexir' ),
-      'desc'           => esc_html__( 'Floating Cart for WooCommerce', 'jetexir' ),
+      'desc'           => esc_html__( 'Slide-in floating cart that lets customers view and edit cart without leaving the page.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Cart', 'jetexir' ) ],
       'cat'            => 'cart',
       'icon'           => $icon,

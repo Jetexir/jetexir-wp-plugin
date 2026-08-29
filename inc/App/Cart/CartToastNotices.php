@@ -291,7 +291,7 @@ class CartToastNotices extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Toast Notices', 'jetexir' ),
-      'desc'           => esc_html__( 'Turn WooCommerce notices into modern Toastify popups with product names in add-to-cart messages.', 'jetexir' ),
+      'desc'           => esc_html__( 'Show WooCommerce notices and add-to-cart feedback as dismissible Toastify popup notifications.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Cart', 'jetexir' ), esc_html__( 'Notices', 'jetexir' ) ],
       'cat'            => 'cart',
       'icon'           => $icon,

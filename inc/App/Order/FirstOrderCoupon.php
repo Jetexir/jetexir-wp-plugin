@@ -583,7 +583,7 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'First Order Coupon', 'jetexir' ),
-      'desc'           => esc_html__( 'Offer a discount coupon exclusively for customers placing their first order.', 'jetexir' ),
+      'desc'           => esc_html__( 'Offer a discount coupon to customers placing their very first order.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Marketing', 'jetexir' ) ],
       'cat'            => 'order',
       'icon'           => $icon,

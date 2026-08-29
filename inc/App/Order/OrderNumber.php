@@ -371,7 +371,7 @@ class OrderNumber extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Order Number', 'jetexir' ),
-      'desc'           => esc_html__( 'Add custom order numbers to your WooCommerce store.', 'jetexir' ),
+      'desc'           => esc_html__( 'Generate custom sequential or formatted order numbers for your store.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Order', 'jetexir' ) ],
       'cat'            => 'order',
       'icon'           => $icon,

@@ -320,7 +320,7 @@ class ProductAjaxSearch extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Ajax Search', 'jetexir' ),
-      'desc'           => esc_html__( 'Live WooCommerce product search dropdown for WordPress and WooCommerce search forms.', 'jetexir' ),
+      'desc'           => esc_html__( 'Live AJAX product search dropdown for WordPress and WooCommerce search forms.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

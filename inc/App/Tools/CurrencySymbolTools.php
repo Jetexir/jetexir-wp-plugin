@@ -149,7 +149,7 @@ class CurrencySymbolTools extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Currency Symbol', 'jetexir' ),
-      'desc'           => esc_html__( 'Change the currency symbol', 'jetexir' ),
+      'desc'           => esc_html__( 'Change the WooCommerce currency symbol and its placement.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Currency', 'jetexir' ) ],
       'cat'            => 'customizations',
       'icon'           => $icon,

@@ -326,7 +326,7 @@ class ProductFAQ extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Products FAQ', 'jetexir' ),
-      'desc'           => esc_html__( 'Add a frequently asked questions (FAQ) section to the product page.', 'jetexir' ),
+      'desc'           => esc_html__( 'Add an accordion FAQ section to individual product pages.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

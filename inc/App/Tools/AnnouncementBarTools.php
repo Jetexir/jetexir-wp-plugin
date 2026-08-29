@@ -560,7 +560,7 @@ class AnnouncementBarTools extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Announcement Bar', 'jetexir' ),
-      'desc'           => esc_html__( 'Promote sales using multiple announcement bar banner types.', 'jetexir' ),
+      'desc'           => esc_html__( 'Show promotional announcement bars with multiple style and display options.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Notification', 'jetexir' ) ],
       'cat'            => 'customizations',
       'icon'           => $icon,

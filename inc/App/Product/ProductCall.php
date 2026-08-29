@@ -209,7 +209,7 @@ class ProductCall extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Call for price', 'jetexir' ),
-      'desc'           => esc_html__( 'Add a Call button for products with no price set.', 'jetexir' ),
+      'desc'           => esc_html__( 'Show a Call button on products that have no price set.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

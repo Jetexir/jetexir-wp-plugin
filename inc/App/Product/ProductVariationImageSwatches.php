@@ -1339,7 +1339,7 @@ JS;
     return array(
       'id'               => $this->addonID,
       'title'            => esc_html__( 'Variation Image Swatches', 'jetexir' ),
-      'desc'             => esc_html__( 'Adds images to attribute terms and variations, plus clickable variation swatches with live price/stock summary. Works standalone on product pages and via an Elementor widget when Elementor is active.', 'jetexir' ),
+      'desc'           => esc_html__( 'Replace dropdowns with image and color variation swatches on product pages.', 'jetexir' ),
       'tags'             => [ esc_html__( 'Product', 'jetexir' ), esc_html__( 'Elementor', 'jetexir' ) ],
       'cat'              => 'product',
       'icon'             => $icon,

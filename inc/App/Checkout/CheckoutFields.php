@@ -726,7 +726,7 @@ class CheckoutFields extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Checkout Fields', 'jetexir' ),
-      'desc'           => esc_html__( 'Customize the checkout fields in WooCommerce.', 'jetexir' ),
+      'desc'           => esc_html__( 'Add, remove, and reorder WooCommerce checkout fields with custom validation rules.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Checkout', 'jetexir' ) ],
       'cat'            => 'checkout',
       'icon'           => $icon,

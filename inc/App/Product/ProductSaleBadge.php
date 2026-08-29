@@ -120,7 +120,7 @@ class ProductSaleBadge extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Product Sale Badge', 'jetexir' ),
-      'desc'           => esc_html__( 'Customize the product sale badge.', 'jetexir' ),
+      'desc'           => esc_html__( 'Customize the text, style, and position of the product sale badge.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Sale', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

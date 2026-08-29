@@ -217,7 +217,7 @@ class MenuCart extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Menu Cart', 'jetexir' ),
-      'desc'           => esc_html__( 'Add a shopping cart icon to the menu bar.', 'jetexir' ),
+      'desc'           => esc_html__( 'Display a cart icon with item count and dropdown in your site menu.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Cart', 'jetexir' ) ],
       'cat'            => 'cart',
       'icon'           => $icon,

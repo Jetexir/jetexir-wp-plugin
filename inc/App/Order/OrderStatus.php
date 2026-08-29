@@ -600,7 +600,7 @@ class OrderStatus extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Order Status', 'jetexir' ),
-      'desc'           => esc_html__( 'Add custom order statuses to your WooCommerce store.', 'jetexir' ),
+      'desc'           => esc_html__( 'Create custom order statuses and manage their WooCommerce email notifications.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Order', 'jetexir' ) ],
       'cat'            => 'order',
       'icon'           => $icon,

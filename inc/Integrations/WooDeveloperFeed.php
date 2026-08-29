@@ -27,7 +27,7 @@ class WooDeveloperFeed extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Woo Developer Feed', 'jetexir' ),
-      'desc'           => esc_html__( 'WooCommerce Developer Blog RSS Feed', 'jetexir' ),
+      'desc'           => esc_html__( 'Display the official WooCommerce developer blog feed in your dashboard.', 'jetexir' ),
       'has_page'       => true,
       'force_enable'   => false,
       'content_header' => true,

@@ -536,7 +536,7 @@ class ProductRelated extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Related Products', 'jetexir' ),
-      'desc'           => esc_html__( 'Displays custom related products based on category, tags, attributes, or specific products for your WooCommerce store.', 'jetexir' ),
+      'desc'           => esc_html__( 'Show related products by category, tag, attribute, or manual selection.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

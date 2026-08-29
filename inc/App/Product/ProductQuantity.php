@@ -915,7 +915,7 @@ class ProductQuantity extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Product Quantity', 'jetexir' ),
-      'desc'           => esc_html__( 'Add plus and minus buttons to the quantity field. Control the minimum, maximum, and step values of the quantity field.', 'jetexir' ),
+      'desc'           => esc_html__( 'Add quantity stepper buttons with min, max, and step limits.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

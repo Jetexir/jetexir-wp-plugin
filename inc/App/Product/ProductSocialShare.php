@@ -457,7 +457,7 @@ class ProductSocialShare extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Product Social Share', 'jetexir' ),
-      'desc'           => esc_html__( 'Enable social sharing on WooCommerce product pages.', 'jetexir' ),
+      'desc'           => esc_html__( 'Add social media share buttons to WooCommerce product pages.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,
