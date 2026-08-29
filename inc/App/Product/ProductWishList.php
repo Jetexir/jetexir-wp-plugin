@@ -27,6 +27,7 @@ class ProductWishList extends Addon implements AddonInterface {
   private const buttonShortCode = 'jetexir_product_wishlist_button';
   private const wishlistShortcode = 'jetexir_products_wishlist';
   private const userMeta = JETEXIR_PLUGIN_KEY . '_wishlist_items';
+  private const shareTokenMeta = JETEXIR_PLUGIN_KEY . '_wishlist_share_token';
   private const defaultList = 'default';
 
   public function initAction(): void {
@@ -286,6 +287,50 @@ class ProductWishList extends Addon implements AddonInterface {
     return (array) apply_filters( 'jetexir_wishlist_list_items', $wishlist, $list, $userId );
   }
 
+  /**
+   * Get-or-create a public share token for a user.
+   *
+   * The token lets a visitor view the user's wishlist through a share URL
+   * without being logged in. Stored in user meta; stable across requests.
+   *
+   * @param int $userID User ID.
+   *
+   * @return string Share token.
+   */
+  public static function getShareToken( int $userID ): string {
+    $token = UserMeta::get( $userID, self::shareTokenMeta );
+
+    if ( empty( $token ) ) {
+      $token = wp_generate_password( 12, false );
+      UserMeta::update( $userID, self::shareTokenMeta, $token );
+    }
+
+    return (string) $token;
+  }
+
+  /**
+   * Resolve a user ID from a share token, or 0 if invalid.
+   *
+   * @param string $token Share token.
+   *
+   * @return int User ID or 0.
+   */
+  public static function getUserIdByShareToken( string $token ): int {
+    if ( empty( $token ) ) {
+      return 0;
+    }
+
+    $users = get_users( array(
+      'meta_key'     => self::shareTokenMeta,
+      'meta_value'   => $token,
+      'number'       => 1,
+      'fields'       => 'ID',
+      'count_total'  => false,
+    ) );
+
+    return ! empty( $users ) ? (int) $users[0] : 0;
+  }
+
   public function addButton(): void {
     if ( WooCommerce::isProduct() && WordPress::isAction( 'woocommerce_single_product_summary' ) ) {
       $buttonAppearance = $this->getSetting( 'wishlist_product_button', 'icon_text' );
@@ -375,7 +420,29 @@ class ProductWishList extends Addon implements AddonInterface {
         'message' => esc_html__( 'Your wishlist is empty.', 'jetexir' ),
       )
     ), false );
-    $listItems   = self::getListItems( $atts['list'], $atts['user_id'] );
+
+    // Resolve the list owner. Priority: explicit user_id, then a shared token in
+    // the URL (read-only public view), then the current logged-in user.
+    $ownerID = (int) $atts['user_id'];
+    $readOnly = false;
+
+    if ( $ownerID === 0 ) {
+      $token = isset( $_GET['wl_token'] ) ? sanitize_text_field( wp_unslash( $_GET['wl_token'] ) ) : '';
+      if ( $token !== '' ) {
+        $ownerID = self::getUserIdByShareToken( $token );
+        $readOnly = $ownerID !== 0;
+      }
+    }
+
+    if ( $ownerID === 0 && WordPress::isUserLoggedIn() ) {
+      $ownerID = WordPress::getCurrentUserID();
+    }
+
+    if ( $ownerID === 0 ) {
+      return $emptyNotice;
+    }
+
+    $listItems = self::getListItems( $atts['list'], $ownerID );
     if ( empty( $listItems ) ) {
       return $emptyNotice;
     }
@@ -400,6 +467,21 @@ class ProductWishList extends Addon implements AddonInterface {
 
     ob_start();
     echo '<div class="jetexir-product-list-wrap jetexir-product-wishlist-wrap">';
+
+    // Share control: only the owner (not a shared/read-only view) sees it.
+    if ( ! $readOnly && $this->getSetting( 'wishlist_enable_share', true ) && WordPress::isUserLoggedIn() ) {
+      $shareToken = self::getShareToken( $ownerID );
+      $shareUrl   = add_query_arg( 'wl_token', $shareToken, $this->getWishlistPage() );
+
+      echo '<div class="jetexir-product-wishlist-share-wrap">';
+      echo '<button type="button" class="jetexir-product-wishlist-share button jetexir-button jetexir-button-secondary" data-share-url="' . esc_url( $shareUrl ) . '">';
+      echo esc_html__( 'Copy share link', 'jetexir' );
+      echo '</button>';
+      echo '</div>';
+    } elseif ( $readOnly ) {
+      echo '<div class="jetexir-product-wishlist-shared-notice">' . esc_html__( 'You are viewing a shared wishlist.', 'jetexir' ) . '</div>';
+    }
+
     echo '<div class="jetexir-loader-wrap" style="display: none"><div class="jetexir-loader"></div></div>';
     echo '<div class="jetexir-product-list-notice" style="display: none">' . $emptyNotice . '</div>';
 
@@ -421,10 +503,12 @@ class ProductWishList extends Addon implements AddonInterface {
         echo '<div class="jetexir-product-item-date jetexir-product-item-meta">' . esc_html( wp_date( $dateFormat, $data['timestamp'] ) ) . '</div>';
         echo '</div>';
 
-        echo '<div class="jetexir-product-item-actions">';
-        echo wp_kses_post( WooCommerce::getAddToCartButton( $product ) );
-        echo '<a href="#" class="jetexir-product-item-remove jetexir-flex jetexir-product-wishlist-remove" data-jetexir-product-remove-action="jetexir_product_wishlist_remove" data-product-id="' . esc_attr( $productID ) . '"><i class="jetexir-icon-cross"></i> ' . esc_html__( 'Remove', 'jetexir' ) . '</a>';
-        echo '</div>';
+        if ( ! $readOnly ) {
+          echo '<div class="jetexir-product-item-actions">';
+          echo wp_kses_post( WooCommerce::getAddToCartButton( $product ) );
+          echo '<a href="#" class="jetexir-product-item-remove jetexir-flex jetexir-product-wishlist-remove" data-jetexir-product-remove-action="jetexir_product_wishlist_remove" data-product-id="' . esc_attr( $productID ) . '"><i class="jetexir-icon-cross"></i> ' . esc_html__( 'Remove', 'jetexir' ) . '</a>';
+          echo '</div>';
+        }
 
         echo '</div>';
       }
@@ -511,7 +595,9 @@ class ProductWishList extends Addon implements AddonInterface {
     wp_localize_script( JETEXIR_PLUGIN_KEY . '-product-wishlist-script', JETEXIR_PLUGIN_KEYCAP . 'ProductWishlist', array(
       'maxItems'           => $this->getSetting( 'wishlist_max_items', 10 ),
       'maxExceededMessage' => esc_html__( 'It is not possible to add more than %number% product to the wishlist.', 'jetexir' ),
-      'wishlistPage'       => $this->getWishlistPage()
+      'wishlistPage'       => $this->getWishlistPage(),
+      'shareCopied'        => esc_html__( 'Link copied!', 'jetexir' ),
+      'shareFailed'        => esc_html__( 'Could not copy link.', 'jetexir' ),
     ) );
   }
 
@@ -561,6 +647,15 @@ class ProductWishList extends Addon implements AddonInterface {
         'value'    => 1,
         'default'  => false,
         'desc'     => esc_html__( 'Auto remove product from the wishlist after create order.', 'jetexir' ),
+        'sanitize' => 'bool'
+      ),
+      'wishlist_enable_share'       => array(
+        'id'       => 'wishlist_enable_share',
+        'title'    => esc_html__( 'Enable share', 'jetexir' ),
+        'type'     => 'toggle',
+        'value'    => 1,
+        'default'  => true,
+        'desc'     => esc_html__( 'Let customers copy a public link to share their wishlist.', 'jetexir' ),
         'sanitize' => 'bool'
       ),
       'wishlist_product_position'   => array(
@@ -704,7 +799,7 @@ class ProductWishList extends Addon implements AddonInterface {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Products WishList', 'jetexir' ),
-      'desc'           => esc_html__( 'Add wishlist functionality to your store.', 'jetexir' ),
+      'desc'           => esc_html__( 'Let customers save products to a wishlist and share it.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,

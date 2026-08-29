@@ -41,5 +41,38 @@ jQuery(document).ready(function ($) {
       .always(function () {
         jetexirAjax = false;
       });
-  })
+  });
+
+  // Copy the public wishlist share link to the clipboard.
+  $(document).on('click', '.jetexir-product-wishlist-share', function (e) {
+    e.preventDefault();
+
+    const $button = $(this);
+    const url = $button.attr('data-share-url');
+    const original = $button.html();
+
+    const done = (ok) => {
+      $button.html(ok ? JetexirProductWishlist.shareCopied : JetexirProductWishlist.shareFailed);
+      setTimeout(() => $button.html(original), 2000);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => done(true)).catch(() => fallbackCopy(url, done));
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+
+  function fallbackCopy(text, cb) {
+    const $temp = $('<textarea>').css({ position: 'fixed', top: '-9999px' }).val(text).appendTo('body');
+    $temp[0].select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (err) {
+      ok = false;
+    }
+    $temp.remove();
+    cb(ok);
+  }
 });
