@@ -1,0 +1,124 @@
+/*!***********************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./assets/scss/product-ajax-search.scss ***!
+  \***********************************************************************************************************************************************************/
+/* Jetexir Ajax Product Search dropdown */
+.jetexir-ajax-search-field {
+  position: relative;
+}
+
+.jetexir-ajax-search-results {
+  display: none;
+  position: absolute;
+  z-index: 99999;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  margin-top: 6px;
+  padding: 6px;
+}
+.jetexir-ajax-search-results.jetexir-open {
+  display: block;
+}
+.jetexir-ajax-search-results.jetexir-loading {
+  opacity: 0.7;
+}
+
+.jetexir-ajax-search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #1a1a1a;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.jetexir-ajax-search-item:hover {
+  background-color: #f4f0ff;
+}
+
+.jetexir-ajax-search-thumb {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.jetexir-ajax-search-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.jetexir-ajax-search-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.jetexir-ajax-search-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jetexir-ajax-search-price {
+  font-size: 13px;
+  color: #873eff;
+  margin-top: 2px;
+}
+.jetexir-ajax-search-price del {
+  color: #999;
+  margin-right: 4px;
+}
+
+.jetexir-ajax-search-actions {
+  margin-top: 6px;
+}
+.jetexir-ajax-search-actions .button,
+.jetexir-ajax-search-actions .add_to_cart_button {
+  font-size: 12px;
+  padding: 4px 10px;
+  line-height: 1.4;
+}
+
+.jetexir-ajax-search-loading,
+.jetexir-ajax-search-empty {
+  padding: 12px 10px;
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .jetexir-ajax-search-thumb {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .jetexir-ajax-search-title {
+    font-size: 13px;
+  }
+}
+/*
+ * The dropdown (above) is absolutely positioned relative to its search form
+ * (.jetexir-ajax-search-field). If the form itself is display:flex the absolute
+ * child is still taken out of flow, so it keeps full width, but we make sure the
+ * form is positioned and allowed to grow so the dropdown spans the whole form.
+ */
+form.jetexir-ajax-search-field {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+}
