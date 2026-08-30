@@ -139,6 +139,15 @@ class CartToastNotices extends Addon implements AddonInterface {
           'title' => esc_html__( 'Behavior', 'jetexir' ),
           'type'  => 'startGrid',
         ),
+        'toast_convert_wc_notices'  => array(
+          'id'       => 'toast_convert_wc_notices',
+          'title'    => esc_html__( 'Convert WooCommerce notices', 'jetexir' ),
+          'desc'     => esc_html__( 'Turn default WooCommerce notices into toasts. Disable to keep native notices.', 'jetexir' ),
+          'type'     => 'toggle',
+          'value'    => 1,
+          'default'  => true,
+          'sanitize' => 'bool',
+        ),
         'toast_position'            => array(
           'id'      => 'toast_position',
           'title'   => esc_html__( 'Position', 'jetexir' ),
@@ -196,15 +205,6 @@ class CartToastNotices extends Addon implements AddonInterface {
             'max'         => 120,
           ),
           'sanitize'   => 'int',
-        ),
-        'toast_convert_wc_notices'  => array(
-          'id'       => 'toast_convert_wc_notices',
-          'title'    => esc_html__( 'Convert WooCommerce notices', 'jetexir' ),
-          'desc'     => esc_html__( 'Turn default WooCommerce notices into toasts. Disable to keep native notices.', 'jetexir' ),
-          'type'     => 'toggle',
-          'value'    => 1,
-          'default'  => true,
-          'sanitize' => 'bool',
         ),
         'toast_behavior_end_grid'   => array(
           'type' => 'endgrid',

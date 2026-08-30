@@ -352,6 +352,28 @@ The plugin's source language is **English**. When porting code that contains har
 - Keep identifiers technical (meta keys, widget slugs, class names, option names) unchanged for compatibility — only human-readable sentences get translated.
 - Exception: content stored by users (e.g., existing demo/preview fixtures copied verbatim) may keep original text if translating would change stored behavior — flag it in the summary instead of silently keeping it.
 
+### 10. Writing style (mandatory)
+
+- **No em dashes (—):** never use em dashes anywhere in the addon — not in `desc`, `title`, translatable strings, settings labels, comments, or PHPDoc. Use a period (".") to start a new sentence, or a comma (",") to continue the sentence.
+  ```php
+  // WRONG
+  'desc' => esc_html__( 'Extra product fields with priced options — stored as cart item meta data.', 'jetexir' ),
+
+  // RIGHT
+  'desc' => esc_html__( 'Extra product fields with priced options, stored as cart item meta data.', 'jetexir' ),
+  ```
+
+### 11. Mojibake check (mandatory)
+
+After conversion, scan every touched PHP file for mojibake — garbled multi-byte characters caused by encoding errors (e.g., `Ã©` instead of `é`, `Ã¼` instead of `ü`, `â€"` instead of `—`, `Ø` followed by broken sequences). Common patterns:
+
+- `Ã` followed by another latin character (`Ã©`, `Ã¼`, `Ã¶`, `Ã±`, `Ã§`)
+- `â€` sequences (`â€"`, `â€™`, `â€œ`, `â€¢`)
+- `Ø` or `Ù` followed by unexpected bytes (broken Arabic/Persian)
+- Any non-ASCII byte sequence that does not form a valid UTF-8 character
+
+If found, replace with the correct UTF-8 character or rewrite the string in plain ASCII English. All addon source files must be valid UTF-8 with no mojibake.
+
 ## Final verification
 
 1. `php -l` on every touched PHP file.
