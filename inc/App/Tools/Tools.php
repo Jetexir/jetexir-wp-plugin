@@ -8,5 +8,6 @@ class Tools {
   public function __construct() {
     new AnnouncementBarTools();
     new CurrencySymbolTools();
+    new DashboardStyles();
   }
 }

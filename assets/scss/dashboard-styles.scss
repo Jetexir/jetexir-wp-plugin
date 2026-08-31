@@ -1,0 +1,342 @@
+@use "utilities/variables" as variables;
+
+// Root selector: `woocommerce-account` is added by WooCommerce on every
+// My Account page. The theme (Storefront or others) may or may not also
+// add `.woocommerce`, so we scope everything to `.woocommerce-account`
+// alone to keep it reliable across themes. Theme-specific overrides key
+// off a class the addon adds to <body> via the `body_class` filter.
+
+// Theme presets. Each sets CSS custom properties that the base layer
+// below consumes. The "default" theme intentionally adds no overrides.
+
+// Modern: rounded cards, soft purple accent, gradient header.
+.woocommerce-account.jetexir-ds-theme-modern {
+  //--jetexir-ds-card-radius: 0;
+  //--jetexir-ds-card-shadow: 0 6px 24px rgba(135, 62, 255, 0.08);
+
+  .woocommerce-MyAccount-navigation {
+    background: #fbf6ff;
+    border-radius: var(--jetexir-ds-card-radius);
+    padding: 10px;
+
+    ul li a {
+      border-radius: 10px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+  }
+
+  .woocommerce-MyAccount-content {
+    background: #ffffff;
+    border-radius: var(--jetexir-ds-card-radius);
+    box-shadow: var(--jetexir-ds-card-shadow);
+    padding: var(--jetexir-ds-card-padding);
+  }
+
+  .woocommerce-orders-table,
+  .woocommerce-MyAccount-orders,
+  .woocommerce-table--order-details {
+    border-radius: var(--jetexir-ds-card-radius);
+    overflow: hidden;
+  }
+}
+
+// Minimal: thin borders, generous spacing, monochrome.
+.woocommerce-account.jetexir-ds-theme-minimal {
+  --jetexir-ds-card-radius: 2px;
+  --jetexir-ds-card-shadow: none;
+
+  .woocommerce-MyAccount-navigation {
+    background: transparent;
+    border: 1px solid #eaeaea;
+    border-radius: var(--jetexir-ds-card-radius);
+    padding: 0;
+
+    ul {
+      gap: 0;
+
+      li {
+        a {
+          padding-block: 12px;
+          border-radius: 0;
+          border-bottom: 1px solid #f1f1f1;
+        }
+      }
+    }
+  }
+
+  .woocommerce-MyAccount-content {
+    background: transparent;
+    border: 1px solid #eaeaea;
+    border-radius: var(--jetexir-ds-card-radius);
+    padding: var(--jetexir-ds-card-padding);
+  }
+
+  .button,
+  button.button,
+  .woocommerce-button {
+    border-radius: var(--jetexir-ds-card-radius);
+  }
+}
+
+// Contrast: high-contrast dark accents, vivid links, larger fonts.
+.woocommerce-account.jetexir-ds-theme-contrast {
+  --jetexir-ds-card-shadow: 0 0 0 1px #000;
+
+  .woocommerce-MyAccount-navigation {
+    background: #111111;
+    color: #ffffff;
+    border-radius: var(--jetexir-ds-card-radius);
+    padding: 18px;
+
+    ul {
+      li {
+        a {
+          color: #ffffff;
+          border-radius: 4px;
+          transition: background 0.15s ease;
+
+          &:hover,
+          &.is-active {
+            background: #2d2d2d;
+          }
+
+          &:before, img, svg {
+            color: #ffffff;
+            opacity: 0.5;
+          }
+        }
+
+        &.is-active {
+          a {
+            &:before, img, svg {
+              opacity: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .woocommerce-MyAccount-content {
+    background: #ffffff;
+    border: 2px solid #000000;
+    border-radius: var(--jetexir-ds-card-radius);
+    box-shadow: var(--jetexir-ds-card-shadow);
+    padding: var(--jetexir-ds-card-padding);
+  }
+
+  .button,
+  button.button,
+  .woocommerce-button {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+    border-radius: 4px;
+  }
+}
+
+// Base layer: applied on every account page regardless of theme, and
+// consumes the CSS custom properties (with sensible defaults) that the
+// addon's inline style overrides per the admin's saved settings.
+.woocommerce-account {
+  // Admin detail options exposed as CSS custom properties.
+  --jetexir-ds-accent: #873eff;
+  --jetexir-ds-accent-bg: #ffffff;
+  --jetexir-ds-accent-text: #ffffff;
+  --jetexir-ds-font-size: 15px;
+  --jetexir-ds-card-radius: 8px;
+  --jetexir-ds-card-padding: 15px;
+  --jetexir-ds-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --jetexir-ds-menu-icon-size: 16px;
+  --jetexir-ds-menu-text-size: 14px;
+  --jetexir-ds-menu-padding: 10px;
+
+  font-size: var(--jetexir-ds-font-size);
+
+  div.edit-link {
+    margin-top: 3rem;
+  }
+
+  a {
+    color: var(--jetexir-ds-accent);
+  }
+
+  // Navigation sizing.
+  .woocommerce-MyAccount-navigation {
+    font-size: var(--jetexir-ds-menu-text-size);
+
+    ul {
+      padding: 0;
+      margin: 0;
+      border: none !important;
+      display: flex;
+      gap: var(--jetexir-ds-menu-padding);
+      flex-direction: column;
+
+      li.woocommerce-MyAccount-navigation-link {
+        border: none !important;
+        list-style: none !important;
+
+        a {
+          text-decoration: none !important;
+          padding: var(--jetexir-ds-menu-padding) !important;
+          border-radius: var(--jetexir-ds-card-radius) !important;
+          display: flex !important;
+          align-items: center;
+          justify-content: start;
+          gap: calc(var(--jetexir-ds-menu-padding) * 1.2);
+          line-height: 1;
+
+          &:focus {
+            outline: none;
+          }
+
+          &:before, img, svg {
+            width: var(--jetexir-ds-menu-icon-size);
+            height: var(--jetexir-ds-menu-icon-size);
+            padding: 0;
+            margin: 0;
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+
+  // Banner rendered at the top of the dashboard content.
+  .jetexir-ds-banner {
+    background: var(--jetexir-ds-banner-background, #f2edff);
+    color: var(--jetexir-ds-banner-text-color, #333333);
+    border: 1px solid var(--jetexir-ds-banner-border-color, #873eff);
+    border-radius: var(--jetexir-ds-card-radius);
+    padding: 16px 20px;
+    margin-block-end: 20px;
+  }
+
+  // Greeting block printed by the addon at the top of the dashboard.
+  .jetexir-ds-greeting {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block-end: 20px;
+    font-size: calc(var(--jetexir-ds-font-size) + 2px);
+    font-weight: 600;
+  }
+
+  .jetexir-ds-greeting-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: block;
+  }
+
+  // Sidebar layout. The my-account navigation and content panel live
+  // inside the theme's `<main>` wrapper (e.g. `<main class="site-main">`
+  // in Storefront). We use grid + a single selector on the inner
+  // container so we don't fight the theme's outer flex/grid setup.
+  // For "left" (default) we leave the theme's natural flow alone.
+  .woocommerce {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-areas: "nav content";
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .woocommerce-MyAccount-navigation {
+    grid-area: nav;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .woocommerce-MyAccount-content {
+    grid-area: content;
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: var(--jetexir-ds-card-shadow);
+    padding: var(--jetexir-ds-card-padding);
+
+    .jetexir-product-wishlist-wrap {
+      .jetexir-product-item-actions {
+        a.button {
+          border-radius: var(--jetexir-ds-card-radius) !important;
+        }
+      }
+    }
+
+    table.woocommerce-orders-table {
+      td.woocommerce-orders-table__cell-order-actions {
+        a.woocommerce-button {
+          border-radius: var(--jetexir-ds-card-radius) !important;
+        }
+      }
+    }
+  }
+
+  // Right sidebar: swap column order.
+  &.jetexir-ds-sidebar-right {
+    .woocommerce {
+      grid-template-columns: 1fr 220px;
+      grid-template-areas: "content nav";
+    }
+  }
+
+  // Top sidebar: navigation spans both columns, then content.
+  &.jetexir-ds-sidebar-top {
+    .woocommerce {
+      grid-template-columns: 1fr;
+      grid-template-areas: "nav" "content";
+    }
+
+    .woocommerce-MyAccount-navigation ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--jetexir-ds-menu-padding);
+    }
+  }
+
+  // Active nav highlight and buttons reuse the accent variables.
+  .woocommerce-MyAccount-navigation ul li.is-active a,
+  .woocommerce-MyAccount-navigation ul li a:hover {
+    background: var(--jetexir-ds-accent);
+    color: var(--jetexir-ds-accent-text);
+  }
+
+  .button,
+  button.button,
+  .woocommerce-button {
+    background: var(--jetexir-ds-accent);
+    color: var(--jetexir-ds-accent-text);
+    border-color: var(--jetexir-ds-accent);
+  }
+
+  .woocommerce-Input,
+  .woocommerce form .form-row input.input-text,
+  .woocommerce form .form-row textarea {
+    border-radius: var(--jetexir-ds-card-radius);
+  }
+}
+
+html[dir="rtl"] {
+  .woocommerce-account {
+    .woocommerce {
+      grid-template-columns: 1fr 220px;
+      grid-template-areas: "content nav";
+    }
+
+    &.jetexir-ds-sidebar-right {
+      .woocommerce {
+        grid-template-columns: 220px 1fr;
+        grid-template-areas: "nav content";
+      }
+    }
+
+    // Top sidebar: navigation spans both columns, then content.
+    &.jetexir-ds-sidebar-top {
+      .woocommerce {
+        grid-template-columns: 1fr;
+        grid-template-areas: "nav" "content";
+      }
+    }
+  }
+}
