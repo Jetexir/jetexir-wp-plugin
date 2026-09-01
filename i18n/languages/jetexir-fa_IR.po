@@ -2795,7 +2795,7 @@ msgstr "بدون ورودی!"
 #. Plugin URI of the plugin
 #: Jetexir.php
 msgid "https://jetexir.ir"
-msgstr ""
+msgstr "https://jetexir.ir"
 
 #. Description of the plugin
 #: Jetexir.php
@@ -2814,22 +2814,22 @@ msgstr "https://parsa.ws"
 
 #: inc/Addons/Addons.php:146
 msgid "Activate required plugin"
-msgstr ""
+msgstr "فعال‌سازی افزونه مورد نیاز"
 
 #: inc/Addons/Addons.php:155
 msgid "Install required plugin"
-msgstr ""
+msgstr "نصب افزونه مورد نیاز"
 
 #: inc/App/Cart/CartToastNotices.php:84
 msgid "Added to cart."
-msgstr ""
+msgstr "به سبد خرید اضافه شد."
 
 #. translators: %s: product name.
 #: inc/App/Cart/CartToastNotices.php:86
 #: inc/App/Cart/CartToastNotices.php:267
 #, php-format
 msgid "%s added to cart."
-msgstr ""
+msgstr "%s به سبد خرید اضافه شد."
 
 #: inc/App/Cart/CartToastNotices.php:134
 #: inc/App/Cart/CartToastNotices.php:293
@@ -2949,414 +2949,414 @@ msgstr "اعلانی‌ها"
 
 #: inc/App/Cart/FlyCart.php:158
 msgid "Discount"
-msgstr ""
+msgstr "تخفیف"
 
 #: inc/App/Cart/FlyCart.php:390
 msgid "Coupon discount"
-msgstr ""
+msgstr "تخفیف کوپن"
 
 #: inc/App/Cart/FlyCart.php:391
 msgid "Display the active cart coupon discount amount."
-msgstr ""
+msgstr "نمایش مقدار تخفیف کوپن فعال در سبد خرید."
 
 #: inc/App/Cart/FlyCart.php:535
 msgid "Slide-in floating cart that lets customers view and edit cart without leaving the page."
-msgstr ""
+msgstr "سبد خرید شناور کشویی که به مشتریان اجازه می‌دهد بدون ترک صفحه سبد خرید را مشاهده و ویرایش کنند."
 
 #: inc/App/Cart/MenuCart.php:220
 msgid "Display a cart icon with item count and dropdown in your site menu."
-msgstr ""
+msgstr "نمایش آیکون سبد خرید با تعداد اقلام و منوی کشویی در منوی سایت."
 
 #: inc/App/Checkout/CheckoutFields.php:729
 msgid "Add, remove, and reorder WooCommerce checkout fields with custom validation rules."
-msgstr ""
+msgstr "افزودن، حذف و ترتیب مجدد فیلدهای تسویه‌حساب ووکامرس با قوانین اعتبارسنجی سفارشی."
 
 #: inc/App/Order/FirstOrderCoupon.php:224
 msgid "Copied!"
-msgstr ""
+msgstr "کپی شد!"
 
 #: inc/App/Order/FirstOrderCoupon.php:224
 msgid "Copy code"
-msgstr ""
+msgstr "کپی کد"
 
 #: inc/App/Order/FirstOrderCoupon.php:227
 msgid "Apply coupon"
-msgstr ""
+msgstr "اعمال کوپن"
 
 #: inc/App/Order/FirstOrderCoupon.php:267
 #: inc/App/Order/FirstOrderCoupon.php:500
 msgid "First order discount"
-msgstr ""
+msgstr "تخفیف اولین سفارش"
 
 #: inc/App/Order/FirstOrderCoupon.php:268
 msgid "Only for customers without any processing/completed order."
-msgstr ""
+msgstr "فقط برای مشتریانی که هیچ سفارش در حال پردازش/تکمیل‌شده‌ای ندارند."
 
 #: inc/App/Order/FirstOrderCoupon.php:403
 #: inc/App/Order/FirstOrderCoupon.php:424
 #: inc/App/Order/FirstOrderCoupon.php:454
 msgid "This code is only valid for your first order."
-msgstr ""
+msgstr "این کد فقط برای اولین سفارش شما معتبر است."
 
 #: inc/App/Order/FirstOrderCoupon.php:450
 msgid "Error"
-msgstr ""
+msgstr "خطا"
 
 #: inc/App/Order/FirstOrderCoupon.php:459
 msgid "Coupon not found."
-msgstr ""
+msgstr "کوپن یافت نشد."
 
 #: inc/App/Order/FirstOrderCoupon.php:475
 msgid "Failed to apply the coupon."
-msgstr ""
+msgstr "اعمال کوپن ناموفق بود."
 
 #: inc/App/Order/FirstOrderCoupon.php:495
 #: inc/App/Order/FirstOrderCoupon.php:585
 msgid "First Order Coupon"
-msgstr ""
+msgstr "کوپن اولین سفارش"
 
 #: inc/App/Order/FirstOrderCoupon.php:496
 msgid "First order discount coupon"
-msgstr ""
+msgstr "کوپن تخفیف اولین سفارش"
 
 #. translators: %s: WooCommerce coupons admin URL
 #: inc/App/Order/FirstOrderCoupon.php:509
 #, php-format
 msgid "To mark a coupon as a first-order discount, edit it under <a href=\"%s\">WooCommerce &rarr; Marketing &rarr; Coupons</a> and enable the \"First order discount\" option in the Usage restriction tab."
-msgstr ""
+msgstr "برای علامت‌گذاری یک کوپن به‌عنوان تخفیف اولین سفارش، آن را در <a href=\"%s\">ووکامرس ← بازاریابی ← کوپن‌ها</a> ویرایش کنید و گزینه «تخفیف اولین سفارش» را در تب «محدودیت استفاده» فعال کنید."
 
 #: inc/App/Order/FirstOrderCoupon.php:523
 msgid "Coupon offer sheet"
-msgstr ""
+msgstr "برگه پیشنهاد کوپن"
 
 #: inc/App/Order/FirstOrderCoupon.php:528
 msgid "Offer sheet"
-msgstr ""
+msgstr "برگه پیشنهاد"
 
 #: inc/App/Order/FirstOrderCoupon.php:529
 msgid "Show the first-order discount offer sheet to eligible customers."
-msgstr ""
+msgstr "برگه پیشنهاد تخفیف اولین سفارش را به مشتریان واجد شرایط نمایش دهید."
 
 #: inc/App/Order/FirstOrderCoupon.php:538
 msgid "Coupon offer modal title."
-msgstr ""
+msgstr "عنوان مودال پیشنهاد کوپن."
 
 #: inc/App/Order/FirstOrderCoupon.php:540
 #: inc/App/Order/FirstOrderCoupon.php:541
 msgid "Discount on your first order"
-msgstr ""
+msgstr "تخفیف روی اولین سفارش شما"
 
 #: inc/App/Order/FirstOrderCoupon.php:546
 msgid "Description"
-msgstr ""
+msgstr "توضیحات"
 
 #: inc/App/Order/FirstOrderCoupon.php:547
 msgid "Description text displayed above the coupon code."
-msgstr ""
+msgstr "متن توضیحات که بالای کد کوپن نمایش داده می‌شود."
 
 #: inc/App/Order/FirstOrderCoupon.php:549
 #: inc/App/Order/FirstOrderCoupon.php:550
 msgid "Use the discount code below for your first order."
-msgstr ""
+msgstr "از کد تخفیف زیر برای اولین سفارش خود استفاده کنید."
 
 #: inc/App/Order/FirstOrderCoupon.php:555
 msgid "Display on pages"
-msgstr ""
+msgstr "نمایش در صفحات"
 
 #: inc/App/Order/FirstOrderCoupon.php:556
 msgid "Choose where to display the coupon offer sheet."
-msgstr ""
+msgstr "انتخاب کنید که برگه پیشنهاد کوپن در کجا نمایش داده شود."
 
 #: inc/App/Order/FirstOrderCoupon.php:586
 msgid "Offer a discount coupon to customers placing their very first order."
-msgstr ""
+msgstr "به مشتریانی که اولین سفارش خود را ثبت می‌کنند، کوپن تخفیف ارائه دهید."
 
 #: inc/App/Order/OrderNumber.php:374
 msgid "Generate custom sequential or formatted order numbers for your store."
-msgstr ""
+msgstr "شماره سفارش‌های سفارشی متوالی یا قالب‌بندی‌شده برای فروشگاه شما تولید کنید."
 
 #: inc/App/Order/OrderStatus.php:603
 msgid "Create custom order statuses and manage their WooCommerce email notifications."
-msgstr ""
+msgstr "وضعیت‌های سفارش سفارشی ایجاد کنید و اعلان‌های ایمیلی ووکامرس آن‌ها را مدیریت کنید."
 
 #: inc/App/Product/ProductAjaxSearch.php:70
 msgid "No results found."
-msgstr ""
+msgstr "نتیجه‌ای یافت نشد."
 
 #: inc/App/Product/ProductAjaxSearch.php:71
 msgid "Searching..."
-msgstr ""
+msgstr "در حال جستجو..."
 
 #: inc/App/Product/ProductAjaxSearch.php:85
 msgid "Security check failed, please refresh the page."
-msgstr ""
+msgstr "بررسی امنیتی ناموفق بود، لطفاً صفحه را بازخوانی کنید."
 
 #: inc/App/Product/ProductAjaxSearch.php:214
 #: inc/App/Product/ProductAjaxSearch.php:322
 msgid "Ajax Search"
-msgstr ""
+msgstr "جستجوی آژاکس"
 
 #: inc/App/Product/ProductAjaxSearch.php:215
 msgid "Live product search dropdown for the WordPress and WooCommerce search forms."
-msgstr ""
+msgstr "منوی کشویی جستجوی زنده محصول برای فرم‌های جستجوی وردپرس و ووکامرس."
 
 #: inc/App/Product/ProductAjaxSearch.php:224
 msgid "Enable ajax search"
-msgstr ""
+msgstr "فعال‌سازی جستجوی آژاکس"
 
 #: inc/App/Product/ProductAjaxSearch.php:228
 msgid "Show instant results under the search form as the user types."
-msgstr ""
+msgstr "نمایش نتایج فوری زیر فرم جستجو با تایپ کاربر."
 
 #: inc/App/Product/ProductAjaxSearch.php:233
 msgid "Minimum characters"
-msgstr ""
+msgstr "حداقل کاراکتر"
 
 #: inc/App/Product/ProductAjaxSearch.php:234
 msgid "Start searching after this many typed characters."
-msgstr ""
+msgstr "پس از این تعداد کاراکتر تایپ شده، جستجو شروع شود."
 
 #: inc/App/Product/ProductAjaxSearch.php:247
 msgid "Results limit"
-msgstr ""
+msgstr "محدودیت نتایج"
 
 #: inc/App/Product/ProductAjaxSearch.php:248
 msgid "Maximum number of results shown in the dropdown."
-msgstr ""
+msgstr "حداکثر تعداد نتایج نمایش داده شده در منوی کشویی."
 
 #: inc/App/Product/ProductAjaxSearch.php:261
 msgid "Search in"
-msgstr ""
+msgstr "جستجو در"
 
 #: inc/App/Product/ProductAjaxSearch.php:262
 msgid "Select the content types to include in live results."
-msgstr ""
+msgstr "انواع محتوا را برای گنجاندن در نتایج زنده انتخاب کنید."
 
 #: inc/App/Product/ProductAjaxSearch.php:285
 msgid "Show thumbnail"
-msgstr ""
+msgstr "نمایش تصویر کوچک"
 
 #: inc/App/Product/ProductAjaxSearch.php:293
 #: inc/App/Product/ProductVariationImageSwatches.php:1214
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:149
 msgid "Show price"
-msgstr ""
+msgstr "نمایش قیمت"
 
 #: inc/App/Product/ProductAjaxSearch.php:301
 msgid "Show add to cart"
-msgstr ""
+msgstr "نمایش افزودن به سبد خرید"
 
 #: inc/App/Product/ProductAjaxSearch.php:302
 msgid "Only applies to product results."
-msgstr ""
+msgstr "فقط برای نتایج محصول اعمال می‌شود."
 
 #: inc/App/Product/ProductAjaxSearch.php:323
 msgid "Live AJAX product search dropdown for WordPress and WooCommerce search forms."
-msgstr ""
+msgstr "منوی کشویی جستجوی محصول آژاکس زنده برای فرم‌های جستجوی وردپرس و ووکامرس."
 
 #: inc/App/Product/ProductCall.php:212
 msgid "Show a Call button on products that have no price set."
-msgstr ""
+msgstr "نمایش دکمه تماس روی محصولاتی که قیمتی برای آن‌ها تنظیم نشده است."
 
 #: inc/App/Product/ProductCompare.php:471
 msgid "Let customers compare products side by side on a dedicated compare page."
-msgstr ""
+msgstr "به مشتریان اجازه دهید محصولات را در یک صفحه مقایسه اختصاصی در کنار هم مقایسه کنند."
 
 #: inc/App/Product/ProductExtraFields.php:144
 msgid "Choose an option"
-msgstr ""
+msgstr "یک گزینه انتخاب کنید"
 
 #. translators: %s: extras title.
 #: inc/App/Product/ProductExtraFields.php:231
 #, php-format
 msgid "%s is a required field."
-msgstr ""
+msgstr "%s فیلد الزامی است."
 
 #. translators: %s: Options
 #: inc/App/Product/ProductExtraFields.php:614
 msgid "Options"
-msgstr ""
+msgstr "گزینه‌ها"
 
 #: inc/App/Product/ProductExtraFields.php:617
 msgid "This meta key is already used by another field!"
-msgstr ""
+msgstr "این کلید متا قبلاً توسط فیلد دیگری استفاده شده است!"
 
 #: inc/App/Product/ProductExtraFields.php:641
 msgid "The field was added successfully."
-msgstr ""
+msgstr "فیلد با موفقیت اضافه شد."
 
 #: inc/App/Product/ProductExtraFields.php:667
 msgid "The field was removed."
-msgstr ""
+msgstr "فیلد حذف شد."
 
 #: inc/App/Product/ProductExtraFields.php:766
 msgid "Gift wrapping"
-msgstr ""
+msgstr "بسته‌بندی هدیه"
 
 #: inc/App/Product/ProductExtraFields.php:772
 #: inc/App/Product/ProductExtraFields.php:873
 msgid "Meta key"
-msgstr ""
+msgstr "کلید متا"
 
 #: inc/App/Product/ProductExtraFields.php:773
 msgid "Unique key stored with the cart item. Leave empty to generate it from the title."
-msgstr ""
+msgstr "کلید یکتایی که همراه آیتم سبد خرید ذخیره می‌شود. برای تولید خودکار از عنوان، خالی بگذارید."
 
 #: inc/App/Product/ProductExtraFields.php:774
 msgid "gift_wrapping"
-msgstr ""
+msgstr "بسته‌بندی_هدیه"
 
 #: inc/App/Product/ProductExtraFields.php:779
 msgid "Required field"
-msgstr ""
+msgstr "فیلد الزامی"
 
 #: inc/App/Product/ProductExtraFields.php:799
 msgid "Radio (single choice)"
-msgstr ""
+msgstr "رادیو (انتخاب تکی)"
 
 #: inc/App/Product/ProductExtraFields.php:800
 msgid "Checkbox (multiple choice)"
-msgstr ""
+msgstr "چک‌باکس (انتخاب چندتایی)"
 
 #: inc/App/Product/ProductExtraFields.php:801
 msgid "Dropdown (single choice)"
-msgstr ""
+msgstr "کشویی (انتخاب تکی)"
 
 #: inc/App/Product/ProductExtraFields.php:802
 msgid "Text input"
-msgstr ""
+msgstr "ورودی متن"
 
 #: inc/App/Product/ProductExtraFields.php:809
 #: inc/App/Product/ProductExtraFields.php:884
 msgid "Choices"
-msgstr ""
+msgstr "گزینه‌ها"
 
 #: inc/App/Product/ProductExtraFields.php:810
 msgid "One option per line: Label | Price. The price part is optional. Example: VIP packaging | 25000"
-msgstr ""
+msgstr "یک گزینه در هر خط: برچسب | قیمت. بخش قیمت اختیاری است. مثال: بسته‌بندی ویژه | 25000"
 
 #: inc/App/Product/ProductExtraFields.php:823
 msgid "Fixed price added to the cart when this text field is filled in."
-msgstr ""
+msgstr "قیمت ثابتی که هنگام پر کردن این فیلد متنی به سبد خرید اضافه می‌شود."
 
 #: inc/App/Product/ProductExtraFields.php:835
 msgid "Product Categories"
-msgstr ""
+msgstr "دسته‌بندی‌های محصول"
 
 #: inc/App/Product/ProductExtraFields.php:836
 msgid "Choose the product categories where this extra will be displayed. Leave empty to show on all products."
-msgstr ""
+msgstr "دسته‌بندی‌های محصولی که این افزونه در آن‌ها نمایش داده می‌شود را انتخاب کنید. برای نمایش در همه محصولات، خالی بگذارید."
 
 #: inc/App/Product/ProductExtraFields.php:866
 #: inc/App/Product/ProductExtraFields.php:903
 #: inc/App/Product/ProductExtraFields.php:973
 msgid "Product Extra Fields"
-msgstr ""
+msgstr "فیلدهای اضافی محصول"
 
 #: inc/App/Product/ProductExtraFields.php:876
 msgid "Radio"
-msgstr ""
+msgstr "رادیو"
 
 #: inc/App/Product/ProductExtraFields.php:877
 msgid "Checkbox"
-msgstr ""
+msgstr "چک‌باکس"
 
 #: inc/App/Product/ProductExtraFields.php:878
 msgid "Dropdown"
-msgstr ""
+msgstr "کشویی"
 
 #: inc/App/Product/ProductExtraFields.php:904
 msgid "Extra fields with options and prices, stored as cart item meta data."
-msgstr ""
+msgstr "فیلدهای اضافی با گزینه‌ها و قیمت‌ها، ذخیره‌شده به‌عنوان داده‌های متای آیتم سبد خرید."
 
 #: inc/App/Product/ProductExtraFields.php:908
 msgid "Product page"
-msgstr ""
+msgstr "صفحه محصول"
 
 #: inc/App/Product/ProductExtraFields.php:913
 msgid "Show on product page"
-msgstr ""
+msgstr "نمایش در صفحه محصول"
 
 #: inc/App/Product/ProductExtraFields.php:914
 msgid "Render the configured extras above or below the add-to-cart button."
-msgstr ""
+msgstr "فیلدهای اضافی پیکربندی‌شده را بالا یا پایین دکمه افزودن به سبد خرید نمایش دهید."
 
 #: inc/App/Product/ProductExtraFields.php:922
 msgid "Display position"
-msgstr ""
+msgstr "موقعیت نمایش"
 
 #: inc/App/Product/ProductExtraFields.php:926
 msgid "Before button"
-msgstr ""
+msgstr "قبل از دکمه"
 
 #: inc/App/Product/ProductExtraFields.php:927
 msgid "After button"
-msgstr ""
+msgstr "بعد از دکمه"
 
 #: inc/App/Product/ProductExtraFields.php:940
 msgid "Each row below becomes one field on the product page. Its selections are stored as cart item meta data and copied into the order items."
-msgstr ""
+msgstr "هر ردیف زیر به یک فیلد در صفحه محصول تبدیل می‌شود. انتخاب‌های آن به‌عنوان داده‌های متای آیتم سبد خرید ذخیره و در آیتم‌های سفارش کپی می‌شود."
 
 #: inc/App/Product/ProductExtraFields.php:974
 msgid "Add priced extra product fields saved as order item meta data."
-msgstr ""
+msgstr "افزودن فیلدهای اضافی قیمت‌دار محصول که به‌عنوان داده‌های متای آیتم سفارش ذخیره می‌شوند."
 
 #: inc/App/Product/ProductFAQ.php:329
 msgid "Add an accordion FAQ section to individual product pages."
-msgstr ""
+msgstr "افزودن بخش سؤالات متداول آکاردئونی به صفحات تک‌محصول."
 
 #: inc/App/Product/ProductQuantity.php:918
 msgid "Add quantity stepper buttons with min, max, and step limits."
-msgstr ""
+msgstr "افزودن دکمه‌های تنظیم تعداد با محدودیت‌های حداقل، حداکثر و گام."
 
 #: inc/App/Product/ProductRelated.php:539
 msgid "Show related products by category, tag, attribute, or manual selection."
-msgstr ""
+msgstr "نمایش محصولات مرتبط بر اساس دسته، برچسب، ویژگی یا انتخاب دستی."
 
 #: inc/App/Product/ProductSaleBadge.php:123
 msgid "Customize the text, style, and position of the product sale badge."
-msgstr ""
+msgstr "سفارشی‌سازی متن، استایل و موقعیت نشان حراج محصول."
 
 #: inc/App/Product/ProductSaleProgressBar.php:211
 msgid "Display a progress bar showing how close a product is to its sale."
-msgstr ""
+msgstr "نمایش نوار پیشرفت که نشان می‌دهد محصول چقدر به فروش ویژه خود نزدیک است."
 
 #: inc/App/Product/ProductSocialShare.php:460
 msgid "Add social media share buttons to WooCommerce product pages."
-msgstr ""
+msgstr "افزودن دکمه‌های اشتراک‌گذاری شبکه‌های اجتماعی به صفحات محصول ووکامرس."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:113
 #: inc/App/Product/ProductVariationImageSwatches.php:275
 msgid "Select image"
-msgstr ""
+msgstr "انتخاب تصویر"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:114
 msgid "Use this image"
-msgstr ""
+msgstr "استفاده از این تصویر"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:144
 #: inc/App/Product/ProductVariationImageSwatches.php:590
 msgid "Nothing selected yet"
-msgstr ""
+msgstr "هنوز چیزی انتخاب نشده"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:145
 #: inc/App/Product/ProductVariationImageSwatches.php:598
 msgid "Shown after completing the selection"
-msgstr ""
+msgstr "پس از تکمیل انتخاب نمایش داده می‌شود"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:147
 msgid "In stock:"
-msgstr ""
+msgstr "موجود در انبار:"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:148
 #: inc/App/Product/ProductVariationImageSwatches.php:459
 msgid "Out of stock"
-msgstr ""
+msgstr "ناموجود"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:149
 #: inc/App/Product/ProductVariationImageSwatches.php:462
 msgid "Available on backorder"
-msgstr ""
+msgstr "موجود در پیش‌سفارش"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:222
 #: inc/App/Product/ProductVariationImageSwatches.php:550
@@ -3367,157 +3367,157 @@ msgstr ""
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:275
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:276
 msgid "Add to cart"
-msgstr ""
+msgstr "افزودن به سبد خرید"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:267
 #: inc/App/Product/ProductVariationImageSwatches.php:309
 msgid "Option image"
-msgstr ""
+msgstr "تصویر گزینه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:271
 #: inc/App/Product/ProductVariationImageSwatches.php:315
 msgid "No image"
-msgstr ""
+msgstr "بدون تصویر"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:276
 #: inc/App/Product/ProductVariationImageSwatches.php:323
 msgid "Remove image"
-msgstr ""
+msgstr "حذف تصویر"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:279
 msgid "This image is displayed in the product variation selection widget."
-msgstr ""
+msgstr "این تصویر در ابزارک انتخاب تنوع محصول نمایش داده می‌شود."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:282
 #: inc/App/Product/ProductVariationImageSwatches.php:330
 msgid "Option color"
-msgstr ""
+msgstr "رنگ گزینه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:286
 #: inc/App/Product/ProductVariationImageSwatches.php:335
 msgid "No color"
-msgstr ""
+msgstr "بدون رنگ"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:320
 msgid "Change image"
-msgstr ""
+msgstr "تغییر تصویر"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:327
 msgid "If set, this image is used as the swatch for this attribute value."
-msgstr ""
+msgstr "اگر تنظیم شود، این تصویر به‌عنوان سواچ برای این مقدار ویژگی استفاده می‌شود."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:338
 msgid "Used as the swatch for this attribute value when no image is set."
-msgstr ""
+msgstr "زمانی که تصویری تنظیم نشده، به‌عنوان سواچ برای این مقدار ویژگی استفاده می‌شود."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:400
 msgid "Image"
-msgstr ""
+msgstr "تصویر"
 
 #. translators: %s: stock quantity.
 #: inc/App/Product/ProductVariationImageSwatches.php:465
 #, php-format
 msgid "%s in stock"
-msgstr ""
+msgstr "%s موجود در انبار"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:589
 #: inc/App/Product/ProductVariationImageSwatches.php:833
 msgid "Your selection:"
-msgstr ""
+msgstr "انتخاب شما:"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:655
 #: inc/App/Product/ProductVariationImageSwatches.php:887
 msgid "Product quantity"
-msgstr ""
+msgstr "تعداد محصول"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:658
 #: inc/App/Product/ProductVariationImageSwatches.php:890
 msgid "Decrease quantity"
-msgstr ""
+msgstr "کاهش تعداد"
 
 #. translators: %s: sample price amount.
 #: inc/App/Product/ProductVariationImageSwatches.php:772
 msgid "Toman"
-msgstr ""
+msgstr "تومان"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:779
 msgid "Red"
-msgstr ""
+msgstr "قرمز"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:780
 msgid "Blue"
-msgstr ""
+msgstr "آبی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:781
 msgid "Black"
-msgstr ""
+msgstr "مشکی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:786
 msgid "Size"
-msgstr ""
+msgstr "اندازه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:788
 msgid "Small"
-msgstr ""
+msgstr "کوچک"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:811
 #, php-format
 msgid "%d in stock"
-msgstr ""
+msgstr "%d موجود در انبار"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:816
 msgid "Elementor live preview — sample data"
-msgstr ""
+msgstr "پیش‌نمایش زنده Elementor — داده نمونه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:834
 msgid "Color: Red · Size: Medium"
-msgstr ""
+msgstr "رنگ: قرمز · اندازه: متوسط"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:843
 msgid "In stock: 7"
-msgstr ""
+msgstr "موجود در انبار: 7"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1127
 #: inc/App/Product/ProductVariationImageSwatches.php:1341
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:31
 msgid "Variation Image Swatches"
-msgstr ""
+msgstr "سواچ‌های تصویری تنوع"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1128
 msgid "Adds images to attribute terms and variations, plus clickable variation swatches."
-msgstr ""
+msgstr "تصاویر را به مقادیر ویژگی و تنوع‌ها اضافه می‌کند، به‌علاوه سواچ‌های تنوع قابل کلیک."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1132
 msgid "Single product"
-msgstr ""
+msgstr "تک محصول"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1137
 msgid "Swatches on product page"
-msgstr ""
+msgstr "سواچ‌ها در صفحه محصول"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1138
 msgid "Replace the native variable-product form with the swatches UI on single product pages. Used when Elementor is not active; the Elementor widget ignores this option."
-msgstr ""
+msgstr "فرم پیش‌فرض محصول متغیر را با رابط کاربری سواچ در صفحات تک‌محصول جایگزین کنید. زمانی استفاده می‌شود که المنتور فعال نباشد؛ ابزارک المنتور این گزینه را نادیده می‌گیرد."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1146
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:74
 msgid "Options layout"
-msgstr ""
+msgstr "چیدمان گزینه‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1149
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:78
 msgid "Horizontal card"
-msgstr ""
+msgstr "کارت افقی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1150
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:79
 msgid "Vertical card"
-msgstr ""
+msgstr "کارت عمودی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1151
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:80
 msgid "Circular image"
-msgstr ""
+msgstr "تصویر دایره‌ای"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1152
 #: inc/App/Product/ProductVariationImageSwatches.php:1182
@@ -3526,242 +3526,242 @@ msgstr ""
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:109
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:230
 msgid "Compact pill"
-msgstr ""
+msgstr "قرص فشرده"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1153
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:82
 msgid "Image tile"
-msgstr ""
+msgstr "کاشی تصویری"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1163
 msgid "Selection summary"
-msgstr ""
+msgstr "خلاصه انتخاب"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1168
 msgid "Show summary box"
-msgstr ""
+msgstr "نمایش کادر خلاصه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1176
 msgid "Summary layout"
-msgstr ""
+msgstr "چیدمان خلاصه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1179
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:106
 msgid "Horizontal bar"
-msgstr ""
+msgstr "نوار افقی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1180
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:107
 msgid "Stacked card"
-msgstr ""
+msgstr "کارت روی‌هم"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1181
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:108
 msgid "Three-column stats"
-msgstr ""
+msgstr "آمار سه‌ستونه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1183
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:110
 msgid "Highlight card"
-msgstr ""
+msgstr "کارت برجسته"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1190
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:119
 msgid "Show attribute label"
-msgstr ""
+msgstr "نمایش برچسب ویژگی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1198
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:129
 msgid "Show option names"
-msgstr ""
+msgstr "نمایش نام گزینه‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1206
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:139
 msgid "Show option images"
-msgstr ""
+msgstr "نمایش تصاویر گزینه"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1222
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:160
 msgid "Show stock"
-msgstr ""
+msgstr "نمایش موجودی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1230
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:171
 msgid "Show exact stock quantity"
-msgstr ""
+msgstr "نمایش تعداد دقیق موجودی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1241
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:207
 msgid "Add to cart & quantity"
-msgstr ""
+msgstr "افزودن به سبد خرید و تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1246
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:214
 msgid "Show add to cart button"
-msgstr ""
+msgstr "نمایش دکمه افزودن به سبد خرید"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1254
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:223
 msgid "Button & quantity layout"
-msgstr ""
+msgstr "چیدمان دکمه و تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1257
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:227
 msgid "Classic row"
-msgstr ""
+msgstr "ردیف کلاسیک"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1258
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:228
 msgid "Stacked"
-msgstr ""
+msgstr "روی‌هم"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1259
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:229
 msgid "Split"
-msgstr ""
+msgstr "تقسیم‌شده"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1261
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:231
 msgid "Full width"
-msgstr ""
+msgstr "تمام عرض"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1268
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:239
 msgid "Show quantity"
-msgstr ""
+msgstr "نمایش تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1276
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:249
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:594
 msgid "Quantity style"
-msgstr ""
+msgstr "سبک تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1279
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:253
 msgid "Standard box"
-msgstr ""
+msgstr "کادر استاندارد"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1280
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:254
 msgid "Pill"
-msgstr ""
+msgstr "قرص"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1281
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:255
 msgid "Minimal separate"
-msgstr ""
+msgstr "جداگانه حداقلی"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1288
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:263
 msgid "Show + and − buttons"
-msgstr ""
+msgstr "نمایش دکمه‌های + و −"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1296
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:185
 msgid "Hide default WooCommerce dropdown"
-msgstr ""
+msgstr "پنهان‌سازی کشویی پیش‌فرض ووکامرس"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1297
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:189
 msgid "The native selects are hidden while WooCommerce variation and add-to-cart logic stays active."
-msgstr ""
+msgstr "انتخاب‌گرهای بومی در حالی که منطق تنوع و افزودن به سبد خرید ووکامرس فعال باقی می‌ماند، پنهان می‌شوند."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1305
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:283
 msgid "Hide default WooCommerce cart UI"
-msgstr ""
+msgstr "پنهان‌سازی رابط سبد خرید پیش‌فرض ووکامرس"
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1342
 msgid "Replace dropdowns with image and color variation swatches on product pages."
-msgstr ""
+msgstr "کشویی‌ها را با سواچ‌های تنوع تصویری و رنگی در صفحات محصول جایگزین کنید."
 
 #: inc/App/Product/ProductVariationImageSwatches.php:1343
 msgid "Elementor"
-msgstr ""
+msgstr "المنتور"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:66
 msgid "Display & features"
-msgstr ""
+msgstr "نمایش و ویژگی‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:90
 msgid "Show user selection box"
-msgstr ""
+msgstr "نمایش کادر انتخاب کاربر"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:92
 msgid "Yes"
-msgstr ""
+msgstr "بله"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:93
 msgid "No"
-msgstr ""
+msgstr "خیر"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:102
 msgid "Selection summary layout"
-msgstr ""
+msgstr "چیدمان خلاصه انتخاب"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:197
 msgid "In the Elementor editor, when no variable product is in context, the widget renders an interactive sample so you can preview layout and style changes live."
-msgstr ""
+msgstr "در ویرایشگر المنتور، زمانی که محصول متغیری در زمینه نیست، ابزارک یک نمونه تعاملی رندر می‌کند تا بتوانید تغییرات چیدمان و سبک را به‌صورت زنده پیش‌نمایش کنید."
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:287
 msgid "If your single product template also has the WooCommerce Add To Cart widget, enabling this option hides the default UI while the standard form stays active for syncing and order submission."
-msgstr ""
+msgstr "اگر قالب تک‌محصول شما ابزارک افزودن به سبد خرید ووکامرس را دارد، فعال‌سازی این گزینه رابط کاربری پیش‌فرض را پنهان می‌کند در حالی که فرم استاندارد برای همگام‌سازی و ثبت سفارش فعال باقی می‌ماند."
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:296
 msgid "Global style"
-msgstr ""
+msgstr "سبک سراسری"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:312
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:527
 msgid "Typography"
-msgstr ""
+msgstr "تایپوگرافی"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:319
 msgid "Space between attributes"
-msgstr ""
+msgstr "فاصله بین ویژگی‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:331
 msgid "Option cards"
-msgstr ""
+msgstr "کارت‌های گزینه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:338
 msgid "Options gap"
-msgstr ""
+msgstr "فاصله گزینه‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:348
 msgid "Options alignment"
-msgstr ""
+msgstr "تراز گزینه‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:351
 msgid "Start"
-msgstr ""
+msgstr "ابتدا"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:352
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:788
 msgid "Center"
-msgstr ""
+msgstr "وسط"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:353
 msgid "End"
-msgstr ""
+msgstr "انتها"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:361
 msgid "Columns"
-msgstr ""
+msgstr "ستون‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:373
 msgid "Card min width"
-msgstr ""
+msgstr "حداقل عرض کارت"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:386
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:841
 msgid "Padding"
-msgstr ""
+msgstr "حاشیه داخلی"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:411
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:684
 msgid "Normal"
-msgstr ""
+msgstr "عادی"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:413
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:425
@@ -3770,185 +3770,185 @@ msgstr ""
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:703
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:795
 msgid "Background"
-msgstr ""
+msgstr "پس‌زمینه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:423
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:701
 msgid "Hover"
-msgstr ""
+msgstr "شناور"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:463
 msgid "Option name typography"
-msgstr ""
+msgstr "تایپوگرافی نام گزینه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:472
 msgid "Option images"
-msgstr ""
+msgstr "تصاویر گزینه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:490
 msgid "Image radius"
-msgstr ""
+msgstr "شعاع تصویر"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:499
 msgid "Object fit"
-msgstr ""
+msgstr "تطبیق شیء"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:515
 msgid "Attribute titles"
-msgstr ""
+msgstr "عناوین ویژگی"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:531
 msgid "Spacing to options"
-msgstr ""
+msgstr "فاصله تا گزینه‌ها"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:547
 msgid "Buy button & quantity"
-msgstr ""
+msgstr "دکمه خرید و تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:553
 msgid "Gap between button and quantity"
-msgstr ""
+msgstr "فاصله بین دکمه و تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:565
 msgid "Top spacing"
-msgstr ""
+msgstr "فاصله بالا"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:577
 msgid "Group max width"
-msgstr ""
+msgstr "حداکثر عرض گروه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:600
 msgid "Quantity width"
-msgstr ""
+msgstr "عرض تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:630
 msgid "Quantity background"
-msgstr ""
+msgstr "پس‌زمینه تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:636
 msgid "Number color"
-msgstr ""
+msgstr "رنگ عدد"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:642
 msgid "+/− background"
-msgstr ""
+msgstr "پس‌زمینه +/−"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:651
 msgid "+/− color"
-msgstr ""
+msgstr "رنگ +/−"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:665
 msgid "Quantity radius"
-msgstr ""
+msgstr "شعاع تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:673
 msgid "Quantity typography"
-msgstr ""
+msgstr "تایپوگرافی تعداد"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:679
 msgid "Buy button style"
-msgstr ""
+msgstr "سبک دکمه خرید"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:728
 msgid "Button radius"
-msgstr ""
+msgstr "شعاع دکمه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:734
 msgid "Button padding"
-msgstr ""
+msgstr "حاشیه داخلی دکمه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:741
 msgid "Button typography"
-msgstr ""
+msgstr "تایپوگرافی دکمه"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:745
 msgid "Disabled state opacity"
-msgstr ""
+msgstr "شفافیت حالت غیرفعال"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:762
 msgid "User selection box"
-msgstr ""
+msgstr "کادر انتخاب کاربر"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:771
 msgid "Box elements gap"
-msgstr ""
+msgstr "فاصله عناصر کادر"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:784
 msgid "Text align"
-msgstr ""
+msgstr "تراز متن"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:805
 msgid "\"Your selection\" label color"
-msgstr ""
+msgstr "رنگ برچسب «انتخاب شما»"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:810
 msgid "Selected value color"
-msgstr ""
+msgstr "رنگ مقدار انتخاب‌شده"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:815
 msgid "Price color"
-msgstr ""
+msgstr "رنگ قیمت"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:821
 msgid "Stock color"
-msgstr ""
+msgstr "رنگ موجودی"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:847
 msgid "Bottom spacing"
-msgstr ""
+msgstr "فاصله پایین"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:860
 msgid "Box typography"
-msgstr ""
+msgstr "تایپوگرافی کادر"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:865
 msgid "Selected value typography"
-msgstr ""
+msgstr "تایپوگرافی مقدار انتخاب‌شده"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:870
 msgid "Price typography"
-msgstr ""
+msgstr "تایپوگرافی قیمت"
 
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:876
 msgid "Stock typography"
-msgstr ""
+msgstr "تایپوگرافی موجودی"
 
 #: inc/App/Product/ProductWishList.php:478
 msgid "Copy share link"
-msgstr ""
+msgstr "کپی لینک اشتراک‌گذاری"
 
 #: inc/App/Product/ProductWishList.php:482
 msgid "You are viewing a shared wishlist."
-msgstr ""
+msgstr "شما در حال مشاهده یک لیست علاقه‌مندی‌های اشتراکی هستید."
 
 #: inc/App/Product/ProductWishList.php:599
 msgid "Link copied!"
-msgstr ""
+msgstr "لینک کپی شد!"
 
 #: inc/App/Product/ProductWishList.php:600
 msgid "Could not copy link."
-msgstr ""
+msgstr "کپی لینک ممکن نشد."
 
 #: inc/App/Product/ProductWishList.php:654
 msgid "Enable share"
-msgstr ""
+msgstr "فعال‌سازی اشتراک‌گذاری"
 
 #: inc/App/Product/ProductWishList.php:658
 msgid "Let customers copy a public link to share their wishlist."
-msgstr ""
+msgstr "به مشتریان اجازه دهید یک لینک عمومی برای اشتراک‌گذاری لیست علاقه‌مندی‌های خود کپی کنند."
 
 #: inc/App/Product/ProductWishList.php:802
 msgid "Let customers save products to a wishlist and share it."
-msgstr ""
+msgstr "به مشتریان اجازه دهید محصولات را در لیست علاقه‌مندی‌ها ذخیره و به اشتراک بگذارند."
 
 #: inc/App/Tools/AnnouncementBarTools.php:563
 msgid "Show promotional announcement bars with multiple style and display options."
-msgstr ""
+msgstr "نمایش نوارهای اعلان تبلیغاتی با چندین سبک و گزینه نمایش."
 
 #: inc/App/Tools/CurrencySymbolTools.php:152
 msgid "Change the WooCommerce currency symbol and its placement."
-msgstr ""
+msgstr "تغییر نماد ارز ووکامرس و موقعیت قرارگیری آن."
 
 #: inc/Integrations/WooDeveloperFeed.php:30
 msgid "Display the official WooCommerce developer blog feed in your dashboard."
-msgstr ""
+msgstr "نمایش فید رسمی وبلاگ توسعه‌دهندگان ووکامرس در داشبورد شما."
