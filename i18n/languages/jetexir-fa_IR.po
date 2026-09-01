@@ -2834,118 +2834,118 @@ msgstr ""
 #: inc/App/Cart/CartToastNotices.php:134
 #: inc/App/Cart/CartToastNotices.php:293
 msgid "Toast Notices"
-msgstr ""
+msgstr "اعلانی‌ها به‌عنوان توست"
 
 #: inc/App/Cart/CartToastNotices.php:135
 msgid "Control how WooCommerce notices and add-to-cart feedback appear as Toastify popups."
-msgstr ""
+msgstr "نحوه نمایش اعلانی‌ها و بازخورد افزودن به سبد خرید به‌عنوان پاپ‌آپ‌های Toastify را تنظیم کنید."
 
 #: inc/App/Cart/CartToastNotices.php:139
 msgid "Behavior"
-msgstr ""
+msgstr "رفتار"
 
 #: inc/App/Cart/CartToastNotices.php:144
 msgid "Convert WooCommerce notices"
-msgstr ""
+msgstr "تبدیل اعلانی‌های ووکامرس"
 
 #: inc/App/Cart/CartToastNotices.php:145
 msgid "Turn default WooCommerce notices into toasts. Disable to keep native notices."
-msgstr ""
+msgstr "اعلانی‌های پیش‌فرض ووکامرس را به توست تبدیل کنید. غیرفعال کنید تا اعلانی‌های بومی باقی بمانند."
 
 #: inc/App/Cart/CartToastNotices.php:154
 msgid "Corner where toasts appear."
-msgstr ""
+msgstr "گوشه‌ای که توست‌ها در آن نمایش داده می‌شوند."
 
 #: inc/App/Cart/CartToastNotices.php:158
 msgid "Bottom right"
-msgstr ""
+msgstr "پایین راست"
 
 #: inc/App/Cart/CartToastNotices.php:159
 msgid "Bottom left"
-msgstr ""
+msgstr "پایین چپ"
 
 #: inc/App/Cart/CartToastNotices.php:160
 msgid "Top right"
-msgstr ""
+msgstr "بالا راست"
 
 #: inc/App/Cart/CartToastNotices.php:161
 msgid "Top left"
-msgstr ""
+msgstr "بالا چپ"
 
 #: inc/App/Cart/CartToastNotices.php:167
 msgid "Auto dismiss (seconds)"
-msgstr ""
+msgstr "بسته شدن خودکار (ثانیه)"
 
 #: inc/App/Cart/CartToastNotices.php:168
 msgid "Seconds before a toast disappears. Set 0 to keep it until closed."
-msgstr ""
+msgstr "ثانیه‌هایی قبل از محو شدن توست. برای ماندگاری تا بسته شدن، 0 تنظیم کنید."
 
 #: inc/App/Cart/CartToastNotices.php:181
 msgid "Show close button"
-msgstr ""
+msgstr "نمایش دکمه بستن"
 
 #: inc/App/Cart/CartToastNotices.php:189
 msgid "Pause on hover"
-msgstr ""
+msgstr "توقف در شناوری موس"
 
 #: inc/App/Cart/CartToastNotices.php:197
 msgid "Edge offset"
-msgstr ""
+msgstr "فاصله از لبه"
 
 #: inc/App/Cart/CartToastNotices.php:198
 msgid "Distance in pixels from the screen edge."
-msgstr ""
+msgstr "فاصله به پیکسل از لبه صفحه."
 
 #: inc/App/Cart/CartToastNotices.php:214
 msgid "View"
-msgstr ""
+msgstr "مشاهده"
 
 #: inc/App/Cart/CartToastNotices.php:220
 msgid "Visual preset for the toast box."
-msgstr ""
+msgstr "پیش‌تنظیم بصری برای جعبه توست."
 
 #: inc/App/Cart/CartToastNotices.php:225
 msgid "Colored (accent bar)"
-msgstr ""
+msgstr "رنگی (نوار اکسنت)"
 
 #: inc/App/Cart/CartToastNotices.php:226
 msgid "Modern (solid accent)"
-msgstr ""
+msgstr "مدرن (اکسنت یکپارچه)"
 
 #: inc/App/Cart/CartToastNotices.php:227
 msgid "Minimal (outline)"
-msgstr ""
+msgstr "حداقلی (حاشیه‌ای)"
 
 #: inc/App/Cart/CartToastNotices.php:234
 msgid "Used for the side bar, icon and progress on the colored style."
-msgstr ""
+msgstr "برای نوار کناری، آیکون و نشانگر پیشرفت در سبک رنگی استفاده می‌شود."
 
 #: inc/App/Cart/CartToastNotices.php:241
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:395
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:835
 msgid "Corner radius"
-msgstr ""
+msgstr "شعاع گوشه"
 
 #: inc/App/Cart/CartToastNotices.php:254
 msgid "Show icon"
-msgstr ""
+msgstr "نمایش آیکون"
 
 #: inc/App/Cart/CartToastNotices.php:262
 msgid "Custom added text"
-msgstr ""
+msgstr "متن افزودنی سفارشی"
 
 #: inc/App/Cart/CartToastNotices.php:263
 #, php-format
 msgid "Override the add-to-cart message. Use %s for the product name. Leave empty for the default."
-msgstr ""
+msgstr "پیام افزودن به سبد خرید را بازنویسی کنید. از %s برای نام محصول استفاده کنید. برای پیش‌فرض، خالی بگذارید."
 
 #: inc/App/Cart/CartToastNotices.php:294
 msgid "Show WooCommerce notices and add-to-cart feedback as dismissible Toastify popup notifications."
-msgstr ""
+msgstr "اعلانی‌های ووکامرس و بازخورد افزودن به سبد خرید را به‌صورت پاپ‌آپ Toastify قابل بستن نمایش دهید."
 
 #: inc/App/Cart/CartToastNotices.php:295
 msgid "Notices"
-msgstr ""
+msgstr "اعلانی‌ها"
 
 #: inc/App/Cart/FlyCart.php:158
 msgid "Discount"
