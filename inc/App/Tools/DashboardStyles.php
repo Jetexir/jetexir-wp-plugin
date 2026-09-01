@@ -188,12 +188,6 @@ class DashboardStyles extends Addon implements AddonInterface {
     if ( ! WooCommerce::isDashboard() ) {
       return;
     }
-
-    // Temporary diagnostic marker.
-    if ( defined( 'JETEXIR_DEBUG_MODE' ) && JETEXIR_DEBUG_MODE ) {
-      echo '<!-- DashboardStyles renderDashboardContent called -->';
-    }
-
     $bannerEnabled   = (bool) $this->getSetting( 'banner_enabled', false );
     $bannerText      = (string) $this->getSetting( 'banner_text', '' );
     $bannerTextColor = (string) $this->getSetting( 'banner_text_color', Colors::text );
