@@ -2468,6 +2468,210 @@ msgstr ""
 msgid "No entries!"
 msgstr ""
 
+#: inc/App/Tools/DashboardStyles.php:248
+#: inc/App/Tools/DashboardStyles.php:506
+msgid "Dashboard Styles"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:249
+#: inc/App/Tools/DashboardStyles.php:507
+msgid "Restyle the WooCommerce My Account dashboard. Pick a theme, tune colors, add a banner, and customize the greeting."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:253
+#: inc/App/Tools/DashboardStyles.php:258
+msgid "Theme"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:259
+msgid "Preset visual style. "Default" leaves WooCommerce styling untouched."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:264
+msgid "Default (WooCommerce)"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:265
+msgid "Modern"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:266
+msgid "Minimal"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:267
+msgid "Contrast"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:272
+msgid "Navigation position"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:273
+msgid "Where the account navigation menu appears relative to the content."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:278
+msgid "Left"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:279
+msgid "Right"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:280
+msgid "Top"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:288
+msgid "Colors"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:293
+msgid "Accent color"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:294
+msgid "Used for nav highlight, links, and buttons."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:301
+msgid "Accent background"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:302
+msgid "Background of the active nav item."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:309
+msgid "Accent text color"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:310
+msgid "Text color on top of the accent."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:320
+msgid "Banner"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:325
+msgid "Enable banner"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:333
+msgid "Banner text"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:334
+msgid "Text shown in a banner at the top of the dashboard."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:341
+msgid "Banner text color"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:348
+msgid "Banner background"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:355
+msgid "Banner border color"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:365
+msgid "Welcome message"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:370
+msgid "Enable greeting customization"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:378
+msgid "Greeting text"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:379
+msgid "Text shown to the customer. Use {customer_name} as a placeholder for the user display name."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:386
+msgid "Show avatar"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:387
+msgid "Show the customer avatar next to the greeting."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:398
+msgid "Typography and layout"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:403
+msgid "Card shadow color"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:404
+msgid "Color used for the card drop shadow. The shadow offset, blur, and spread are fixed defaults."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:411
+msgid "Base font size"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:412
+msgid "Base font size in pixels for the dashboard content."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:424
+msgid "Menu icon size"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:425
+msgid "Size in pixels of the endpoint icon in the navigation menu."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:437
+msgid "Menu text size"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:438
+msgid "Font size in pixels for the endpoint labels in the menu."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:450
+msgid "Menu item padding"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:451
+msgid "Padding in pixels for each navigation menu item."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:463
+msgid "Card radius"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:464
+msgid "Border radius in pixels for cards, navigation, and form fields."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:476
+msgid "Card padding"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:477
+msgid "Inner padding in pixels for the content panel and cards."
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:508
+msgid "Dashboard"
+msgstr ""
+
+#: inc/App/Tools/DashboardStyles.php:508
+msgid "My account"
+msgstr ""
+
+
 #. Plugin URI of the plugin/theme
 msgid "https://jetexir.ir"
 msgstr ""

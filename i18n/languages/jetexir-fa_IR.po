@@ -199,6 +199,207 @@ msgstr "تنظیمات عمومی"
 msgid "Tools to enhance your WooCommerce orders"
 msgstr "ابزارهایی برای بهبود سفارشات ووکامرس شما"
 
+#: inc/App/Tools/DashboardStyles.php:506
+msgid "Dashboard Styles"
+msgstr "سبک‌های داشبورد"
+
+#: inc/App/Tools/DashboardStyles.php:507
+msgid "Restyle the WooCommerce My Account dashboard. Pick a theme, tune colors, add a banner, and customize the greeting."
+msgstr "استایل داشبورد حساب کاربری ووکامرس را سفارشی کنید. تم مناسب انتخاب کنید، رنگ‌ها را تنظیم کنید، بنر اضافه کنید و پیام خوش‌آمد را شخصی‌سازی کنید."
+
+#: inc/App/Tools/DashboardStyles.php:258
+msgid "Theme"
+msgstr "تم"
+
+#: inc/App/Tools/DashboardStyles.php:259
+msgid "Preset visual style. "Default" leaves WooCommerce styling untouched."
+msgstr "سبک بصری از پیش تنظیم شده. "پیش‌فرض" استایل ووکامرس را بدون تغییر می‌گذارد."
+
+#: inc/App/Tools/DashboardStyles.php:264
+msgid "Default (WooCommerce)"
+msgstr "پیش‌فرض (ووکامرس)"
+
+#: inc/App/Tools/DashboardStyles.php:265
+msgid "Modern"
+msgstr "مدرن"
+
+#: inc/App/Tools/DashboardStyles.php:266
+msgid "Minimal"
+msgstr "حداقلی"
+
+#: inc/App/Tools/DashboardStyles.php:267
+msgid "Contrast"
+msgstr "کنتراست"
+
+#: inc/App/Tools/DashboardStyles.php:272
+msgid "Navigation position"
+msgstr "موقعیت ناوبری"
+
+#: inc/App/Tools/DashboardStyles.php:273
+msgid "Where the account navigation menu appears relative to the content."
+msgstr "این گزینه موقعیت منوی ناوبری حساب نسبت به محتوا را تعیین می‌کند."
+
+#: inc/App/Tools/DashboardStyles.php:278
+msgid "Left"
+msgstr "چپ"
+
+#: inc/App/Tools/DashboardStyles.php:279
+msgid "Right"
+msgstr "راست"
+
+#: inc/App/Tools/AnnouncementBarTools.php:427
+msgid "Top"
+msgstr "بالا"
+
+#: inc/App/Tools/DashboardStyles.php:288
+msgid "Colors"
+msgstr "رنگ‌ها"
+
+#: inc/App/Tools/DashboardStyles.php:293
+msgid "Accent color"
+msgstr "رنگ اکسنت"
+
+#: inc/App/Tools/DashboardStyles.php:294
+msgid "Used for nav highlight, links, and buttons."
+msgstr "برای هایلایت ناوبری، لینک‌ها و دکمه‌ها استفاده می‌شود."
+
+#: inc/App/Tools/DashboardStyles.php:301
+msgid "Accent background"
+msgstr "پس‌زمینه اکسنت"
+
+#: inc/App/Tools/DashboardStyles.php:302
+msgid "Background of the active nav item."
+msgstr "پس‌زمینه آیتم فعال ناوبری."
+
+#: inc/App/Tools/DashboardStyles.php:309
+msgid "Accent text color"
+msgstr "رنگ متن اکسنت"
+
+#: inc/App/Tools/DashboardStyles.php:310
+msgid "Text color on top of the accent."
+msgstr "رنگ متن روی اکسنت."
+
+#: inc/App/Tools/DashboardStyles.php:320
+msgid "Banner"
+msgstr "بنر"
+
+#: inc/App/Tools/DashboardStyles.php:325
+msgid "Enable banner"
+msgstr "فعال‌سازی بنر"
+
+#: inc/App/Tools/DashboardStyles.php:333
+msgid "Banner text"
+msgstr "متن بنر"
+
+#: inc/App/Tools/DashboardStyles.php:334
+msgid "Text shown in a banner at the top of the dashboard."
+msgstr "متنی که در بنر در بالای داشبورد نمایش داده می‌شود."
+
+#: inc/App/Tools/DashboardStyles.php:341
+msgid "Banner text color"
+msgstr "رنگ متن بنر"
+
+#: inc/App/Tools/DashboardStyles.php:348
+msgid "Banner background"
+msgstr "پس‌زمینه بنر"
+
+#: inc/App/Tools/DashboardStyles.php:355
+msgid "Banner border color"
+msgstr "رنگ مرز بنر"
+
+#: inc/App/Tools/DashboardStyles.php:365
+msgid "Welcome message"
+msgstr "پیام خوش‌آمد"
+
+#: inc/App/Tools/DashboardStyles.php:370
+msgid "Enable greeting customization"
+msgstr "فعال‌سازی شخصی‌سازی پیام خوش‌آمد"
+
+#: inc/App/Tools/DashboardStyles.php:378
+msgid "Greeting text"
+msgstr "متن پیام خوش‌آمد"
+
+#: inc/App/Tools/DashboardStyles.php:379
+msgid "Text shown to the customer. Use {customer_name} as a placeholder for the user display name."
+msgstr "متن نمایش داده شده به مشتری. از {customer_name} به عنوان جای‌گر برای نام نمایش کاربر استفاده کنید."
+
+#: inc/App/Tools/DashboardStyles.php:386
+msgid "Show avatar"
+msgstr "نمایش آواتار"
+
+#: inc/App/Tools/DashboardStyles.php:387
+msgid "Show the customer avatar next to the greeting."
+msgstr "نمایش آواتار مشتری کنار پیام خوش‌آمد."
+
+#: inc/App/Tools/DashboardStyles.php:398
+msgid "Typography and layout"
+msgstr "تایپوگرافی و چینش"
+
+#: inc/App/Tools/DashboardStyles.php:403
+msgid "Card shadow color"
+msgstr "رنگ سایه کارت"
+
+#: inc/App/Tools/DashboardStyles.php:404
+msgid "Color used for the card drop shadow. The shadow offset, blur, and spread are fixed defaults."
+msgstr "رنگ استفاده شده برای سایه کارت. گرداندگی، شفافیت و گسترش سایه مقادیر ثابت پیش‌فرض هستند."
+
+#: inc/App/Tools/DashboardStyles.php:411
+msgid "Base font size"
+msgstr "اندازه فونت اصلی"
+
+#: inc/App/Tools/DashboardStyles.php:412
+msgid "Base font size in pixels for the dashboard content."
+msgstr "اندازه فونت اصلی محتوای داشبورد به پیکسل."
+
+#: inc/App/Tools/DashboardStyles.php:424
+msgid "Menu icon size"
+msgstr "اندازه آیکون منو"
+
+#: inc/App/Tools/DashboardStyles.php:425
+msgid "Size in pixels of the endpoint icon in the navigation menu."
+msgstr "اندازه آیکون پایانه در منوی ناوبری به پیکسل."
+
+#: inc/App/Tools/DashboardStyles.php:437
+msgid "Menu text size"
+msgstr "اندازه متن منو"
+
+#: inc/App/Tools/DashboardStyles.php:438
+msgid "Font size in pixels for the endpoint labels in the menu."
+msgstr "اندازه فونت برچسب‌های پایانه در منو به پیکسل."
+
+#: inc/App/Tools/DashboardStyles.php:450
+msgid "Menu item padding"
+msgstr "حاشیه داخلی آیتم منو"
+
+#: inc/App/Tools/DashboardStyles.php:451
+msgid "Padding in pixels for each navigation menu item."
+msgstr "حاشیه داخلی هر آیتم منوی ناوبری به پیکسل."
+
+#: inc/App/Tools/DashboardStyles.php:463
+msgid "Card radius"
+msgstr "شعاع گوشه کارت"
+
+#: inc/App/Tools/DashboardStyles.php:464
+msgid "Border radius in pixels for cards, navigation, and form fields."
+msgstr "شعاع مرز به پیکسل برای کارت‌ها، ناوبری و فیلدهای فرم."
+
+#: inc/App/Tools/DashboardStyles.php:476
+msgid "Card padding"
+msgstr "حاشیه داخلی کارت"
+
+#: inc/App/Tools/DashboardStyles.php:477
+msgid "Inner padding in pixels for the content panel and cards."
+msgstr "حاشیه داخلی به پیکسل برای پنل محتوا و کارت‌ها."
+
+#: inc/Admin/AdminDashboard.php:27 inc/Plugin/Plugin.php:20
+msgid "Dashboard"
+msgstr "داشبورد"
+
+#: inc/App/Tools/DashboardStyles.php:508
+msgid "My account"
+msgstr "حساب کاربری من"
+
+
 #. Plugin Name of the plugin/theme
 #: inc/Admin/AdminPages.php:131 inc/Admin/AdminPages.php:147
 msgid "Jetexir"
