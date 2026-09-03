@@ -1,3 +1,7 @@
+/******/ (() => { // webpackBootstrap
+/*!*********************************************!*\
+  !*** ./assets/js-src/cart-toast-notices.js ***!
+  \*********************************************/
 /**
  * Jetexir - Toast Notices addon
  *
@@ -212,3 +216,6 @@
 
   jQuery(() => new JetexirCartToastNotices());
 })(jQuery);
+
+/******/ })()
+;
