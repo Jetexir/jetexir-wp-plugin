@@ -1343,7 +1343,7 @@ JS;
       'tags'             => [ esc_html__( 'Product', 'jetexir' ), esc_html__( 'Elementor', 'jetexir' ) ],
       'cat'              => 'product',
       'icon'             => $icon,
-      'more_info_link'   => '{jetexir_website}/addons/variation-image-swatches',
+      'more_info_link'   => '{jetexir_website}/addons/variation-swatches',
       'settings_key'     => $this->addonID
     );
   }

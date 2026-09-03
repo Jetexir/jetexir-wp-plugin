@@ -35,6 +35,7 @@ class WooDeveloperFeed extends Addon implements AddonInterface {
       'image_link'     => 'https://developer.woocommerce.com',
       'tags'           => [ esc_html__( 'Feed', 'jetexir' ) ],
       'cat'            => 'utility',
+      'more_info_link' => '{jetexir_website}/addons/woo-developer-feed',
     );
   }
 }

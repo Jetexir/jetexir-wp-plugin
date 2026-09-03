@@ -975,7 +975,7 @@ class ProductExtraFields extends Addon implements AddonInterface {
       'tags'           => [ esc_html__( 'Product', 'jetexir' ), esc_html__( 'Cart', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,
-      'more_info_link' => '{jetexir_website}/addons/product-extra-fields',
+      'more_info_link' => '{jetexir_website}/addons/extra-fields',
       'settings_key'   => $this->addonID,
     );
   }
