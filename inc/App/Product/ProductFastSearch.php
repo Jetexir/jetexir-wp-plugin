@@ -9,19 +9,19 @@ use Jetexir\Addons\Addon;
 use Jetexir\Helper\{Assets, Nonce, Param, WooCommerce};
 use Jetexir\Interfaces\AddonInterface;
 
-class ProductAjaxSearch extends Addon implements AddonInterface {
+class ProductFastSearch extends Addon implements AddonInterface {
 
-  public string $addonID = 'product-ajax-search';
+  public string $addonID = 'product-fast-search';
 
   public string $currentTab = 'product';
 
-  public string $currentSection = 'ajax-search';
+  public string $currentSection = 'fast-search';
 
-  private const AJAX_ACTION = 'jetexir_ajax_search';
+  private const AJAX_ACTION = 'jetexir_product_fast_search';
 
   public function initAction(): void {
-    add_action( 'wp_ajax_' . self::AJAX_ACTION, [ $this, 'ajaxSearch' ] );
-    add_action( 'wp_ajax_nopriv_' . self::AJAX_ACTION, [ $this, 'ajaxSearch' ] );
+    add_action( 'wp_ajax_' . self::AJAX_ACTION, [ $this, 'fastSearch' ] );
+    add_action( 'wp_ajax_nopriv_' . self::AJAX_ACTION, [ $this, 'fastSearch' ] );
   }
 
   /**
@@ -42,23 +42,23 @@ class ProductAjaxSearch extends Addon implements AddonInterface {
     $debugName     = JETEXIR_DEBUG_MODE ? '' : '.min';
 
     wp_enqueue_style(
-      JETEXIR_PLUGIN_SLUG . '-product-ajax-search-style',
-      Assets::url( 'css/product-ajax-search' . $debugName . '.css' ),
+      JETEXIR_PLUGIN_SLUG . '-product-fast-search-style',
+      Assets::url( 'css/product-fast-search' . $debugName . '.css' ),
       [],
       $pluginVersion
     );
 
     wp_enqueue_script(
-      JETEXIR_PLUGIN_SLUG . '-product-ajax-search-script',
-      Assets::url( 'js/product-ajax-search' . $debugName . '.js' ),
+      JETEXIR_PLUGIN_SLUG . '-product-fast-search-script',
+      Assets::url( 'js/product-fast-search' . $debugName . '.js' ),
       [ JETEXIR_PLUGIN_SLUG . '-global', 'jquery' ],
       $pluginVersion,
       [ 'in_footer' => true ]
     );
 
     wp_localize_script(
-      JETEXIR_PLUGIN_SLUG . '-product-ajax-search-script',
-      JETEXIR_PLUGIN_KEYCAP . 'AjaxSearch',
+      JETEXIR_PLUGIN_SLUG . '-product-fast-search-script',
+      JETEXIR_PLUGIN_KEYCAP . 'FastSearch',
       [
         'action'      => self::AJAX_ACTION,
         'nonce'       => Nonce::create(),
@@ -78,7 +78,7 @@ class ProductAjaxSearch extends Addon implements AddonInterface {
    *
    * @return void
    */
-  public function ajaxSearch(): void {
+  public function fastSearch(): void {
     if ( ! Nonce::verify() ) {
       wp_send_json_error( [
         'error'   => 'nonce-invalid',
@@ -211,7 +211,7 @@ class ProductAjaxSearch extends Addon implements AddonInterface {
 
   public function addSectionSettings( $sections ): array {
     $sections[ $this->currentSection ] = array(
-      'title'        => esc_html__( 'Ajax Search', 'jetexir' ),
+      'title'        => esc_html__( 'Fast Search', 'jetexir' ),
       'desc'         => esc_html__( 'Live product search dropdown for the WordPress and WooCommerce search forms.', 'jetexir' ),
       'settings_key' => $this->addonID,
       'settings'     => array(
@@ -221,7 +221,7 @@ class ProductAjaxSearch extends Addon implements AddonInterface {
         ),
         'search_enable'             => array(
           'id'       => 'search_enable',
-          'title'    => esc_html__( 'Enable ajax search', 'jetexir' ),
+          'title'    => esc_html__( 'Enable fast search', 'jetexir' ),
           'type'     => 'toggle',
           'value'    => 1,
           'default'  => true,
@@ -319,12 +319,12 @@ class ProductAjaxSearch extends Addon implements AddonInterface {
 
     return array(
       'id'             => $this->addonID,
-      'title'          => esc_html__( 'Ajax Search', 'jetexir' ),
-      'desc'           => esc_html__( 'Live AJAX product search dropdown for WordPress and WooCommerce search forms.', 'jetexir' ),
+      'title'          => esc_html__( 'Fast Search', 'jetexir' ),
+      'desc'           => esc_html__( 'Live product search dropdown for WordPress and WooCommerce search forms.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
       'icon'           => $icon,
-      'more_info_link' => '{jetexir_website}/addons/ajax-search',
+      'more_info_link' => '{jetexir_website}/addons/fast-search',
       'settings_key'   => $this->addonID
     );
   }

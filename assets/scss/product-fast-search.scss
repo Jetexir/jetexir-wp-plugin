@@ -1,11 +1,11 @@
 @use "utilities/variables" as variables;
 
 /* Jetexir Ajax Product Search dropdown */
-.jetexir-ajax-search-field {
+.jetexir-fast-search-field {
   position: relative;
 }
 
-.jetexir-ajax-search-results {
+.jetexir-fast-search-results {
   display: none;
   position: absolute;
   z-index: 99999;
@@ -30,7 +30,7 @@
   }
 }
 
-.jetexir-ajax-search-item {
+.jetexir-fast-search-item {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -45,7 +45,7 @@
   }
 }
 
-.jetexir-ajax-search-thumb {
+.jetexir-fast-search-thumb {
   flex: 0 0 56px;
   width: 56px;
   height: 56px;
@@ -61,12 +61,12 @@
   }
 }
 
-.jetexir-ajax-search-info {
+.jetexir-fast-search-info {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.jetexir-ajax-search-title {
+.jetexir-fast-search-title {
   font-weight: 600;
   font-size: 14px;
   line-height: 1.35;
@@ -76,7 +76,7 @@
   text-overflow: ellipsis;
 }
 
-.jetexir-ajax-search-price {
+.jetexir-fast-search-price {
   font-size: 13px;
   color: variables.$primary;
   margin-top: 2px;
@@ -87,7 +87,7 @@
   }
 }
 
-.jetexir-ajax-search-actions {
+.jetexir-fast-search-actions {
   margin-top: 6px;
 
   .button,
@@ -98,8 +98,8 @@
   }
 }
 
-.jetexir-ajax-search-loading,
-.jetexir-ajax-search-empty {
+.jetexir-fast-search-loading,
+.jetexir-fast-search-empty {
   padding: 12px 10px;
   font-size: 13px;
   color: #777;
@@ -107,24 +107,24 @@
 }
 
 @media (max-width: 480px) {
-  .jetexir-ajax-search-thumb {
+  .jetexir-fast-search-thumb {
     flex-basis: 44px;
     width: 44px;
     height: 44px;
   }
 
-  .jetexir-ajax-search-title {
+  .jetexir-fast-search-title {
     font-size: 13px;
   }
 }
 
 /*
  * The dropdown (above) is absolutely positioned relative to its search form
- * (.jetexir-ajax-search-field). If the form itself is display:flex the absolute
+ * (.jetexir-fast-search-field). If the form itself is display:flex the absolute
  * child is still taken out of flow, so it keeps full width, but we make sure the
  * form is positioned and allowed to grow so the dropdown spans the whole form.
  */
-form.jetexir-ajax-search-field {
+form.jetexir-fast-search-field {
   position: relative;
   width: 100%;
   flex: 1 1 auto;

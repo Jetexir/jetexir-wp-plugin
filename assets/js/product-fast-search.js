@@ -1,23 +1,27 @@
+/******/ (() => { // webpackBootstrap
+/*!**********************************************!*\
+  !*** ./assets/js-src/product-fast-search.js ***!
+  \**********************************************/
 /**
- * Jetexir Ajax Product Search
+ * Jetexir Fast Product Search
  *
  * Attaches a live results dropdown to any WordPress or WooCommerce search form
  * found on the page (an <input name="s"> inside a <form>). It sends the typed
  * term to the wp_ajax handler through the Jetexir global object.
  *
  * Class-based structure:
- *   - JetexirProductAjaxSearchForm    wraps a single search form and owns its request state.
- *   - JetexirProductAjaxSearchController  holds shared config, scans forms, observes dynamic forms.
+ *   - JetexirProductFastSearchForm    wraps a single search form and owns its request state.
+ *   - JetexirProductFastSearchController  holds shared config, scans forms, observes dynamic forms.
  *
- * Names are prefixed with the plugin (Jetexir) and add-on (ProductAjaxSearch)
+ * Names are prefixed with the plugin (Jetexir) and add-on (ProductFastSearch)
  * identifiers to avoid collisions with other scripts on the page.
  */
 (function ($) {
   'use strict';
 
-  const NS = 'JetexirAjaxSearch';
+  const NS = 'JetexirFastSearch';
 
-  function jetexirProductAjaxSearchEscapeHtml(str) {
+  function jetexirProductFastSearchEscapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -28,7 +32,7 @@
   /**
    * One live-search instance bound to a single <form>.
    */
-  class JetexirProductAjaxSearchForm {
+  class JetexirProductFastSearchForm {
     constructor(form, config) {
       this.$form = $(form);
       this.config = config;
@@ -46,14 +50,14 @@
 
     init() {
       // Guard against double-binding the same form.
-      if (this.$form.data('jetexir-ajax-search')) {
+      if (this.$form.data('jetexir-fast-search')) {
         return;
       }
-      this.$form.data('jetexir-ajax-search', 1);
+      this.$form.data('jetexir-fast-search', 1);
 
       this.$results = $(
-        '<div class="jetexir-ajax-search-results" role="listbox" aria-label="' +
-        jetexirProductAjaxSearchEscapeHtml(this.config.searching || 'Search results') +
+        '<div class="jetexir-fast-search-results" role="listbox" aria-label="' +
+        jetexirProductFastSearchEscapeHtml(this.config.searching || 'Search results') +
         '"></div>'
       );
 
@@ -67,7 +71,7 @@
         $field = this.$input.parent();
       }
       this.$field = $field;
-      $field.addClass('jetexir-ajax-search-field');
+      $field.addClass('jetexir-fast-search-field');
       this.$input.attr('autocomplete', 'off');
       $field.append(this.$results);
 
@@ -81,7 +85,7 @@
       });
 
       this.$input.on('focus', () => {
-        JetexirProductAjaxSearchController.closeAll(this.$results);
+        JetexirProductFastSearchController.closeAll(this.$results);
         if (this.$results.children().length) {
           this.$results.addClass('jetexir-open');
         }
@@ -90,7 +94,7 @@
       // Prevent the dropdown click from being stolen by the form submit.
       this.$results.on('click', 'a', (e) => e.stopPropagation());
 
-      this.$form.on('submit', () => JetexirProductAjaxSearchController.closeAll());
+      this.$form.on('submit', () => JetexirProductFastSearchController.closeAll());
     }
 
     doSearch() {
@@ -107,8 +111,8 @@
 
       this.$results.addClass('jetexir-loading').addClass('jetexir-open');
       this.$results.html(
-        '<div class="jetexir-ajax-search-loading">' +
-        jetexirProductAjaxSearchEscapeHtml(this.config.searching || 'Searching...') +
+        '<div class="jetexir-fast-search-loading">' +
+        jetexirProductFastSearchEscapeHtml(this.config.searching || 'Searching...') +
         '</div>'
       );
 
@@ -138,22 +142,22 @@
     buildItem(item) {
       const $link = $('<a>', {
         href: item.url,
-        'class': 'jetexir-ajax-search-item jetexir-ajax-search-' + item.type,
+        'class': 'jetexir-fast-search-item jetexir-fast-search-' + item.type,
       });
 
       if (item.thumb) {
-        $link.append($('<div class="jetexir-ajax-search-thumb">').html(item.thumb));
+        $link.append($('<div class="jetexir-fast-search-thumb">').html(item.thumb));
       }
 
-      const $info = $('<div class="jetexir-ajax-search-info">');
-      $info.append($('<div class="jetexir-ajax-search-title">').text(item.title));
+      const $info = $('<div class="jetexir-fast-search-info">');
+      $info.append($('<div class="jetexir-fast-search-title">').text(item.title));
 
       if (item.price) {
-        $info.append($('<div class="jetexir-ajax-search-price">').html(item.price));
+        $info.append($('<div class="jetexir-fast-search-price">').html(item.price));
       }
 
       if (item.add_to_cart) {
-        $info.append($('<div class="jetexir-ajax-search-actions">').html(item.add_to_cart));
+        $info.append($('<div class="jetexir-fast-search-actions">').html(item.add_to_cart));
       }
 
       $link.append($info);
@@ -165,7 +169,7 @@
 
       if (data.count === 0) {
         this.$results.append(
-          $('<div class="jetexir-ajax-search-empty">').text(this.config.noResults || 'No results found.')
+          $('<div class="jetexir-fast-search-empty">').text(this.config.noResults || 'No results found.')
         );
         return;
       }
@@ -179,7 +183,7 @@
   /**
    * Page-level controller: reads config, scans forms, observes dynamic forms.
    */
-  const JetexirProductAjaxSearchController = {
+  const JetexirProductFastSearchController = {
     config: {},
 
     init() {
@@ -192,7 +196,7 @@
 
       // Close dropdowns on outside click.
       $(document).on('click', (e) => {
-        if (!$(e.target).closest('.jetexir-ajax-search-field').length) {
+        if (!$(e.target).closest('.jetexir-fast-search-field').length) {
           this.closeAll();
         }
       });
@@ -202,7 +206,7 @@
         const observer = new MutationObserver((mutations) => {
           mutations.forEach((mutation) => {
             $(mutation.addedNodes).find('form input[name="s"]').each(function () {
-              new JetexirProductAjaxSearchForm($(this).closest('form'), JetexirProductAjaxSearchController.config);
+              new JetexirProductFastSearchForm($(this).closest('form'), JetexirProductFastSearchController.config);
             });
           });
         });
@@ -214,15 +218,18 @@
       $('form').each(function () {
         const $form = $(this);
         if ($form.find('input[name="s"]').length) {
-          new JetexirProductAjaxSearchForm($form, JetexirProductAjaxSearchController.config);
+          new JetexirProductFastSearchForm($form, JetexirProductFastSearchController.config);
         }
       });
     },
 
     closeAll(except) {
-      $('.jetexir-ajax-search-results').not(except).removeClass('jetexir-open').empty();
+      $('.jetexir-fast-search-results').not(except).removeClass('jetexir-open').empty();
     },
   };
 
-  $(document).ready(() => JetexirProductAjaxSearchController.init());
+  $(document).ready(() => JetexirProductFastSearchController.init());
 })(jQuery);
+
+/******/ })()
+;
