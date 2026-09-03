@@ -1,8 +1,9 @@
 === Jetexir for WooCommerce ===
 Contributors: parselearn
+Donate link: https://jetexir.ir/donate
 Tags: WooCommerce, Product, Cart, Checkout, Order
 Requires at least: 6.7
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.1
 License: GPLv3
@@ -14,20 +15,18 @@ Jetexir integrates with WooCommerce to help you further enhance your website.
 
 ### Jetexir for WooCommerce
 
-Jetexir is the enhancement suite built for independent WooCommerce store owners who have outgrown the default setup but are not ready to commission a custom build — typically shops running a focused catalog of 50–5,000 products and processing anywhere from their first few hundred to tens of thousands of orders. It ships 22 production-ready add-ons that lift conversions, streamline fulfillment, and polish your storefront without writing code.
+Jetexir is the enhancement suite built for independent WooCommerce store owners who have outgrown the default setup but are not ready to commission a custom build — typically shops running a focused catalog of 50–5,000 products and processing anywhere from their first few hundred to tens of thousands of orders. It ships 24 production-ready add-ons that lift conversions, streamline fulfillment, and polish your storefront without writing code.
 
-**Free forever.** Jetexir is 100% free and open source (GPLv3) — no licenses, no tiers, no hidden upsells. [Get the 22 Free Addons](#pricing) and unlock every feature today.
+**Free forever.** Jetexir is 100% free and open source (GPLv3) — no licenses, no tiers, no hidden upsells. [Get the 24 Free Addons](#pricing) and unlock every feature today.
 
 = Key Features: =
 
-* Sale & Price Tools: Customizable sale badges with percentage discounts, sale progress bars, and flexible variable price variations
-* Product Enhancements: Product comparison, wish lists, quantity field controls, and call-for-price functionality
-* Customer Engagement: Social sharing buttons, FAQ sections, and related products to keep shoppers on your site
-* Streamlined Shopping: Fly Cart and Menu Cart options for convenient access to the shopping cart
-* Checkout & Order Management: Customizable checkout fields, custom order statuses, and order number customization
-* Branding Tools: Announcement bars and custom currency symbols to personalize your store
-* Style Customizer: Global color and style controls to match your brand identity
-* WordPress Enhancements: Useful tools to enhance your WordPress site beyond WooCommerce
+* Product Discovery: Fast Search live product dropdown, related products slider, side-by-side product comparison, and shareable wishlists
+* Product Page: Image and color variation swatches, advanced variable pricing display, sale badges with discount percentages, sale progress bars, quantity steppers with min/max limits, call-for-price buttons, priced extra fields, product FAQs, and social share buttons
+* Streamlined Shopping: Slide-in Fly Cart, Menu Cart with dropdown, and dismissible toast notifications
+* Checkout & Order Management: Custom checkout fields with validation rules, first-order discount coupons, custom order statuses with email control, and custom order numbers
+* Branding & Style: Announcement bars, custom currency symbols, My Account dashboard styles, and a global style customizer to match your brand identity
+* WordPress & Dashboard: SVG media support, debug mode, and the official WooCommerce developer blog feed
 
 Jetexir transforms your WooCommerce store into a more engaging, user-friendly shopping destination while giving you powerful tools to manage every aspect of the customer journey.
 
@@ -53,9 +52,9 @@ Jetexir is open source project, you can find source in [GitHub](https://github.c
 
 == Pricing ==
 
-Jetexir is **free forever**. It is released under the GPLv3 license as a fully open-source project — all 22 add-ons are included at no cost, with no premium tier, no license key, and no hidden upsells. Use it on unlimited sites, modify it, and contribute back on [GitHub](https://github.com/Jetexir/jetexir-wp-plugin).
+Jetexir is **free forever**. It is released under the GPLv3 license as a fully open-source project — all 24 add-ons are included at no cost, with no premium tier, no license key, and no hidden upsells. Use it on unlimited sites, modify it, and contribute back on [GitHub](https://github.com/Jetexir/jetexir-wp-plugin).
 
-[Get the 22 Free Addons](#installation) and start using every feature today.
+[Get the 24 Free Addons](#installation) and start using every feature today.
 
 == External services ==
 
@@ -103,6 +102,32 @@ Manual installation method requires downloading the WooCommerce plugin and uploa
 
 Automatic updates should work smoothly, but we still recommend you back up your site.
 
+== Frequently Asked Questions ==
+
+= Is Jetexir free? =
+
+Yes. Jetexir is released under the GPLv3 license at no cost. All features and add-ons are included.
+
+= How many add-ons are included? =
+
+The current release ships 24 add-ons across product, cart, checkout, order, customizations, and utility categories.
+
+= Do I need to write code or hire a developer? =
+
+No coding is required. Every add-on is controlled through toggle switches and settings fields in the Jetexir admin panel, so most stores are up and running in minutes.
+
+= What does Jetexir require? =
+
+Jetexir requires WordPress 6.7 or greater and PHP 7.4 or greater, and it depends on an active WooCommerce installation.
+
+= How do I turn a feature on or off? =
+
+Visit Jetexir in your WordPress dashboard and toggle individual add-ons on or off. Disabled add-ons do not load their hooks, scripts, or styles on the frontend or admin.
+
+= Will my settings survive a plugin update? =
+
+Yes. Your settings are stored in the WordPress options table and are preserved across updates.
+
 == Screenshots ==
 
 1. Dashboard tab
@@ -115,17 +140,31 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 8. Product Related
 9. Product Call for Price
 10. Product Sale Progress Bar
+11. Product Variation Image Swatches
+12. Product Extra Fields
+13. Product Fast Search
 20. Fly Cart
 21. Menu Cart
+22. Toast Notices
 30. Checkout Fields
 40. Order Custom Statuses
 41. Order Number
+42. First Order Coupon
 50. Announcement Bar
 51. Currency Symbol
+52. Dashboard Styles
 60. WordPress enhance tools
 70. Addons page
 
 == Changelog ==
+### 1.1 - 2026-09-03
+- **Added:** Product Extra Fields with priced options stored as cart item metadata and copied into order items.
+- **Added:** Product Variation Image Swatches replacing dropdowns with image and color variation swatches, plus an Elementor widget.
+- **Added:** Product Fast Search with a live AJAX product search dropdown for WordPress and WooCommerce search forms.
+- **Added:** Cart Toast Notices converting WooCommerce notices into dismissible toast popups.
+- **Added:** First Order Coupon offering a discount to customers placing their first order.
+- **Added:** Dashboard Styles to style the WooCommerce My Account dashboard with theme presets, accent colors, and an optional banner.
+
 ### 1.0.1 - 2026-08-15
 - **Fixed:** Output escaping issues in settings fields, admin templates, data table rendering, and the announcement bar.
 - **Improved:** Added PHP DocBlocks for hooks, filters, actions, and settings across the codebase.
