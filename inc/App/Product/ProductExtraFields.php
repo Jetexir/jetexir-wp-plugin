@@ -966,7 +966,7 @@ class ProductExtraFields extends Addon implements AddonInterface {
    * @return array Addon title, description, tags, category, icon, and more info link.
    */
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><path stroke-linecap="round" d="M4 6h16M4 12h9m-9 6h7"/><circle cx="18" cy="15" r="3"/><path stroke-linecap="round" d="m20.5 17.5 1.5 1.5"/></g></svg>';
+    $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="#873eff" stroke="#873eff" stroke-width=".648" viewBox="0 0 24 24"><path d="M22 6H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm0 4H2V7h20v3h.001M22 17H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zm0 4H2v-3h20v3h.001M10 14v1H2v-1zM2 3h8v1H2z"/></svg>';
 
     return array(
       'id'             => $this->addonID,
