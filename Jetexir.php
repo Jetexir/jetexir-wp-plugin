@@ -4,7 +4,7 @@
  * Plugin URI:              https://jetexir.ir
  * Donate link:             https://jetexir.ir/donate
  * Description:             Jetexir, First plugin you need for your WooCommerce store.
- * Version:                 1.0.1
+ * Version:                 1.1
  * Author:                  Parsa Kafi
  * Author URI:              https://parsa.ws
  * Text Domain:             jetexir
