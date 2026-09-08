@@ -20,6 +20,7 @@ class Product {
     new ProductVariationImageSwatches();
     new ProductExtraFields();
     new ProductFastSearch();
+    new ProductReviewBooster();
   }
 
   /**

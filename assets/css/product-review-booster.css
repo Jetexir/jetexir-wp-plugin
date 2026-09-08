@@ -1,0 +1,89 @@
+/*!**************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./assets/scss/product-review-booster.scss ***!
+  \**************************************************************************************************************************************************************/
+#reviews .jetexir-prb-list .commentlist li .comment_container .comment-text {
+  width: 100%;
+  float: none;
+}
+#reviews .jetexir-prb-list .commentlist li .comment_container .comment-text .star-rating *[itemprop=ratingValue] {
+  display: none;
+}
+
+.jetexir-prb-wrap {
+  --jetexir-prb-gap: 14px;
+  --jetexir-prb-star: #f5a623;
+}
+.jetexir-prb-wrap .jetexir-prb-summary {
+  margin-block-end: var(--jetexir-prb-gap);
+}
+.jetexir-prb-wrap .jetexir-prb-summary .jetexir-prb-summary-average {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jetexir-prb-wrap .jetexir-prb-summary .jetexir-prb-summary-average .star-rating {
+  float: none;
+}
+.jetexir-prb-wrap .jetexir-prb-summary .jetexir-prb-summary-average strong {
+  font-size: 1.2em;
+}
+.jetexir-prb-wrap .jetexir-prb-summary .jetexir-prb-summary-count {
+  margin: 4px 0 0;
+  opacity: 0.75;
+}
+.jetexir-prb-wrap .jetexir-prb-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jetexir-prb-gap);
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-loading,
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-empty,
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-error {
+  opacity: 0.7;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-error {
+  color: #b32d2e;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 8px;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-meta .jetexir-prb-item-avatar img {
+  border-radius: 50%;
+  display: block;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-meta .jetexir-prb-item-author {
+  display: flex;
+  flex-direction: column;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-meta .jetexir-prb-item-author .jetexir-prb-item-verified {
+  font-size: 0.78em;
+  color: #1a7f37;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-meta .jetexir-prb-item-date {
+  margin-inline-start: auto;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-stars {
+  display: inline-block;
+  margin-block-end: 6px;
+  color: var(--jetexir-prb-star);
+  letter-spacing: 2px;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-content p {
+  margin: 0 0 0.5em;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-item .jetexir-prb-item-content p:last-child {
+  margin-block-end: 0;
+}
+.jetexir-prb-wrap .jetexir-prb-list .jetexir-prb-more-button {
+  align-self: center;
+}

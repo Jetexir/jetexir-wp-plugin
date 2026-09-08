@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Jetexir\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 16:51+0330\n"
-"PO-Revision-Date: 2026-09-03 16:51+0330\n"
+"POT-Creation-Date: 2026-09-07 23:15+0330\n"
+"PO-Revision-Date: 2026-09-07 23:15+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fa_IR\n"
@@ -520,7 +520,7 @@ msgid "Product price"
 msgstr "قیمت محصولات"
 
 #: inc/App/Cart/FlyCart.php:358 inc/App/Cart/MenuCart.php:176
-#: inc/App/Product/Product.php:32 inc/App/Product/ProductExtraFields.php:822
+#: inc/App/Product/Product.php:33 inc/App/Product/ProductExtraFields.php:822
 #: inc/App/Product/ProductRelated.php:265
 msgid "Price"
 msgstr "قیمت"
@@ -1336,23 +1336,23 @@ msgid ""
 msgstr ""
 "وضعیت‌های سفارش سفارشی ایجاد کنید و اعلان‌های ایمیلی ووکامرس آن‌ها را مدیریت کنید."
 
-#: inc/App/Product/Product.php:33
+#: inc/App/Product/Product.php:34
 msgid "Stock"
 msgstr "موجودی"
 
-#: inc/App/Product/Product.php:34
+#: inc/App/Product/Product.php:35
 msgid "Rating"
 msgstr "امتیاز"
 
-#: inc/App/Product/Product.php:35 inc/App/Product/ProductRelated.php:329
+#: inc/App/Product/Product.php:36 inc/App/Product/ProductRelated.php:329
 msgid "Brand"
 msgstr "برند"
 
-#: inc/App/Product/Product.php:36
+#: inc/App/Product/Product.php:37
 msgid "Dimensions"
 msgstr "ابعاد"
 
-#: inc/App/Product/Product.php:37
+#: inc/App/Product/Product.php:38
 msgid "Weight"
 msgstr "وزن"
 
@@ -1762,6 +1762,7 @@ msgid "Searching..."
 msgstr "در حال جستجو..."
 
 #: inc/App/Product/ProductFastSearch.php:85
+#: inc/App/Product/ProductReviewBooster.php:375
 msgid "Security check failed, please refresh the page."
 msgstr "بررسی امنیتی ناموفق بود، لطفاً صفحه را بازخوانی کنید."
 
@@ -2235,6 +2236,151 @@ msgstr "مرتبط"
 #: inc/App/Product/ProductRelated.php:539
 msgid "Show related products by category, tag, attribute, or manual selection."
 msgstr "نمایش محصولات مرتبط بر اساس دسته، برچسب، ویژگی یا انتخاب دستی."
+
+#: inc/App/Product/ProductReviewBooster.php:170
+msgid "Reviews"
+msgstr "نظرات"
+
+#. translators: %d: review count
+#: inc/App/Product/ProductReviewBooster.php:178
+#, php-format
+msgid "Reviews (%d)"
+msgstr "نظرات (%d)"
+
+#. translators: %d: review count
+#: inc/App/Product/ProductReviewBooster.php:268
+#, php-format
+msgid "Based on %d review"
+msgid_plural "Based on %d reviews"
+msgstr[0] ""
+"بر اساس یک نظر\n"
+"\n"
+"براساس %d نظر"
+msgstr[1] "بر اساس %d نظر"
+
+#: inc/App/Product/ProductReviewBooster.php:286
+#: inc/App/Product/ProductReviewBooster.php:675
+msgid "Load more reviews"
+msgstr "بارگذاری نظرات بیشتر"
+
+#: inc/App/Product/ProductReviewBooster.php:289
+msgid "Loading more reviews..."
+msgstr "در حال بارگذاری نظرات بیشتر..."
+
+#: inc/App/Product/ProductReviewBooster.php:386
+msgid "Invalid product."
+msgstr "محصول نامعتبر است."
+
+#: inc/App/Product/ProductReviewBooster.php:674
+msgid "There are no reviews yet."
+msgstr "هنوز نظری وجود ندارد."
+
+#: inc/App/Product/ProductReviewBooster.php:676
+msgid "Could not load reviews. Please try again."
+msgstr "بارگذاری نظرات ممکن نشد. لطفاً دوباره تلاش کنید."
+
+#: inc/App/Product/ProductReviewBooster.php:677
+msgid "Verified owner"
+msgstr "خریدار تأیید شده"
+
+#: inc/App/Product/ProductReviewBooster.php:692
+#: inc/App/Product/ProductReviewBooster.php:798
+msgid "Review Booster"
+msgstr "تقویت‌کننده نظرات"
+
+#: inc/App/Product/ProductReviewBooster.php:693
+#: inc/App/Product/ProductReviewBooster.php:799
+msgid ""
+"Make the native WooCommerce reviews load faster. Cached rating aggregates, lazy "
+"review list, and zero frontend weight outside product pages."
+msgstr ""
+"بارگذاری نظرات بومی ووکامرس را سریع‌تر کنید. میانگین امتیازات ذخیره‌شده، فهرست "
+"تنبل نظرات، و بدون بار اضافی در فرانت‌اند خارج از صفحات محصول."
+
+#: inc/App/Product/ProductReviewBooster.php:697
+msgid "Cached aggregates"
+msgstr "میانگین‌های ذخیره‌شده"
+
+#: inc/App/Product/ProductReviewBooster.php:702
+msgid "Cache rating aggregates"
+msgstr "ذخیره میانگین امتیازات"
+
+#: inc/App/Product/ProductReviewBooster.php:703
+msgid ""
+"Serve the average rating, review count, and star distribution from a cache "
+"instead of recalculating them on every page load."
+msgstr ""
+"میانگین امتیاز، تعداد نظرات و توزیع ستاره‌ها را به جای محاسبه مجدد در هر بارگذاری "
+"صفحه، از کش ارائه کنید."
+
+#: inc/App/Product/ProductReviewBooster.php:711
+msgid "Cache lifetime (hours)"
+msgstr "طول عمر کش (ساعت)"
+
+#: inc/App/Product/ProductReviewBooster.php:712
+msgid ""
+"How long the aggregate cache lives. The cache is refreshed automatically "
+"whenever a review is added, approved, edited, or deleted. Set 0 for no "
+"expiration."
+msgstr ""
+"مدت زمان نگهداری کش میانگین. کش به طور خودکار با افزودن، تأیید، ویرایش یا حذف هر "
+"نظر به‌روز می‌شود. برای بدون انقضا، 0 تنظیم کنید."
+
+#: inc/App/Product/ProductReviewBooster.php:727
+msgid "Lazy review list"
+msgstr "فهرست تنبل نظرات"
+
+#: inc/App/Product/ProductReviewBooster.php:732
+msgid "Lazy load the review list"
+msgstr "بارگذاری تنبل فهرست نظرات"
+
+#: inc/App/Product/ProductReviewBooster.php:733
+msgid ""
+"Load the review list via AJAX after the page renders, keeping the product page "
+"response light."
+msgstr ""
+"فهرست نظرات پس از رندر صفحه از طریق AJAX بارگذاری شود تا پاسخ صفحه محصول سبک "
+"بماند."
+
+#: inc/App/Product/ProductReviewBooster.php:741
+msgid "Reviews per page"
+msgstr "تعداد نظرات در هر صفحه"
+
+#: inc/App/Product/ProductReviewBooster.php:742
+msgid "Number of reviews loaded per AJAX request."
+msgstr "تعداد نظرات بارگذاری‌شده در هر درخواست AJAX."
+
+#: inc/App/Product/ProductReviewBooster.php:754
+msgid "Show summary header"
+msgstr "نمایش سربرگ خلاصه"
+
+#: inc/App/Product/ProductReviewBooster.php:755
+msgid "Show the average rating and total review count above the list."
+msgstr "میانگین امتیاز و تعداد کل نظرات را بالای فهرست نمایش دهید."
+
+#: inc/App/Product/ProductReviewBooster.php:763
+msgid "Show count in tab title"
+msgstr "نمایش تعداد در عنوان تب"
+
+#: inc/App/Product/ProductReviewBooster.php:764
+msgid "Append the cached review count to the Reviews tab title, e.g. Reviews (12)."
+msgstr "تعداد نظرات ذخیره‌شده را به عنوان تب نظرات اضافه کنید، مثلاً نظرات (12)."
+
+#: inc/App/Product/ProductReviewBooster.php:772
+msgid "Keep review form"
+msgstr "نگهداری فرم نظر"
+
+#: inc/App/Product/ProductReviewBooster.php:773
+msgid "Render the native WooCommerce review form under the lazy list."
+msgstr "فرم نظر بومی ووکامرس را زیر فهرست تنبل نمایش دهید."
+
+#: inc/App/Product/ProductReviewBooster.php:800
+msgid "Review"
+msgstr "دیدگاه"
+
+#: inc/App/Product/ProductReviewBooster.php:800
+msgid "Comment"
+msgstr "نظر"
 
 #: inc/App/Product/ProductSaleBadge.php:90
 msgid "Sale Badge"
@@ -3906,7 +4052,7 @@ msgstr "https://jetexir.ir"
 
 #. Description of the plugin/theme
 msgid "Jetexir, First plugin you need for your WooCommerce store."
-msgstr "جت‌اکسیر، اولین افزونه‌ای که برای فروشگاه ووکامرسی خود نیاز دارید."
+msgstr "جت‌اکسیر، اولین افزونه‌ای که برای فروشگاه ووکامرس خود نیاز دارید."
 
 #. Author of the plugin/theme
 msgid "Parsa Kafi"
@@ -3915,7 +4061,3 @@ msgstr "پارسا کافی"
 #. Author URI of the plugin/theme
 msgid "https://parsa.ws"
 msgstr "https://parsa.ws"
-
-#~ msgid ""
-#~ "Live AJAX product search dropdown for WordPress and WooCommerce search forms."
-#~ msgstr "منوی کشویی جستجوی محصول آژاکس زنده برای فرم‌های جستجوی وردپرس و ووکامرس."

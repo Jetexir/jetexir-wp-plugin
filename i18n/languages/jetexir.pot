@@ -3,9 +3,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Jetexir 1.0.1\n"
+"Project-Id-Version: Jetexir 1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jetexir\n"
-"POT-Creation-Date: 2026-09-03 14:47+0330\n"
+"POT-Creation-Date: 2026-09-07 01:48+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 "X-Domain: jetexir\n"
-"X-Poedit-KeywordsList: __;_e;esc_html__\n"
+"X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e\n"
 "X-Poedit-Basepath: ../..\n"
 "X-Poedit-SearchPath-0: .\n"
 
@@ -63,10 +63,10 @@ msgid "Recommended"
 msgstr ""
 
 #: inc/Addons/Addons.php:253 inc/Admin/AdminProduct.php:31
-#: inc/Admin/AdminProduct.php:60 inc/App/Product/ProductAjaxSearch.php:324
-#: inc/App/Product/ProductCall.php:213 inc/App/Product/ProductCompare.php:472
+#: inc/Admin/AdminProduct.php:60 inc/App/Product/ProductCall.php:213
+#: inc/App/Product/ProductCompare.php:472
 #: inc/App/Product/ProductExtraFields.php:975
-#: inc/App/Product/ProductFAQ.php:330
+#: inc/App/Product/ProductFAQ.php:330 inc/App/Product/ProductFastSearch.php:324
 #: inc/App/Product/ProductPriceVariation.php:140
 #: inc/App/Product/ProductQuantity.php:919
 #: inc/App/Product/ProductRelated.php:540
@@ -85,6 +85,7 @@ msgstr ""
 #: inc/App/Cart/FlyCart.php:491 inc/App/Cart/FlyCart.php:536
 #: inc/App/Cart/MenuCart.php:221 inc/App/Product/ProductExtraFields.php:975
 #: inc/App/Tools/AnnouncementBarTools.php:454
+#: inc/Templates/plugin/fly-cart/fly_cart_modal.php:13
 msgid "Cart"
 msgstr ""
 
@@ -181,7 +182,7 @@ msgid "Jetexir is here to help you sell more in your store. To get started, go t
 msgstr ""
 
 #: inc/Admin/AdminGeneral.php:23 inc/Admin/AdminGeneral.php:50
-#: inc/App/General/Styles.php:98 inc/App/Product/ProductAjaxSearch.php:219
+#: inc/App/General/Styles.php:98 inc/App/Product/ProductFastSearch.php:219
 #: inc/App/Product/ProductGeneral.php:32
 msgid "General"
 msgstr ""
@@ -194,8 +195,16 @@ msgstr ""
 msgid "Tools to enhance your WooCommerce orders"
 msgstr ""
 
-#: inc/Admin/AdminPages.php:131
+#: inc/Admin/AdminPages.php:131 inc/Admin/AdminPages.php:147
 msgid "Jetexir"
+msgstr ""
+
+#: inc/Admin/AdminPages.php:144
+msgid "Jetexir website"
+msgstr ""
+
+#: inc/Admin/AdminPages.php:148
+msgid "for WooCommerce"
 msgstr ""
 
 #: inc/Admin/AdminProduct.php:61
@@ -485,7 +494,7 @@ msgid "Product price"
 msgstr ""
 
 #: inc/App/Cart/FlyCart.php:358 inc/App/Cart/MenuCart.php:176
-#: inc/App/Product/Product.php:32 inc/App/Product/ProductExtraFields.php:822
+#: inc/App/Product/Product.php:33 inc/App/Product/ProductExtraFields.php:822
 #: inc/App/Product/ProductRelated.php:265
 msgid "Price"
 msgstr ""
@@ -766,7 +775,7 @@ msgid "State"
 msgstr ""
 
 #: inc/App/Checkout/CheckoutFields.php:520
-#: inc/App/Product/ProductAjaxSearch.php:280
+#: inc/App/Product/ProductFastSearch.php:280
 msgid "Display"
 msgstr ""
 
@@ -797,6 +806,7 @@ msgstr ""
 #: inc/App/Product/ProductExtraFields.php:869
 #: inc/App/Tools/AnnouncementBarTools.php:326
 #: inc/Providers/UI/AbstractDataTableUI.php:437
+#: inc/Templates/plugin/data-table/data_table_modal.php:17
 msgid "Add new"
 msgstr ""
 
@@ -1273,99 +1283,24 @@ msgstr ""
 msgid "Create custom order statuses and manage their WooCommerce email notifications."
 msgstr ""
 
-#: inc/App/Product/Product.php:33
+#: inc/App/Product/Product.php:34
 msgid "Stock"
 msgstr ""
 
-#: inc/App/Product/Product.php:34
+#: inc/App/Product/Product.php:35
 msgid "Rating"
 msgstr ""
 
-#: inc/App/Product/Product.php:35 inc/App/Product/ProductRelated.php:329
+#: inc/App/Product/Product.php:36 inc/App/Product/ProductRelated.php:329
 msgid "Brand"
 msgstr ""
 
-#: inc/App/Product/Product.php:36
+#: inc/App/Product/Product.php:37
 msgid "Dimensions"
 msgstr ""
 
-#: inc/App/Product/Product.php:37
+#: inc/App/Product/Product.php:38
 msgid "Weight"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:70
-msgid "No results found."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:71
-msgid "Searching..."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:85
-msgid "Security check failed, please refresh the page."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:214
-#: inc/App/Product/ProductAjaxSearch.php:322
-msgid "Ajax Search"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:215
-msgid "Live product search dropdown for the WordPress and WooCommerce search forms."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:224
-msgid "Enable ajax search"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:228
-msgid "Show instant results under the search form as the user types."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:233
-msgid "Minimum characters"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:234
-msgid "Start searching after this many typed characters."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:247
-msgid "Results limit"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:248
-msgid "Maximum number of results shown in the dropdown."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:261
-msgid "Search in"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:262
-msgid "Select the content types to include in live results."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:285
-msgid "Show thumbnail"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:293
-#: inc/App/Product/ProductVariationImageSwatches.php:1214
-#: inc/App/Product/ProductVariationImageSwatchesElementor.php:149
-msgid "Show price"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:301
-msgid "Show add to cart"
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:302
-msgid "Only applies to product results."
-msgstr ""
-
-#: inc/App/Product/ProductAjaxSearch.php:323
-msgid "Live AJAX product search dropdown for WordPress and WooCommerce search forms."
 msgstr ""
 
 #: inc/App/Product/ProductCall.php:48 inc/App/Product/ProductCall.php:98
@@ -1528,6 +1463,10 @@ msgstr ""
 
 #: inc/App/Product/ProductCompare.php:471
 msgid "Let customers compare products side by side on a dedicated compare page."
+msgstr ""
+
+#: inc/App/Product/ProductExtraFields.php:144
+msgid "Choose an option"
 msgstr ""
 
 #: inc/App/Product/ProductExtraFields.php:231
@@ -1724,6 +1663,7 @@ msgid "Global FAQs"
 msgstr ""
 
 #: inc/App/Product/ProductFAQ.php:311
+#: inc/Templates/plugin/data-table/data_table_modal.php:44
 msgid "Add"
 msgstr ""
 
@@ -1733,6 +1673,82 @@ msgstr ""
 
 #: inc/App/Product/ProductFAQ.php:329
 msgid "Add an accordion FAQ section to individual product pages."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:70
+msgid "No results found."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:71
+msgid "Searching..."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:85
+#: inc/App/Product/ProductReviewBooster.php:375
+msgid "Security check failed, please refresh the page."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:214
+#: inc/App/Product/ProductFastSearch.php:322
+msgid "Fast Search"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:215
+msgid "Live product search dropdown for the WordPress and WooCommerce search forms."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:224
+msgid "Enable fast search"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:228
+msgid "Show instant results under the search form as the user types."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:233
+msgid "Minimum characters"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:234
+msgid "Start searching after this many typed characters."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:247
+msgid "Results limit"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:248
+msgid "Maximum number of results shown in the dropdown."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:261
+msgid "Search in"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:262
+msgid "Select the content types to include in live results."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:285
+msgid "Show thumbnail"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:293
+#: inc/App/Product/ProductVariationImageSwatches.php:1214
+#: inc/App/Product/ProductVariationImageSwatchesElementor.php:149
+msgid "Show price"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:301
+msgid "Show add to cart"
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:302
+msgid "Only applies to product results."
+msgstr ""
+
+#: inc/App/Product/ProductFastSearch.php:323
+msgid "Live product search dropdown for WordPress and WooCommerce search forms."
 msgstr ""
 
 #: inc/App/Product/ProductGeneral.php:33
@@ -2146,6 +2162,122 @@ msgstr ""
 msgid "Show related products by category, tag, attribute, or manual selection."
 msgstr ""
 
+#: inc/App/Product/ProductReviewBooster.php:170
+msgid "Reviews"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:178
+#, php-format
+msgid "Reviews (%d)"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:286
+#: inc/App/Product/ProductReviewBooster.php:675
+msgid "Load more reviews"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:289
+msgid "Loading more reviews..."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:386
+msgid "Invalid product."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:674
+msgid "There are no reviews yet."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:676
+msgid "Could not load reviews. Please try again."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:677
+msgid "Verified owner"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:692
+#: inc/App/Product/ProductReviewBooster.php:798
+msgid "Review Booster"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:693
+#: inc/App/Product/ProductReviewBooster.php:799
+msgid "Make the native WooCommerce reviews load faster. Cached rating aggregates, lazy review list, and zero frontend weight outside product pages."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:697
+msgid "Cached aggregates"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:702
+msgid "Cache rating aggregates"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:703
+msgid "Serve the average rating, review count, and star distribution from a cache instead of recalculating them on every page load."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:711
+msgid "Cache lifetime (hours)"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:712
+msgid "How long the aggregate cache lives. The cache is refreshed automatically whenever a review is added, approved, edited, or deleted. Set 0 for no expiration."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:727
+msgid "Lazy review list"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:732
+msgid "Lazy load the review list"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:733
+msgid "Load the review list via AJAX after the page renders, keeping the product page response light."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:741
+msgid "Reviews per page"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:742
+msgid "Number of reviews loaded per AJAX request."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:754
+msgid "Show summary header"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:755
+msgid "Show the average rating and total review count above the list."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:763
+msgid "Show count in tab title"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:764
+msgid "Append the cached review count to the Reviews tab title, e.g. Reviews (12)."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:772
+msgid "Keep review form"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:773
+msgid "Render the native WooCommerce review form under the lazy list."
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:800
+msgid "Review"
+msgstr ""
+
+#: inc/App/Product/ProductReviewBooster.php:800
+msgid "Comment"
+msgstr ""
+
 #: inc/App/Product/ProductSaleBadge.php:90
 msgid "Sale Badge"
 msgstr ""
@@ -2480,6 +2612,7 @@ msgid "Add social media share buttons to WooCommerce product pages."
 msgstr ""
 
 #: inc/App/Product/ProductVariationImageSwatches.php:113
+#: inc/App/Product/ProductVariationImageSwatches.php:275
 msgid "Select image"
 msgstr ""
 
@@ -2488,10 +2621,12 @@ msgid "Use this image"
 msgstr ""
 
 #: inc/App/Product/ProductVariationImageSwatches.php:144
+#: inc/App/Product/ProductVariationImageSwatches.php:590
 msgid "Nothing selected yet"
 msgstr ""
 
 #: inc/App/Product/ProductVariationImageSwatches.php:145
+#: inc/App/Product/ProductVariationImageSwatches.php:598
 msgid "Shown after completing the selection"
 msgstr ""
 
@@ -2520,6 +2655,47 @@ msgstr ""
 msgid "Add to cart"
 msgstr ""
 
+#: inc/App/Product/ProductVariationImageSwatches.php:267
+#: inc/App/Product/ProductVariationImageSwatches.php:309
+msgid "Option image"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:271
+#: inc/App/Product/ProductVariationImageSwatches.php:315
+msgid "No image"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:276
+#: inc/App/Product/ProductVariationImageSwatches.php:323
+msgid "Remove image"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:279
+msgid "This image is displayed in the product variation selection widget."
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:282
+#: inc/App/Product/ProductVariationImageSwatches.php:330
+msgid "Option color"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:286
+#: inc/App/Product/ProductVariationImageSwatches.php:335
+msgid "No color"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:320
+msgid "Change image"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:327
+msgid "If set, this image is used as the swatch for this attribute value."
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:338
+msgid "Used as the swatch for this attribute value when no image is set."
+msgstr ""
+
 #: inc/App/Product/ProductVariationImageSwatches.php:400
 msgid "Image"
 msgstr ""
@@ -2527,6 +2703,11 @@ msgstr ""
 #: inc/App/Product/ProductVariationImageSwatches.php:465
 #, php-format
 msgid "%s in stock"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:589
+#: inc/App/Product/ProductVariationImageSwatches.php:833
+msgid "Your selection:"
 msgstr ""
 
 #: inc/App/Product/ProductVariationImageSwatches.php:772
@@ -2567,6 +2748,14 @@ msgstr ""
 #: inc/App/Product/ProductVariationImageSwatches.php:811
 #, php-format
 msgid "%d in stock"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:816
+msgid "Elementor live preview — sample data"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:834
+msgid "Color: Red · Size: Medium"
 msgstr ""
 
 #: inc/App/Product/ProductVariationImageSwatches.php:843
@@ -3688,6 +3877,21 @@ msgstr ""
 
 #: inc/Integrations/WooDeveloperFeed.php:36
 msgid "Feed"
+msgstr ""
+
+#: inc/Templates/plugin/data-table/data_table_bulk_action.php:18
+msgid "Select bulk action"
+msgstr ""
+
+#: inc/Templates/plugin/data-table/data_table_bulk_action.php:30
+msgid "Apply"
+msgstr ""
+
+#: inc/Templates/plugin/data-table/data_table_modal.php:19
+#: inc/Templates/plugin/data-table/data_table_modal.php:41
+#: inc/Templates/plugin/first-order-coupon/first_order_coupon_modal.php:13
+#: inc/Templates/plugin/fly-cart/fly_cart_modal.php:15
+msgid "Close"
 msgstr ""
 
 #: inc/Templates/plugin/data-table/data_table_table.php:49
