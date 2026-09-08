@@ -15,9 +15,9 @@ Jetexir integrates with WooCommerce to help you further enhance your website.
 
 ### Jetexir for WooCommerce
 
-Jetexir is the enhancement suite built for independent WooCommerce store owners who have outgrown the default setup but are not ready to commission a custom build — typically shops running a focused catalog of 50–5,000 products and processing anywhere from their first few hundred to tens of thousands of orders. It ships 24 production-ready add-ons that lift conversions, streamline fulfillment, and polish your storefront without writing code.
+Jetexir is the enhancement suite built for independent WooCommerce store owners who have outgrown the default setup but are not ready to commission a custom build, typically shops running a focused catalog of 50-5,000 products and processing anywhere from their first few hundred to tens of thousands of orders. It ships 24 production-ready add-ons that lift conversions, streamline fulfillment, and polish your storefront without writing code.
 
-**Free forever.** Jetexir is 100% free and open source (GPLv3) — no licenses, no tiers, no hidden upsells. [Get the 24 Free Addons](#pricing) and unlock every feature today.
+**Free forever.** Jetexir is 100% free and open source (GPLv3), no licenses, no tiers, no hidden upsells. [Get the 24 Free Addons](#pricing) and unlock every feature today.
 
 = Key Features: =
 
@@ -52,7 +52,7 @@ Jetexir is open source project, you can find source in [GitHub](https://github.c
 
 == Pricing ==
 
-Jetexir is **free forever**. It is released under the GPLv3 license as a fully open-source project — all 24 add-ons are included at no cost, with no premium tier, no license key, and no hidden upsells. Use it on unlimited sites, modify it, and contribute back on [GitHub](https://github.com/Jetexir/jetexir-wp-plugin).
+Jetexir is **free forever**. It is released under the GPLv3 license as a fully open-source project, all 24 add-ons are included at no cost, with no premium tier, no license key, and no hidden upsells. Use it on unlimited sites, modify it, and contribute back on [GitHub](https://github.com/Jetexir/jetexir-wp-plugin).
 
 [Get the 24 Free Addons](#installation) and start using every feature today.
 
@@ -90,7 +90,7 @@ Jetexir like WooCommerce has minimum requirements
 
 = Automatic installation =
 
-Automatic installation is the easiest option — WordPress will handle the file transfer, and you won’t need to leave your web browser. To do an automatic install of Jetexir, log in to your WordPress dashboard, navigate to the Plugins menu, and click “Add New.”
+Automatic installation is the easiest option, WordPress will handle the file transfer, and you won’t need to leave your web browser. To do an automatic install of Jetexir, log in to your WordPress dashboard, navigate to the Plugins menu, and click “Add New.”
 
 In the search field type “Jetexir,” then click “Search Plugins.” Once you’ve found us, you can view details about it such as the point release, rating, and description. Most importantly of course, you can install it by! Click “Install Now,” and WordPress will take it from there.
 
