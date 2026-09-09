@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2 - 2026-09-09
+
+**Add-ons & features**
+
+- Add Product Review Booster: performance layer for native WooCommerce reviews with cached rating aggregates (average, count, star distribution), lazy-loaded review list via AJAX, and conditional frontend loading (product pages only).
+- Add Product FAQ structured data: FAQPage JSON-LD schema output for Google rich results and AI search, with Schema helper class providing reusable schema.org entity builders (Question, Answer, FAQPage, Product, BreadcrumbList, Organization, and more).
+-
+
+**Quality & improvements**
+
+-
+
 ## 1.1 - 2026-09-03
 
 **Add-ons & architecture**

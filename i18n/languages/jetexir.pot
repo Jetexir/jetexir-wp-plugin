@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-08T23:31:02+02:00\n"
+"POT-Creation-Date: 2026-09-09T17:50:33+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: jetexir\n"
@@ -93,7 +93,7 @@ msgstr ""
 #: inc/App/Product/ProductCall.php:213
 #: inc/App/Product/ProductCompare.php:472
 #: inc/App/Product/ProductExtraFields.php:975
-#: inc/App/Product/ProductFAQ.php:538
+#: inc/App/Product/ProductFAQ.php:477
 #: inc/App/Product/ProductFastSearch.php:324
 #: inc/App/Product/ProductPriceVariation.php:140
 #: inc/App/Product/ProductQuantity.php:919
@@ -539,7 +539,7 @@ msgstr ""
 #: inc/App/Product/ProductExtraFields.php:606
 #: inc/App/Product/ProductExtraFields.php:765
 #: inc/App/Product/ProductExtraFields.php:872
-#: inc/App/Product/ProductFAQ.php:448
+#: inc/App/Product/ProductFAQ.php:387
 #: inc/App/Product/ProductRelated.php:250
 #: inc/App/Product/ProductSocialShare.php:390
 #: inc/App/Tools/AnnouncementBarTools.php:236
@@ -1739,93 +1739,93 @@ msgstr ""
 msgid "Add priced extra product fields saved as order item meta data."
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:264
-#: inc/App/Product/ProductFAQ.php:292
-#: inc/App/Product/ProductFAQ.php:367
-#: inc/App/Product/ProductFAQ.php:450
-#: inc/App/Product/ProductFAQ.php:451
+#: inc/App/Product/ProductFAQ.php:203
+#: inc/App/Product/ProductFAQ.php:231
+#: inc/App/Product/ProductFAQ.php:306
+#: inc/App/Product/ProductFAQ.php:389
+#: inc/App/Product/ProductFAQ.php:390
 msgid "FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:389
+#: inc/App/Product/ProductFAQ.php:328
 msgid "Enable Product FAQ"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:394
+#: inc/App/Product/ProductFAQ.php:333
 msgid "Product FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:401
-#: inc/App/Product/ProductFAQ.php:403
-#: inc/App/Product/ProductFAQ.php:501
-#: inc/App/Product/ProductFAQ.php:502
+#: inc/App/Product/ProductFAQ.php:340
+#: inc/App/Product/ProductFAQ.php:342
+#: inc/App/Product/ProductFAQ.php:440
+#: inc/App/Product/ProductFAQ.php:441
 msgid "Question"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:410
-#: inc/App/Product/ProductFAQ.php:412
-#: inc/App/Product/ProductFAQ.php:507
-#: inc/App/Product/ProductFAQ.php:511
+#: inc/App/Product/ProductFAQ.php:349
+#: inc/App/Product/ProductFAQ.php:351
+#: inc/App/Product/ProductFAQ.php:446
+#: inc/App/Product/ProductFAQ.php:450
 msgid "Answer"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:428
-#: inc/App/Product/ProductFAQ.php:496
+#: inc/App/Product/ProductFAQ.php:367
+#: inc/App/Product/ProductFAQ.php:435
 msgid "FAQ"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:429
+#: inc/App/Product/ProductFAQ.php:368
 msgid "Product frequently asked questions"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:434
+#: inc/App/Product/ProductFAQ.php:373
 msgid "Frequently asked questions"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:439
+#: inc/App/Product/ProductFAQ.php:378
 msgid "Enable FAQ schema"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:444
+#: inc/App/Product/ProductFAQ.php:383
 msgid "Emit valid FAQPage JSON-LD on product pages for Google rich results and AI search."
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:452
+#: inc/App/Product/ProductFAQ.php:391
 msgid "Product FAQ tab title"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:456
+#: inc/App/Product/ProductFAQ.php:395
 msgid "Global FAQ position"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:459
+#: inc/App/Product/ProductFAQ.php:398
 msgid "Before Product FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:460
+#: inc/App/Product/ProductFAQ.php:399
 msgid "After Product FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:467
+#: inc/App/Product/ProductFAQ.php:406
 #: inc/App/Product/ProductWishList.php:717
 msgid "Button icon"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:485
-#: inc/App/Product/ProductFAQ.php:490
+#: inc/App/Product/ProductFAQ.php:424
+#: inc/App/Product/ProductFAQ.php:429
 msgid "Global FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:519
+#: inc/App/Product/ProductFAQ.php:458
 #: inc/Templates/plugin/data-table/data_table_modal.php:44
 msgid "Add"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:536
+#: inc/App/Product/ProductFAQ.php:475
 msgid "Products FAQ"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:537
+#: inc/App/Product/ProductFAQ.php:476
 msgid "Add an accordion FAQ section to individual product pages."
 msgstr ""
 
