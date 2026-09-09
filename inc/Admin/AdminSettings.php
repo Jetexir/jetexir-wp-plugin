@@ -5,7 +5,7 @@ namespace Jetexir\Admin;
 defined( 'ABSPATH' ) || exit;
 
 use Jetexir\Helper\Cache;
-use Jetexir\Helper\{HTML, Notice, Param, Sanitizing, Validating};
+use Jetexir\Helper\{Assets, HTML, Notice, Param, Sanitizing, Validating};
 use Jetexir\Settings\Settings;
 
 class AdminSettings {
@@ -691,11 +691,21 @@ class AdminSettings {
 
       echo '<div class="jetexir-section-links"><ul>';
       foreach ( $sections as $key => $section ) {
+        $isActive = $key === $currentSection;
+        $title    = $section['title'];
+
+        $icon = self::getSectionIcon( $key, $section );
+
         echo '<li>';
         echo '<a href="' . esc_url( AdminPages::link( [
             'tab'     => $currentTab,
             'section' => $key
-          ] ) ) . '" title="' . esc_html( $section['desc'] ) . '" class="jetexir-section-link' . ( $key === $currentSection ? ' jetexir-section-link-current' : '' ) . '">' . esc_html( $section['title'] ) . '</a>';
+          ] ) ) . '" title="' . esc_html( $title . ' - ' . $section['desc'] ) . '" class="jetexir-section-link' . ( $isActive ? ' jetexir-section-link-current' : '' ) . '">';
+        echo wp_kses( $icon, Sanitizing::svgAllowedTags() );
+        if ( $isActive ) {
+          echo '<span class="jetexir-section-link-title">' . esc_html( $title ) . '</span>';
+        }
+        echo '</a>';
         echo '</li>';
       }
       echo '</ul>';
@@ -722,13 +732,78 @@ class AdminSettings {
     }
   }
 
+  /**
+   * Retrieve the SVG icon for a section link.
+   *
+   * Looks up the cached addon info using the section's `settings_key`
+   * (which always equals the addon ID), falling back to the section key.
+   *
+   * @param string $sectionKey Section key.
+   * @param array $section Section data (expects `settings_key` and optional `icon`).
+   *
+   * @return string SVG icon markup, or empty string when unavailable.
+   *
+   * @since 1.2
+   *
+   */
+  private static function getSectionIcon( string $sectionKey, array $section = [] ): string {
+    // Use the section's own icon if it carries one.
+    if ( ! empty( $section['icon'] ) && is_string( $section['icon'] ) ) {
+      return Assets::isSvgImageString( $section['icon'] ) ? Assets::setSvgDimensions( $section['icon'], 20 ) : '';
+    }
+
+    // Try the addon cache directly via settings_key or section key.
+    $candidates = array_filter( array(
+      $section['settings_key'] ?? null,
+      $sectionKey,
+    ) );
+
+    foreach ( $candidates as $key ) {
+      $addon = Cache::get( $key . '_internal_addon_info', false );
+      if ( is_array( $addon ) && ! empty( $addon['icon'] ) ) {
+        return Assets::setSvgDimensions( $addon['icon'], 20 );
+      }
+    }
+
+    // Fall back: scan the addon registry for an addon whose section matches this section key.
+    $addons = (array) apply_filters( 'jetexir_addons', [] );
+    foreach ( $addons as $addon ) {
+      if ( ! is_array( $addon ) || empty( $addon['icon'] ) || empty( $addon['id'] ) ) {
+        continue;
+      }
+
+      // Match by addon id and by section key against settings_key or id.
+      if ( $addon['id'] === $sectionKey || $addon['id'] === ( $section['settings_key'] ?? '' ) ) {
+        return Assets::setSvgDimensions( $addon['icon'], 20 );
+      }
+    }
+
+    /**
+     * Filters the fallback icon for a section that has no addon icon.
+     *
+     * @param string $icon Default fallback icon.
+     * @param string $sectionKey Section key.
+     *
+     * @return string Fallback icon.
+     *
+     * @since 1.2
+     *
+     */
+    return (string) apply_filters( 'jetexir_section_link_fallback_icon', '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#873eff" stroke-width="1.5"/></svg>', $sectionKey );
+  }
+
   private static function getSections( $sections ): array {
     $sections = array_map( static function ( $section ) {
       if ( empty( $section['title'] ) ) {
         return '';
       }
 
-      return [ 'title' => $section['title'], 'desc' => empty( $section['desc'] ) ? '' : $section['desc'] ];
+      return [
+        'title'        => $section['title'],
+        'desc'         => empty( $section['desc'] ) ? '' : $section['desc'],
+        'icon'         => ! empty( $section['icon'] ) ? $section['icon'] : '',
+        'settings_key' => $section['settings_key'] ?? '',
+      ];
     }, $sections );
 
     return array_filter( $sections );

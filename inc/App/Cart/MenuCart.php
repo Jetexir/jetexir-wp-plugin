@@ -12,6 +12,7 @@ use Jetexir\Interfaces\AddonInterface;
 class MenuCart extends Addon implements AddonInterface {
   public string $addonID = 'menu-cart';
   public string $currentTab = 'cart';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>';
   private static $cart = false;
 
   public function initAction(): void {
@@ -104,7 +105,8 @@ class MenuCart extends Addon implements AddonInterface {
     }
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'Menu Cart', 'jetexir' ),
-      'desc'         => esc_html__( 'Menu Cart', 'jetexir' ),
+      'desc'         => esc_html__( 'Display a cart icon with item count in your site menu.', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => [
         'menu_cart_display_start_grid' => array(
@@ -212,15 +214,15 @@ class MenuCart extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>';
+
 
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Menu Cart', 'jetexir' ),
-      'desc'           => esc_html__( 'Display a cart icon with item count and dropdown in your site menu.', 'jetexir' ),
+      'desc'           => esc_html__( 'Display a cart icon with item count in your site menu.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Cart', 'jetexir' ) ],
       'cat'            => 'cart',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/menu-cart',
       'settings_key'   => $this->addonID,
     );

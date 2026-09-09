@@ -24,6 +24,7 @@ class ProductWishList extends Addon implements AddonInterface {
   public string $addonID = 'product-wishlist';
   public string $currentTab = 'product';
   public string $currentSection = 'wishlist';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-width="1.5" d="M16 4c2.175.012 3.353.109 4.121.877C21 5.756 21 7.17 21 9.998v6c0 2.829 0 4.243-.879 5.122-.878.878-2.293.878-5.121.878H9c-2.828 0-4.243 0-5.121-.878C3 20.24 3 18.827 3 15.998v-6c0-2.828 0-4.242.879-5.121C4.647 4.109 5.825 4.012 8 4"/><path fill="#873eff" d="m12 11.691-.519.542a.75.75 0 0 0 1.038 0zm0 4.137v-.75zm-.514-1.067c-.417-.307-.878-.69-1.227-1.093-.368-.426-.509-.757-.509-.971h-1.5c0 .77.441 1.45.875 1.952.453.525 1.014.984 1.474 1.321zM9.75 12.697c0-.576.263-.827.492-.907.25-.088.714-.06 1.24.443l1.037-1.083c-.825-.79-1.861-1.096-2.773-.776-.934.327-1.496 1.226-1.496 2.323zm3.65 3.273c.46-.337 1.022-.796 1.475-1.32.434-.502.875-1.183.875-1.953h-1.5c0 .214-.141.545-.51.971-.348.403-.809.786-1.226 1.093zm2.35-3.273c0-1.097-.562-1.996-1.496-2.323-.912-.32-1.948-.014-2.773.776l1.038 1.083c.525-.503.989-.531 1.24-.443.228.08.491.33.491.907zM10.6 15.97c.368.27.782.607 1.4.608v-1.5c-.024 0-.04 0-.094-.03a4 4 0 0 1-.42-.287zm1.914-1.21a4 4 0 0 1-.42.289c-.054.029-.07.029-.094.029v1.5c.618 0 1.032-.337 1.4-.608z"/><path stroke="#873eff" stroke-width="1.5" d="M8 3.5A1.5 1.5 0 0 1 9.5 2h5A1.5 1.5 0 0 1 16 3.5v1A1.5 1.5 0 0 1 14.5 6h-5A1.5 1.5 0 0 1 8 4.5z"/></svg>';
   private const buttonShortCode = 'jetexir_product_wishlist_button';
   private const wishlistShortcode = 'jetexir_products_wishlist';
   private const userMeta = JETEXIR_PLUGIN_KEY . '_wishlist_items';
@@ -321,11 +322,11 @@ class ProductWishList extends Addon implements AddonInterface {
     }
 
     $users = get_users( array(
-      'meta_key'     => self::shareTokenMeta,
-      'meta_value'   => $token,
-      'number'       => 1,
-      'fields'       => 'ID',
-      'count_total'  => false,
+      'meta_key'    => self::shareTokenMeta,
+      'meta_value'  => $token,
+      'number'      => 1,
+      'fields'      => 'ID',
+      'count_total' => false,
     ) );
 
     return ! empty( $users ) ? (int) $users[0] : 0;
@@ -423,13 +424,13 @@ class ProductWishList extends Addon implements AddonInterface {
 
     // Resolve the list owner. Priority: explicit user_id, then a shared token in
     // the URL (read-only public view), then the current logged-in user.
-    $ownerID = (int) $atts['user_id'];
+    $ownerID  = (int) $atts['user_id'];
     $readOnly = false;
 
     if ( $ownerID === 0 ) {
       $token = isset( $_GET['wl_token'] ) ? sanitize_text_field( wp_unslash( $_GET['wl_token'] ) ) : '';
       if ( $token !== '' ) {
-        $ownerID = self::getUserIdByShareToken( $token );
+        $ownerID  = self::getUserIdByShareToken( $token );
         $readOnly = $ownerID !== 0;
       }
     }
@@ -786,6 +787,7 @@ class ProductWishList extends Addon implements AddonInterface {
     $sections[ $this->currentSection ] = array(
       'title'        => esc_html__( 'WishList', 'jetexir' ),
       'desc'         => esc_html__( 'Products WishList', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => $settings
     );
@@ -794,15 +796,13 @@ class ProductWishList extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-width="1.5" d="M16 4c2.175.012 3.353.109 4.121.877C21 5.756 21 7.17 21 9.998v6c0 2.829 0 4.243-.879 5.122-.878.878-2.293.878-5.121.878H9c-2.828 0-4.243 0-5.121-.878C3 20.24 3 18.827 3 15.998v-6c0-2.828 0-4.242.879-5.121C4.647 4.109 5.825 4.012 8 4"/><path fill="#873eff" d="m12 11.691-.519.542a.75.75 0 0 0 1.038 0zm0 4.137v-.75zm-.514-1.067c-.417-.307-.878-.69-1.227-1.093-.368-.426-.509-.757-.509-.971h-1.5c0 .77.441 1.45.875 1.952.453.525 1.014.984 1.474 1.321zM9.75 12.697c0-.576.263-.827.492-.907.25-.088.714-.06 1.24.443l1.037-1.083c-.825-.79-1.861-1.096-2.773-.776-.934.327-1.496 1.226-1.496 2.323zm3.65 3.273c.46-.337 1.022-.796 1.475-1.32.434-.502.875-1.183.875-1.953h-1.5c0 .214-.141.545-.51.971-.348.403-.809.786-1.226 1.093zm2.35-3.273c0-1.097-.562-1.996-1.496-2.323-.912-.32-1.948-.014-2.773.776l1.038 1.083c.525-.503.989-.531 1.24-.443.228.08.491.33.491.907zM10.6 15.97c.368.27.782.607 1.4.608v-1.5c-.024 0-.04 0-.094-.03a4 4 0 0 1-.42-.287zm1.914-1.21a4 4 0 0 1-.42.289c-.054.029-.07.029-.094.029v1.5c.618 0 1.032-.337 1.4-.608z"/><path stroke="#873eff" stroke-width="1.5" d="M8 3.5A1.5 1.5 0 0 1 9.5 2h5A1.5 1.5 0 0 1 16 3.5v1A1.5 1.5 0 0 1 14.5 6h-5A1.5 1.5 0 0 1 8 4.5z"/></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Products WishList', 'jetexir' ),
       'desc'           => esc_html__( 'Let customers save products to a wishlist and share it.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/wishlist',
       'settings_key'   => $this->addonID,
     );

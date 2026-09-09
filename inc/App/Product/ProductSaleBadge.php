@@ -12,6 +12,7 @@ class ProductSaleBadge extends Addon implements AddonInterface {
   public string $addonID = 'product-sale-badge';
   public string $currentTab = 'product';
   public string $currentSection = 'global';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-linecap="round" stroke-width="1.5" d="m9 15 6-6"/><path fill="#873eff" d="M15.5 14.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0M10.5 9.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/><path stroke="#873eff" stroke-width="1.5" d="M2 12c0-4.714 0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12Z"/></svg>';
 
   public function initAction(): void {
     add_filter( 'jetexir_product_general_settings', [ $this, 'addProductGeneralSettings' ] );
@@ -115,15 +116,13 @@ class ProductSaleBadge extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-linecap="round" stroke-width="1.5" d="m9 15 6-6"/><path fill="#873eff" d="M15.5 14.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0M10.5 9.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/><path stroke="#873eff" stroke-width="1.5" d="M2 12c0-4.714 0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12Z"/></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Product Sale Badge', 'jetexir' ),
       'desc'           => esc_html__( 'Customize the text, style, and position of the product sale badge.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Sale', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/sale-badges',
       'settings_key'   => $this->addonID
     );

@@ -4,6 +4,7 @@ namespace Jetexir\App\WordPress;
 
 defined( 'ABSPATH' ) || exit;
 
+use Jetexir\Helper\SVG;
 use Jetexir\Settings\Settings;
 
 class Media {
@@ -21,97 +22,7 @@ class Media {
 
   public function addSvgToKses( $tags, $context ) {
     if ( $context === 'post' && is_array( $tags ) && ! isset( $tags['svg'] ) ) {
-      $svg = array(
-        'svg'      => array(
-          'class'           => true,
-          'version'         => true,
-          'aria-hidden'     => true,
-          'aria-labelledby' => true,
-          'role'            => true,
-          'xmlns'           => true,
-          'xmlns:sketch'    => true,
-          'width'           => true,
-          'height'          => true,
-          'viewbox'         => true,
-          'fill'            => true,
-          'focusable'       => true,
-          'style'           => true,
-          'x'               => true,
-          'y'               => true,
-          'xml:space'       => true,
-          'stroke'          => true,
-          'stroke-width'    => true,
-        ),
-        'g'        => array(
-          'fill'            => true,
-          'fill-rule'       => true,
-          'id'              => true,
-          'transform'       => true,
-          'sketch:type'     => true,
-          'stroke'          => true,
-          'stroke-width'    => true,
-          'strokewidth'     => true,
-          'stroke-linecap'  => true,
-          'stroke-linejoin' => true,
-          'data-name'       => true
-        ),
-        'title'    => array(
-          'title' => true
-        ),
-        'defs'     => array(),
-        'style'    => array(
-          'type' => true
-        ),
-        'circle'   => array(
-          'class'        => true,
-          'cx'           => true,
-          'cy'           => true,
-          'r'            => true,
-          'fill'         => true,
-          'stroke'       => true,
-          'stroke-width' => true,
-        ),
-        'path'     => array(
-          'd'               => true,
-          'id'              => true,
-          'transform'       => true,
-          'style'           => true,
-          'fill'            => true,
-          'fill-rule'       => true,
-          'clip-rule'       => true,
-          'class'           => true,
-          'sketch:type'     => true,
-          'stroke'          => true,
-          'stroke-width'    => true,
-          'strokewidth'     => true,
-          'stroke-linecap'  => true,
-          'stroke-linejoin' => true,
-        ),
-        'line'     => array(
-          'id'    => true,
-          'class' => true,
-          'x1'    => true,
-          'y1'    => true,
-          'x2'    => true,
-          'y2'    => true
-        ),
-        'polygon'  => array(
-          'points' => true
-        ),
-        'polyline' => array(
-          'id'     => true,
-          'points' => true
-        ),
-        'rect'     => array(
-          'x'         => true,
-          'y'         => true,
-          'width'     => true,
-          'height'    => true,
-          'transform' => true,
-        ),
-      );
-
-      $tags = array_merge( $tags, $svg );
+      $tags = array_merge( $tags, SVG::allowedTags() );
     }
 
     return $tags;
@@ -173,6 +84,7 @@ class Media {
     $sections[ self::sectionID ] = array(
       'title'    => esc_html__( 'Media', 'jetexir' ),
       'desc'     => esc_html__( 'Media Settings', 'jetexir' ),
+      'icon'     => '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><path d="M2 14c0-3.771 0-5.657 1.172-6.828S6.229 6 10 6h4c3.771 0 5.657 0 6.828 1.172S22 10.229 22 14s0 5.657-1.172 6.828S17.771 22 14 22h-4c-3.771 0-5.657 0-6.828-1.172S2 17.771 2 14Z"/><path d="m4 7-.012-1c.112-.931.347-1.574.837-2.063C5.765 3 7.279 3 10.307 3h3.211c3.028 0 4.541 0 5.482.937.49.489.725 1.132.837 2.063v1"/><circle cx="17.5" cy="10.5" r="1.5"/><path stroke-linecap="round" d="m2 14.5 1.752-1.533a2.3 2.3 0 0 1 3.14.105l4.29 4.29a2 2 0 0 0 2.564.222l.299-.21a3 3 0 0 1 3.731.225L21 20.5"/></g></svg>',
       'settings' => $settings
     );
 

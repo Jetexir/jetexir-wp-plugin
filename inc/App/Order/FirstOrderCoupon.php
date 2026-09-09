@@ -33,6 +33,8 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
    */
   public string $currentTab = 'order';
 
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="-0.5 0 25 25"><g stroke="#873eff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 7.88a4.79 4.79 0 0 0-4.79-4.79H8.79A4.79 4.79 0 0 0 4 7.88M4 7.88V20.4a.88.88 0 0 0 1.62.57l1.77-2.88a.83.83 0 0 1 1.36-.14l2.5 2.81a1 1 0 0 0 1.5 0l2.5-2.81a.83.83 0 0 1 1.36.14l1.77 2.88A.88.88 0 0 0 20 20.4V7.88"/></g></svg>';
+
   /**
    * Coupon meta key used to flag a coupon as a first-order discount coupon.
    *
@@ -494,6 +496,7 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'First Order Coupon', 'jetexir' ),
       'desc'         => esc_html__( 'First order discount coupon', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => array(
         'first_order_discount_start_grid' => array(
@@ -578,15 +581,13 @@ class FirstOrderCoupon extends Addon implements AddonInterface {
    * @return array Addon title, description, tags, category, icon, and more info link.
    */
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="-0.5 0 25 25"><g stroke="#873eff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 7.88a4.79 4.79 0 0 0-4.79-4.79H8.79A4.79 4.79 0 0 0 4 7.88M4 7.88V20.4a.88.88 0 0 0 1.62.57l1.77-2.88a.83.83 0 0 1 1.36-.14l2.5 2.81a1 1 0 0 0 1.5 0l2.5-2.81a.83.83 0 0 1 1.36.14l1.77 2.88A.88.88 0 0 0 20 20.4V7.88"/></g></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'First Order Coupon', 'jetexir' ),
       'desc'           => esc_html__( 'Offer a discount coupon to customers placing their very first order.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Marketing', 'jetexir' ) ],
       'cat'            => 'order',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/first-order-coupon',
       'settings_key'   => $this->addonID,
     );

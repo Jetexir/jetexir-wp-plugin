@@ -20,6 +20,7 @@ class ProductQuantity extends Addon implements AddonInterface {
   public string $addonID = 'product-quantity';
   public string $currentTab = 'product';
   public string $currentSection = 'quantity';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 4 4 20M4 7h3m3 0H7m0 0V4m0 3v3m7 7h6"/></svg>';
   private static bool $printed = false;
   private static bool $printStyle = false;
 
@@ -749,7 +750,9 @@ class ProductQuantity extends Addon implements AddonInterface {
 
   public function addSectionSettings( $sections ): array {
     $sections[ $this->currentSection ] = array(
-      'title'        => esc_html__( 'Quantity', 'jetexir' ),
+      'title' => esc_html__( 'Quantity', 'jetexir' ),
+      'icon'  => $this->icon,
+
       'desc'         => esc_html__( 'Quantity Customization', 'jetexir' ),
       'settings_key' => $this->addonID,
       'settings'     => array(
@@ -910,7 +913,6 @@ class ProductQuantity extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 4 4 20M4 7h3m3 0H7m0 0V4m0 3v3m7 7h6"/></svg>';
 
     return array(
       'id'             => $this->addonID,
@@ -918,7 +920,7 @@ class ProductQuantity extends Addon implements AddonInterface {
       'desc'           => esc_html__( 'Add quantity stepper buttons with min, max, and step limits.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/quantity-fields',
       'settings_key'   => $this->addonID
     );

@@ -14,6 +14,8 @@ class CheckoutFields extends Addon implements AddonInterface {
 
   public string $currentTab = 'checkout';
 
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.32"><path d="M4 7c0-1.886 0-2.828.586-3.414S6.114 3 8 3h8c1.886 0 2.828 0 3.414.586S20 5.114 20 7v8c0 2.828 0 4.243-.879 5.121C18.243 21 16.828 21 14 21h-4c-2.828 0-4.243 0-5.121-.879C4 19.243 4 17.828 4 15z"/><path stroke-linecap="round" d="M15 18v3m-6-3v3M9 8h6M9 12h6"/></g></svg>';
+
   private array $checkoutSections = [ 'billing', 'shipping', 'order' ];
 
   public function initAction(): void {
@@ -712,24 +714,22 @@ class CheckoutFields extends Addon implements AddonInterface {
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'Fields', 'jetexir' ),
       'desc'         => esc_html__( 'Checkout fields manager', 'jetexir' ),
-      'settings_key' => $this->info()['settings_key'],
+      'settings_key' => $this->addonID,
+      'icon'         => $this->icon,
       'settings'     => $settings
     );
-
 
     return $sections;
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.32"><path d="M4 7c0-1.886 0-2.828.586-3.414S6.114 3 8 3h8c1.886 0 2.828 0 3.414.586S20 5.114 20 7v8c0 2.828 0 4.243-.879 5.121C18.243 21 16.828 21 14 21h-4c-2.828 0-4.243 0-5.121-.879C4 19.243 4 17.828 4 15z"/><path stroke-linecap="round" d="M15 18v3m-6-3v3M9 8h6M9 12h6"/></g></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Checkout Fields', 'jetexir' ),
       'desc'           => esc_html__( 'Add, remove, and reorder WooCommerce checkout fields with custom validation rules.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Checkout', 'jetexir' ) ],
       'cat'            => 'checkout',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/checkout-fields',
       'settings_key'   => $this->addonID,
     );

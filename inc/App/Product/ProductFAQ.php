@@ -9,6 +9,7 @@ use Jetexir\Helper\{Cache, Param, PostMeta, Sanitizing, Schema, Templates};
 use Jetexir\Interfaces\AddonInterface;
 
 class ProductFAQ extends Addon implements AddonInterface {
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#873eff" stroke-width="1.5"/><path stroke="#873eff" stroke-linecap="round" stroke-width="1.5" d="M10.125 8.875a1.875 1.875 0 1 1 2.828 1.615c-.475.281-.953.708-.953 1.26V13"/><circle cx="12" cy="16" r="1" fill="#873eff"/></svg>';
   public string $addonID = 'product-faq';
   public string $currentTab = 'product';
   public string $currentSection = 'faq';
@@ -366,6 +367,7 @@ class ProductFAQ extends Addon implements AddonInterface {
     $sections[ $this->currentSection ] = array(
       'title'        => esc_html__( 'FAQ', 'jetexir' ),
       'desc'         => esc_html__( 'Product frequently asked questions', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => array(
         'product_faq_start_grid_1' => array(
@@ -468,15 +470,13 @@ class ProductFAQ extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#873eff" stroke-width="1.5"/><path stroke="#873eff" stroke-linecap="round" stroke-width="1.5" d="M10.125 8.875a1.875 1.875 0 1 1 2.828 1.615c-.475.281-.953.708-.953 1.26V13"/><circle cx="12" cy="16" r="1" fill="#873eff"/></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Products FAQ', 'jetexir' ),
       'desc'           => esc_html__( 'Add an accordion FAQ section to individual product pages.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/faq-section',
       'settings_key'   => $this->addonID,
     );

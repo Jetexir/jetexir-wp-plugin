@@ -33,6 +33,8 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
    */
   public string $currentTab = 'product';
 
+  public string $icon = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g id="Edit / Swatches_Palette"> <path id="Vector" d="M6.5 21H20.4706C20.763 21 21.0002 20.7631 21.0002 20.4707L21 14.5293M7.98047 20.6713L20.6421 14.7671C20.9071 14.6435 21.0217 14.3285 20.8981 14.0635L18.3872 8.6792C18.2636 8.41421 17.9486 8.29914 17.6836 8.42271L12.0303 11.0591M9.88182 18.4048C9.38152 20.2719 7.46235 21.38 5.59521 20.8797C3.72808 20.3794 2.61982 18.4604 3.12011 16.5933L6.73596 3.09863C6.81163 2.81621 7.10168 2.64855 7.3841 2.72422L13.1231 4.26171C13.4055 4.33738 13.5731 4.6276 13.4974 4.91002L9.88182 18.4048ZM6.5 17.6001H6.502L6.50195 17.6021L6.5 17.6021V17.6001Z" stroke="#873eff" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"></path> </g> </g></svg>';
+
   /**
    * Term meta key storing the attribute term swatch image ID.
    *
@@ -272,11 +274,14 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
         </div>
         <input type="hidden" class="jetexir-vis-image-id" name="jetexir_vis_term_image_id" value=""/>
         <p>
-          <button type="button" class="button jetexir-vis-select-image"><?php esc_html_e( 'Select image', 'jetexir' ); ?></button>
-          <button type="button" class="button-link-delete jetexir-vis-remove-image" style="display:none;"><?php esc_html_e( 'Remove image', 'jetexir' ); ?></button>
+          <button type="button"
+                  class="button jetexir-vis-select-image"><?php esc_html_e( 'Select image', 'jetexir' ); ?></button>
+          <button type="button" class="button-link-delete jetexir-vis-remove-image"
+                  style="display:none;"><?php esc_html_e( 'Remove image', 'jetexir' ); ?></button>
         </p>
       </div>
-      <p class="description"><?php esc_html_e( 'This image is displayed in the product variation selection widget.', 'jetexir' ); ?></p>
+      <p
+        class="description"><?php esc_html_e( 'This image is displayed in the product variation selection widget.', 'jetexir' ); ?></p>
 
       <div class="jetexir-vis-color-field">
         <label><?php esc_html_e( 'Option color', 'jetexir' ); ?></label>
@@ -312,19 +317,22 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
           <div class="jetexir-vis-admin-preview-wrap">
             <img class="jetexir-vis-admin-preview" src="<?php echo esc_url( $image_url ); ?>"
                  alt="" <?php echo $image_url ? '' : 'style="display:none;"'; ?> />
-            <span class="jetexir-vis-admin-placeholder" <?php echo $image_url ? 'style="display:none;"' : ''; ?>><?php esc_html_e( 'No image', 'jetexir' ); ?></span>
+            <span
+              class="jetexir-vis-admin-placeholder" <?php echo $image_url ? 'style="display:none;"' : ''; ?>><?php esc_html_e( 'No image', 'jetexir' ); ?></span>
           </div>
           <input type="hidden" class="jetexir-vis-image-id" name="jetexir_vis_term_image_id"
                  value="<?php echo esc_attr( $image_id ); ?>"/>
           <p>
-            <button type="button" class="button jetexir-vis-select-image"><?php esc_html_e( 'Change image', 'jetexir' ); ?></button>
+            <button type="button"
+                    class="button jetexir-vis-select-image"><?php esc_html_e( 'Change image', 'jetexir' ); ?></button>
             <button type="button"
                     class="button-link-delete jetexir-vis-remove-image" <?php echo $image_id ? '' : 'style="display:none;"'; ?>>
               <?php esc_html_e( 'Remove image', 'jetexir' ); ?>
             </button>
           </p>
         </div>
-        <p class="description"><?php esc_html_e( 'If set, this image is used as the swatch for this attribute value.', 'jetexir' ); ?></p>
+        <p
+          class="description"><?php esc_html_e( 'If set, this image is used as the swatch for this attribute value.', 'jetexir' ); ?></p>
 
         <div class="jetexir-vis-color-field">
           <label><?php esc_html_e( 'Option color', 'jetexir' ); ?></label>
@@ -335,7 +343,8 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
             <?php esc_html_e( 'No color', 'jetexir' ); ?>
           </label>
         </div>
-        <p class="description"><?php esc_html_e( 'Used as the swatch for this attribute value when no image is set.', 'jetexir' ); ?></p>
+        <p
+          class="description"><?php esc_html_e( 'Used as the swatch for this attribute value when no image is set.', 'jetexir' ); ?></p>
       </td>
     </tr>
     <?php
@@ -453,7 +462,7 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
    */
   public function extendAvailableVariationData( $data, $product, $variation ): array {
     $stock_qty = $variation->get_stock_quantity();
-    $image_id = absint( $variation->get_image_id() );
+    $image_id  = absint( $variation->get_image_id() );
 
     if ( ! $variation->is_in_stock() ) {
       $stock_text = esc_html__( 'Out of stock', 'jetexir' );
@@ -572,22 +581,24 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
     $wrapper_id = 'jetexir-vis-' . sanitize_html_class( $widget_id ? $widget_id : wp_unique_id() );
     ?>
     <div
-        id="<?php echo esc_attr( $wrapper_id ); ?>"
-        class="jetexir-vis-widget jetexir-vis-layout-<?php echo esc_attr( $layout ); ?>"
-        data-product-id="<?php echo esc_attr( $product->get_id() ); ?>"
-        data-show-price="<?php echo esc_attr( $settings['show_price'] ); ?>"
-        data-show-stock="<?php echo esc_attr( $settings['show_stock'] ); ?>"
-        data-show-stock-qty="<?php echo esc_attr( $settings['show_stock_qty'] ); ?>"
-        data-hide-native="<?php echo esc_attr( $settings['hide_native_selects'] ); ?>"
-        data-hide-native-cart="<?php echo esc_attr( $settings['hide_native_cart'] ); ?>"
-        data-show-quantity="<?php echo esc_attr( $settings['show_quantity'] ); ?>"
-        data-base-price-html="<?php echo esc_attr( $base_price_html ); ?>"
+      id="<?php echo esc_attr( $wrapper_id ); ?>"
+      class="jetexir-vis-widget jetexir-vis-layout-<?php echo esc_attr( $layout ); ?>"
+      data-product-id="<?php echo esc_attr( $product->get_id() ); ?>"
+      data-show-price="<?php echo esc_attr( $settings['show_price'] ); ?>"
+      data-show-stock="<?php echo esc_attr( $settings['show_stock'] ); ?>"
+      data-show-stock-qty="<?php echo esc_attr( $settings['show_stock_qty'] ); ?>"
+      data-hide-native="<?php echo esc_attr( $settings['hide_native_selects'] ); ?>"
+      data-hide-native-cart="<?php echo esc_attr( $settings['hide_native_cart'] ); ?>"
+      data-show-quantity="<?php echo esc_attr( $settings['show_quantity'] ); ?>"
+      data-base-price-html="<?php echo esc_attr( $base_price_html ); ?>"
     >
       <?php if ( 'yes' === $settings['show_summary'] ) : ?>
-        <div class="jetexir-vis-summary jetexir-vis-summary-<?php echo esc_attr( $summary_layout ); ?>" aria-live="polite">
+        <div class="jetexir-vis-summary jetexir-vis-summary-<?php echo esc_attr( $summary_layout ); ?>"
+             aria-live="polite">
           <div class="jetexir-vis-summary-chosen">
             <span class="jetexir-vis-summary-label"><?php esc_html_e( 'Your selection:', 'jetexir' ); ?></span>
-            <span class="jetexir-vis-summary-value" data-vis-role="chosen"><?php esc_html_e( 'Nothing selected yet', 'jetexir' ); ?></span>
+            <span class="jetexir-vis-summary-value"
+                  data-vis-role="chosen"><?php esc_html_e( 'Nothing selected yet', 'jetexir' ); ?></span>
           </div>
           <div class="jetexir-vis-summary-meta">
             <?php if ( 'yes' === $settings['show_price'] ) : ?>
@@ -595,7 +606,8 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
                     data-vis-role="price"><?php echo wp_kses_post( $base_price_html ); ?></span>
             <?php endif; ?>
             <?php if ( 'yes' === $settings['show_stock'] ) : ?>
-              <span class="jetexir-vis-summary-stock" data-vis-role="stock"><?php esc_html_e( 'Shown after completing the selection', 'jetexir' ); ?></span>
+              <span class="jetexir-vis-summary-stock"
+                    data-vis-role="stock"><?php esc_html_e( 'Shown after completing the selection', 'jetexir' ); ?></span>
             <?php endif; ?>
           </div>
         </div>
@@ -604,7 +616,7 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
       <div class="jetexir-vis-groups">
         <?php foreach ( $variation_attributes as $attribute_name => $options ) :
           $input_name = 'attribute_' . sanitize_title( $attribute_name );
-          $label      = wc_attribute_label( $attribute_name, $product );
+          $label = wc_attribute_label( $attribute_name, $product );
           ?>
           <div class="jetexir-vis-group" data-attribute="<?php echo esc_attr( $input_name ); ?>"
                data-label="<?php echo esc_attr( $label ); ?>">
@@ -614,7 +626,7 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
             <div class="jetexir-vis-options" role="group" aria-label="<?php echo esc_attr( $label ); ?>">
               <?php foreach ( $options as $option ) :
                 $option_label = $this->getOptionLabel( $attribute_name, $option );
-                $image_id     = $this->getTermOptionImageId( $attribute_name, $option );
+                $image_id = $this->getTermOptionImageId( $attribute_name, $option );
                 if ( ! $image_id && isset( $fallback_images[ $option ] ) ) {
                   $image_id = absint( $fallback_images[ $option ] );
                 }
@@ -622,13 +634,13 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
                 $option_color = $this->getTermOptionColor( $attribute_name, $option );
                 ?>
                 <button
-                    type="button"
-                    class="jetexir-vis-option"
-                    data-attribute="<?php echo esc_attr( $input_name ); ?>"
-                    data-value="<?php echo esc_attr( $option ); ?>"
-                    data-option-label="<?php echo esc_attr( $option_label ); ?>"
-                    aria-pressed="false"
-                    aria-disabled="false"
+                  type="button"
+                  class="jetexir-vis-option"
+                  data-attribute="<?php echo esc_attr( $input_name ); ?>"
+                  data-value="<?php echo esc_attr( $option ); ?>"
+                  data-option-label="<?php echo esc_attr( $option_label ); ?>"
+                  aria-pressed="false"
+                  aria-disabled="false"
                 >
                   <?php if ( 'yes' === $settings['show_images'] && $image_url ) : ?>
                     <img class="jetexir-vis-option-image" src="<?php echo esc_url( $image_url ); ?>"
@@ -649,8 +661,9 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
       </div>
 
       <?php if ( 'yes' === $settings['show_cart'] ) : ?>
-        <div class="jetexir-vis-cart jetexir-vis-cart-<?php echo esc_attr( $cart_layout ); ?> jetexir-vis-qty-style-<?php echo esc_attr( $quantity_style ); ?>"
-             data-vis-role="cart">
+        <div
+          class="jetexir-vis-cart jetexir-vis-cart-<?php echo esc_attr( $cart_layout ); ?> jetexir-vis-qty-style-<?php echo esc_attr( $quantity_style ); ?>"
+          data-vis-role="cart">
           <?php if ( 'yes' === $settings['show_quantity'] ) : ?>
             <div class="jetexir-vis-quantity" aria-label="<?php esc_attr_e( 'Product quantity', 'jetexir' ); ?>">
               <?php if ( 'yes' === $settings['show_quantity_buttons'] ) : ?>
@@ -718,8 +731,8 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
    */
   private function isElementorEditMode(): bool {
     return class_exists( '\Elementor\Plugin' )
-      && isset( \Elementor\Plugin::$instance->editor )
-      && \Elementor\Plugin::$instance->editor->is_edit_mode();
+           && isset( \Elementor\Plugin::$instance->editor )
+           && \Elementor\Plugin::$instance->editor->is_edit_mode();
   }
 
   /**
@@ -767,7 +780,7 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
     if ( '' === $cart_button_text ) {
       $cart_button_text = esc_html__( 'Add to cart', 'jetexir' );
     }
-    $wrapper_id      = 'jetexir-vis-demo-' . sanitize_html_class( $widget_id ? $widget_id : wp_unique_id() );
+    $wrapper_id = 'jetexir-vis-demo-' . sanitize_html_class( $widget_id ? $widget_id : wp_unique_id() );
     /* translators: %s: sample price amount. */
     $base_price_html = '<span class="price"><span class="woocommerce-Price-amount amount">1,980,000&nbsp;<span class="woocommerce-Price-currencySymbol">' . esc_html__( 'Toman', 'jetexir' ) . '</span></span></span>';
 
@@ -798,40 +811,43 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
         $qty = ( 'red' === $color && 'm' === $size ) ? 7 : 12;
         /* translators: %d: stock quantity. */
         $variations[] = array(
-          'attributes'              => array( 'attribute_pa_color' => $color, 'attribute_pa_size' => $size ),
-          'variation_id'            => 9000 + count( $variations ),
-          'variation_is_active'     => true,
-          'is_in_stock'             => true,
-          'is_purchasable'          => true,
-          'is_sold_individually'    => 'no',
-          'min_qty'                 => 1,
-          'max_qty'                 => $qty,
-          'price_html'              => $base_price_html,
-          'jetexir_stock_quantity'  => $qty,
-          'jetexir_stock_text'      => sprintf( esc_html__( '%d in stock', 'jetexir' ), $qty ),
+          'attributes'             => array( 'attribute_pa_color' => $color, 'attribute_pa_size' => $size ),
+          'variation_id'           => 9000 + count( $variations ),
+          'variation_is_active'    => true,
+          'is_in_stock'            => true,
+          'is_purchasable'         => true,
+          'is_sold_individually'   => 'no',
+          'min_qty'                => 1,
+          'max_qty'                => $qty,
+          'price_html'             => $base_price_html,
+          'jetexir_stock_quantity' => $qty,
+          'jetexir_stock_text'     => sprintf( esc_html__( '%d in stock', 'jetexir' ), $qty ),
         );
       }
     }
     ?>
-    <div class="jetexir-vis-editor-preview-note"><?php esc_html_e( 'Elementor live preview — sample data', 'jetexir' ); ?></div>
     <div
-        id="<?php echo esc_attr( $wrapper_id ); ?>"
-        class="jetexir-vis-widget jetexir-vis-editor-demo jetexir-vis-layout-<?php echo esc_attr( $layout ); ?>"
-        data-product-id="0"
-        data-editor-demo="yes"
-        data-show-price="<?php echo esc_attr( $settings['show_price'] ); ?>"
-        data-show-stock="<?php echo esc_attr( $settings['show_stock'] ); ?>"
-        data-show-stock-qty="<?php echo esc_attr( $settings['show_stock_qty'] ); ?>"
-        data-hide-native=""
-        data-hide-native-cart=""
-        data-show-quantity="<?php echo esc_attr( $settings['show_quantity'] ); ?>"
-        data-base-price-html="<?php echo esc_attr( $base_price_html ); ?>"
+      class="jetexir-vis-editor-preview-note"><?php esc_html_e( 'Elementor live preview — sample data', 'jetexir' ); ?></div>
+    <div
+      id="<?php echo esc_attr( $wrapper_id ); ?>"
+      class="jetexir-vis-widget jetexir-vis-editor-demo jetexir-vis-layout-<?php echo esc_attr( $layout ); ?>"
+      data-product-id="0"
+      data-editor-demo="yes"
+      data-show-price="<?php echo esc_attr( $settings['show_price'] ); ?>"
+      data-show-stock="<?php echo esc_attr( $settings['show_stock'] ); ?>"
+      data-show-stock-qty="<?php echo esc_attr( $settings['show_stock_qty'] ); ?>"
+      data-hide-native=""
+      data-hide-native-cart=""
+      data-show-quantity="<?php echo esc_attr( $settings['show_quantity'] ); ?>"
+      data-base-price-html="<?php echo esc_attr( $base_price_html ); ?>"
     >
       <?php if ( 'yes' === $settings['show_summary'] ) : ?>
-        <div class="jetexir-vis-summary jetexir-vis-summary-<?php echo esc_attr( $summary_layout ); ?>" aria-live="polite">
+        <div class="jetexir-vis-summary jetexir-vis-summary-<?php echo esc_attr( $summary_layout ); ?>"
+             aria-live="polite">
           <div class="jetexir-vis-summary-chosen">
             <span class="jetexir-vis-summary-label"><?php esc_html_e( 'Your selection:', 'jetexir' ); ?></span>
-            <span class="jetexir-vis-summary-value" data-vis-role="chosen"><?php esc_html_e( 'Color: Red · Size: Medium', 'jetexir' ); ?></span>
+            <span class="jetexir-vis-summary-value"
+                  data-vis-role="chosen"><?php esc_html_e( 'Color: Red · Size: Medium', 'jetexir' ); ?></span>
           </div>
           <div class="jetexir-vis-summary-meta">
             <?php if ( 'yes' === $settings['show_price'] ) : ?>
@@ -858,13 +874,13 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
                 $is_active = ( 0 === $group_index && 0 === $option_index ) || ( 1 === $group_index && 1 === $option_index );
                 ?>
                 <button
-                    type="button"
-                    class="jetexir-vis-option<?php echo $is_active ? ' jetexir-vis-active' : ''; ?>"
-                    data-attribute="<?php echo esc_attr( $group['key'] ); ?>"
-                    data-value="<?php echo esc_attr( $option['value'] ); ?>"
-                    data-option-label="<?php echo esc_attr( $option['label'] ); ?>"
-                    aria-pressed="<?php echo $is_active ? 'true' : 'false'; ?>"
-                    aria-disabled="false"
+                  type="button"
+                  class="jetexir-vis-option<?php echo $is_active ? ' jetexir-vis-active' : ''; ?>"
+                  data-attribute="<?php echo esc_attr( $group['key'] ); ?>"
+                  data-value="<?php echo esc_attr( $option['value'] ); ?>"
+                  data-option-label="<?php echo esc_attr( $option['label'] ); ?>"
+                  aria-pressed="<?php echo $is_active ? 'true' : 'false'; ?>"
+                  aria-disabled="false"
                 >
                   <?php if ( 'yes' === $settings['show_images'] ) : ?>
                     <span class="jetexir-vis-option-image jetexir-vis-option-demo"
@@ -881,19 +897,20 @@ class ProductVariationImageSwatches extends Addon implements AddonInterface {
         <?php endforeach; ?>
       </div>
       <?php if ( 'yes' === $settings['show_cart'] ) : ?>
-        <div class="jetexir-vis-cart jetexir-vis-cart-<?php echo esc_attr( $cart_layout ); ?> jetexir-vis-qty-style-<?php echo esc_attr( $quantity_style ); ?>"
-             data-vis-role="cart">
+        <div
+          class="jetexir-vis-cart jetexir-vis-cart-<?php echo esc_attr( $cart_layout ); ?> jetexir-vis-qty-style-<?php echo esc_attr( $quantity_style ); ?>"
+          data-vis-role="cart">
           <?php if ( 'yes' === $settings['show_quantity'] ) : ?>
             <div class="jetexir-vis-quantity" aria-label="<?php esc_attr_e( 'Product quantity', 'jetexir' ); ?>">
               <?php if ( 'yes' === $settings['show_quantity_buttons'] ) : ?>
-                <button type="button" class="jetexir-vis-quantity-button" data-vis-qty-action="minus"
-                        aria-label="<?php esc_attr_e( 'Decrease quantity', 'jetexir' ); ?>">−
+              <button type="button" class="jetexir-vis-quantity-button" data-vis-qty-action="minus"
+                      aria-label="<?php esc_attr_e( 'Decrease quantity', 'jetexir' ); ?>">−
                 </button><?php endif; ?>
               <input type="number" class="jetexir-vis-quantity-input" data-vis-role="qty" value="1" min="1"
                      max="7" step="1" inputmode="numeric" aria-label="<?php esc_attr_e( 'Quantity', 'jetexir' ); ?>"/>
               <?php if ( 'yes' === $settings['show_quantity_buttons'] ) : ?>
-                <button type="button" class="jetexir-vis-quantity-button" data-vis-qty-action="plus"
-                        aria-label="<?php esc_attr_e( 'Increase quantity', 'jetexir' ); ?>">+
+              <button type="button" class="jetexir-vis-quantity-button" data-vis-qty-action="plus"
+                      aria-label="<?php esc_attr_e( 'Increase quantity', 'jetexir' ); ?>">+
                 </button><?php endif; ?>
             </div>
           <?php endif; ?>
@@ -1125,14 +1142,15 @@ JS;
   public function addSectionSettings( $sections ): array {
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'Variation Image Swatches', 'jetexir' ),
-      'desc'         => esc_html__( 'Adds images to attribute terms and variations, plus clickable variation swatches.', 'jetexir' ),
+      'desc'         => esc_html__( 'Adds images to attribute terms and variations', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => array(
-        'jetexir_vis_start_grid'        => array(
+        'jetexir_vis_start_grid'  => array(
           'title' => esc_html__( 'Single product', 'jetexir' ),
           'type'  => 'startgrid',
         ),
-        'single_product_swatches'       => array(
+        'single_product_swatches' => array(
           'id'       => 'single_product_swatches',
           'title'    => esc_html__( 'Swatches on product page', 'jetexir' ),
           'desc'     => esc_html__( 'Replace the native variable-product form with the swatches UI on single product pages. Used when Elementor is not active; the Elementor widget ignores this option.', 'jetexir' ),
@@ -1141,7 +1159,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'layout'                    => array(
+        'layout'                  => array(
           'id'       => 'layout',
           'title'    => esc_html__( 'Options layout', 'jetexir' ),
           'type'     => 'select',
@@ -1155,7 +1173,7 @@ JS;
           'default'  => 'horizontal',
           'sanitize' => 'text'
         ),
-        'jetexir_vis_end_grid'          => array(
+        'jetexir_vis_end_grid'    => array(
           'type' => 'endgrid',
         ),
 
@@ -1163,7 +1181,7 @@ JS;
           'title' => esc_html__( 'Selection summary', 'jetexir' ),
           'type'  => 'startgrid',
         ),
-        'show_summary'               => array(
+        'show_summary'                   => array(
           'id'       => 'show_summary',
           'title'    => esc_html__( 'Show summary box', 'jetexir' ),
           'type'     => 'toggle',
@@ -1171,7 +1189,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'summary_layout'             => array(
+        'summary_layout'                 => array(
           'id'       => 'summary_layout',
           'title'    => esc_html__( 'Summary layout', 'jetexir' ),
           'type'     => 'select',
@@ -1185,7 +1203,7 @@ JS;
           'default'  => 'bar',
           'sanitize' => 'text'
         ),
-        'show_attribute_labels'      => array(
+        'show_attribute_labels'          => array(
           'id'       => 'show_attribute_labels',
           'title'    => esc_html__( 'Show attribute label', 'jetexir' ),
           'type'     => 'toggle',
@@ -1193,7 +1211,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'show_option_labels'         => array(
+        'show_option_labels'             => array(
           'id'       => 'show_option_labels',
           'title'    => esc_html__( 'Show option names', 'jetexir' ),
           'type'     => 'toggle',
@@ -1201,7 +1219,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'show_images'                => array(
+        'show_images'                    => array(
           'id'       => 'show_images',
           'title'    => esc_html__( 'Show option images', 'jetexir' ),
           'type'     => 'toggle',
@@ -1209,7 +1227,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'show_price'                 => array(
+        'show_price'                     => array(
           'id'       => 'show_price',
           'title'    => esc_html__( 'Show price', 'jetexir' ),
           'type'     => 'toggle',
@@ -1217,7 +1235,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'show_stock'                 => array(
+        'show_stock'                     => array(
           'id'       => 'show_stock',
           'title'    => esc_html__( 'Show stock', 'jetexir' ),
           'type'     => 'toggle',
@@ -1225,7 +1243,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'show_stock_qty'             => array(
+        'show_stock_qty'                 => array(
           'id'       => 'show_stock_qty',
           'title'    => esc_html__( 'Show exact stock quantity', 'jetexir' ),
           'type'     => 'toggle',
@@ -1237,11 +1255,11 @@ JS;
           'type' => 'endgrid',
         ),
 
-        'jetexir_vis_cart_start_grid'    => array(
+        'jetexir_vis_cart_start_grid' => array(
           'title' => esc_html__( 'Add to cart & quantity', 'jetexir' ),
           'type'  => 'startgrid',
         ),
-        'show_cart'                  => array(
+        'show_cart'                   => array(
           'id'       => 'show_cart',
           'title'    => esc_html__( 'Show add to cart button', 'jetexir' ),
           'type'     => 'toggle',
@@ -1249,7 +1267,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'cart_layout'                => array(
+        'cart_layout'                 => array(
           'id'       => 'cart_layout',
           'title'    => esc_html__( 'Button & quantity layout', 'jetexir' ),
           'type'     => 'select',
@@ -1263,7 +1281,7 @@ JS;
           'default'  => 'row',
           'sanitize' => 'text'
         ),
-        'show_quantity'              => array(
+        'show_quantity'               => array(
           'id'       => 'show_quantity',
           'title'    => esc_html__( 'Show quantity', 'jetexir' ),
           'type'     => 'toggle',
@@ -1271,7 +1289,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'quantity_style'             => array(
+        'quantity_style'              => array(
           'id'       => 'quantity_style',
           'title'    => esc_html__( 'Quantity style', 'jetexir' ),
           'type'     => 'select',
@@ -1283,7 +1301,7 @@ JS;
           'default'  => 'box',
           'sanitize' => 'text'
         ),
-        'show_quantity_buttons'      => array(
+        'show_quantity_buttons'       => array(
           'id'       => 'show_quantity_buttons',
           'title'    => esc_html__( 'Show + and − buttons', 'jetexir' ),
           'type'     => 'toggle',
@@ -1291,7 +1309,7 @@ JS;
           'default'  => true,
           'sanitize' => 'bool'
         ),
-        'hide_native_selects'        => array(
+        'hide_native_selects'         => array(
           'id'       => 'hide_native_selects',
           'title'    => esc_html__( 'Hide default WooCommerce dropdown', 'jetexir' ),
           'desc'     => esc_html__( 'The native selects are hidden while WooCommerce variation and add-to-cart logic stays active.', 'jetexir' ),
@@ -1300,7 +1318,7 @@ JS;
           'default'  => false,
           'sanitize' => 'bool'
         ),
-        'hide_native_cart'           => array(
+        'hide_native_cart'            => array(
           'id'       => 'hide_native_cart',
           'title'    => esc_html__( 'Hide default WooCommerce cart UI', 'jetexir' ),
           'type'     => 'toggle',
@@ -1308,7 +1326,7 @@ JS;
           'default'  => false,
           'sanitize' => 'bool'
         ),
-        'cart_button_text'           => array(
+        'cart_button_text'            => array(
           'id'          => 'cart_button_text',
           'title'       => esc_html__( 'Button text', 'jetexir' ),
           'type'        => 'text',
@@ -1316,7 +1334,7 @@ JS;
           'placeholder' => esc_html__( 'Add to cart', 'jetexir' ),
           'sanitize'    => 'text'
         ),
-        'jetexir_vis_cart_end_grid'      => array(
+        'jetexir_vis_cart_end_grid'   => array(
           'type' => 'endgrid',
         ),
       )
@@ -1334,17 +1352,15 @@ JS;
    * @return array Addon title, description, tags, category, icon, requirements, and more info link.
    */
   public function info(): array {
-    $icon = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g id="Edit / Swatches_Palette"> <path id="Vector" d="M6.5 21H20.4706C20.763 21 21.0002 20.7631 21.0002 20.4707L21 14.5293M7.98047 20.6713L20.6421 14.7671C20.9071 14.6435 21.0217 14.3285 20.8981 14.0635L18.3872 8.6792C18.2636 8.41421 17.9486 8.29914 17.6836 8.42271L12.0303 11.0591M9.88182 18.4048C9.38152 20.2719 7.46235 21.38 5.59521 20.8797C3.72808 20.3794 2.61982 18.4604 3.12011 16.5933L6.73596 3.09863C6.81163 2.81621 7.10168 2.64855 7.3841 2.72422L13.1231 4.26171C13.4055 4.33738 13.5731 4.6276 13.4974 4.91002L9.88182 18.4048ZM6.5 17.6001H6.502L6.50195 17.6021L6.5 17.6021V17.6001Z" stroke="#873eff" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"></path> </g> </g></svg>';
-
     return array(
-      'id'               => $this->addonID,
-      'title'            => esc_html__( 'Variation Image Swatches', 'jetexir' ),
+      'id'             => $this->addonID,
+      'title'          => esc_html__( 'Variation Image Swatches', 'jetexir' ),
       'desc'           => esc_html__( 'Replace dropdowns with image and color variation swatches on product pages.', 'jetexir' ),
-      'tags'             => [ esc_html__( 'Product', 'jetexir' ), esc_html__( 'Elementor', 'jetexir' ) ],
-      'cat'              => 'product',
-      'icon'             => $icon,
-      'more_info_link'   => '{jetexir_website}/addons/variation-swatches',
-      'settings_key'     => $this->addonID
+      'tags'           => [ esc_html__( 'Product', 'jetexir' ), esc_html__( 'Elementor', 'jetexir' ) ],
+      'cat'            => 'product',
+      'icon'           => $this->icon,
+      'more_info_link' => '{jetexir_website}/addons/variation-swatches',
+      'settings_key'   => $this->addonID
     );
   }
 }

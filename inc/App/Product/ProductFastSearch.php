@@ -16,6 +16,7 @@ class ProductFastSearch extends Addon implements AddonInterface {
   public string $currentTab = 'product';
 
   public string $currentSection = 'fast-search';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-linecap="round" stroke-width="1.6" d="m20 20-3.5-3.5M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg>';
 
   private const AJAX_ACTION = 'jetexir_product_fast_search';
 
@@ -213,6 +214,7 @@ class ProductFastSearch extends Addon implements AddonInterface {
     $sections[ $this->currentSection ] = array(
       'title'        => esc_html__( 'Fast Search', 'jetexir' ),
       'desc'         => esc_html__( 'Live product search dropdown for the WordPress and WooCommerce search forms.', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => array(
         'search_general_start_grid' => array(
@@ -315,7 +317,6 @@ class ProductFastSearch extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="#873eff" stroke-linecap="round" stroke-width="1.6" d="m20 20-3.5-3.5M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg>';
 
     return array(
       'id'             => $this->addonID,
@@ -323,7 +324,7 @@ class ProductFastSearch extends Addon implements AddonInterface {
       'desc'           => esc_html__( 'Live product search dropdown for WordPress and WooCommerce search forms.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/fast-search',
       'settings_key'   => $this->addonID
     );

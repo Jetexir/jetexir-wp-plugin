@@ -18,6 +18,7 @@ class ProductSaleProgressBar extends Addon implements AddonInterface {
   public string $addonID = 'product-sale-progress-bar';
   public string $currentTab = 'product';
   public string $currentSection = 'sale-progress-bar';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path fill="#873eff" fill-rule="evenodd" d="M0 10a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5zm5-3a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4a3 3 0 0 0-3-3zm5 4a2 2 0 1 1 4 0v2a2 2 0 1 1-4 0zM6 9a2 2 0 0 0-2 2v2a2 2 0 1 0 4 0v-2a2 2 0 0 0-2-2" clip-rule="evenodd"/></svg>';
 
   public function adminInitAction(): void {
     if ( AdminPages::isSettingPage() && Param::get( 'section' ) === $this->currentSection ) {
@@ -103,6 +104,7 @@ class ProductSaleProgressBar extends Addon implements AddonInterface {
     $sections[ $this->currentSection ] = array(
       'title'        => esc_html__( 'Sale progress bar', 'jetexir' ),
       'desc'         => esc_html__( 'Product sale progress bar', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => [
         'product_sale_progress_bar_start_grid'      => array(
@@ -203,15 +205,13 @@ class ProductSaleProgressBar extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path fill="#873eff" fill-rule="evenodd" d="M0 10a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5zm5-3a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4a3 3 0 0 0-3-3zm5 4a2 2 0 1 1 4 0v2a2 2 0 1 1-4 0zM6 9a2 2 0 0 0-2 2v2a2 2 0 1 0 4 0v-2a2 2 0 0 0-2-2" clip-rule="evenodd"/></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Sale progress bar', 'jetexir' ),
       'desc'           => esc_html__( 'Display a progress bar showing how close a product is to its sale.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/sale-progress-bar',
       'settings_key'   => $this->addonID,
     );

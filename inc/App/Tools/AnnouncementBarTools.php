@@ -14,6 +14,7 @@ class AnnouncementBarTools extends Addon implements AddonInterface {
   public string $addonID = 'announcement-bar-tools';
   public string $currentTab = 'tools';
   public string $currentSection = 'announcement-bar';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="200" height="200" fill="#873eff" stroke="#873eff" stroke-width=".002" viewBox="0 0 239.56 239.56"><path d="M146.962 36.978h-1.953L85.568 69.611H42.605C19.113 69.611 0 88.723 0 112.216c0 21.012 15.301 38.474 35.334 41.943L21.56 202.585h47.523l13.584-47.756h2.901l59.443 32.628h1.953c12.585 0 22.826-10.239 22.826-22.826V59.803c-.003-12.584-10.244-22.825-22.828-22.825zm-89.37 150.388H41.71l8.352-29.364h15.882zm51.867-36.785-19.988-10.972H42.605c-15.103 0-27.388-12.29-27.388-27.393s12.285-27.388 27.388-27.388h46.866l19.988-10.974zm45.111 14.05c0 3.637-2.567 6.683-5.978 7.431l-23.916-13.127V65.502l23.916-13.13c3.414.748 5.978 3.797 5.978 7.434zM198.989 79.377 188.106 90.26c5.623 7.789 8.976 17.32 8.976 27.637 0 10.32-3.353 19.851-8.976 27.637l10.883 10.883c8.326-10.629 13.31-24 13.31-38.52s-4.984-27.89-13.31-38.52z"/><path d="m218.358 60.009-10.794 10.794c10.482 12.856 16.782 29.252 16.782 47.094 0 17.845-6.3 34.238-16.782 47.094l10.794 10.794c13.216-15.648 21.205-35.849 21.205-57.888s-7.989-42.24-21.205-57.888z"/></svg>';
   private const shortCode = 'jetexir_announcement_bar';
 
   public function initAction(): void {
@@ -338,24 +339,6 @@ class AnnouncementBarTools extends Addon implements AddonInterface {
     return $dataTable;
   }
 
-  public function addSectionSettings( $sections ) {
-    $dataTable = $this->getDataTable();
-
-    $sections[ $this->currentSection ] = array(
-      'title'        => esc_html__( 'Announcement Bar', 'jetexir' ),
-      'settings_key' => $this->currentSection,
-      'settings'     => array(
-        'data_table_ui' => array(
-          'id'         => 'announcement_bar',
-          'type'       => 'dataTable',
-          'data_table' => $dataTable->render()
-        ),
-      )
-    );
-
-    return $sections;
-  }
-
   private function getFields( $index = - 1, $data = [] ): array {
     return array(
       array(
@@ -554,16 +537,34 @@ class AnnouncementBarTools extends Addon implements AddonInterface {
       false, $pluginVersion );
   }
 
-  public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="200" height="200" fill="#873eff" stroke="#873eff" stroke-width=".002" viewBox="0 0 239.56 239.56"><path d="M146.962 36.978h-1.953L85.568 69.611H42.605C19.113 69.611 0 88.723 0 112.216c0 21.012 15.301 38.474 35.334 41.943L21.56 202.585h47.523l13.584-47.756h2.901l59.443 32.628h1.953c12.585 0 22.826-10.239 22.826-22.826V59.803c-.003-12.584-10.244-22.825-22.828-22.825zm-89.37 150.388H41.71l8.352-29.364h15.882zm51.867-36.785-19.988-10.972H42.605c-15.103 0-27.388-12.29-27.388-27.393s12.285-27.388 27.388-27.388h46.866l19.988-10.974zm45.111 14.05c0 3.637-2.567 6.683-5.978 7.431l-23.916-13.127V65.502l23.916-13.13c3.414.748 5.978 3.797 5.978 7.434zM198.989 79.377 188.106 90.26c5.623 7.789 8.976 17.32 8.976 27.637 0 10.32-3.353 19.851-8.976 27.637l10.883 10.883c8.326-10.629 13.31-24 13.31-38.52s-4.984-27.89-13.31-38.52z"/><path d="m218.358 60.009-10.794 10.794c10.482 12.856 16.782 29.252 16.782 47.094 0 17.845-6.3 34.238-16.782 47.094l10.794 10.794c13.216-15.648 21.205-35.849 21.205-57.888s-7.989-42.24-21.205-57.888z"/></svg>';
+  public function addSectionSettings( $sections ) {
+    $dataTable = $this->getDataTable();
 
+    $sections[ $this->currentSection ] = array(
+      'title'        => esc_html__( 'Announcement Bar', 'jetexir' ),
+      'desc'         => esc_html__( 'Show promotional announcement bars', 'jetexir' ),
+      'settings_key' => $this->addonID,
+      'icon'         => $this->icon,
+      'settings'     => array(
+        'data_table_ui' => array(
+          'id'         => 'announcement_bar',
+          'type'       => 'dataTable',
+          'data_table' => $dataTable->render()
+        ),
+      )
+    );
+
+    return $sections;
+  }
+
+  public function info(): array {
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Announcement Bar', 'jetexir' ),
       'desc'           => esc_html__( 'Show promotional announcement bars with multiple style and display options.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Notification', 'jetexir' ) ],
       'cat'            => 'customizations',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/announcement-bar',
       'settings_key'   => $this->addonID,
     );

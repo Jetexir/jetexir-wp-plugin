@@ -355,45 +355,74 @@ body.toplevel_page_#{variables.$plugin_key} {
 
       ul {
         display: flex;
-        gap: 15px;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
         list-style: none;
         margin: 0;
-        padding: 0;
         white-space: nowrap;
         overflow-x: auto;
-        height: 30px;
+        max-width: 100%;
+        height: auto;
 
         &::-webkit-scrollbar {
-          display: none;
+          height: 4px;
+          background: rgba(0, 0, 0, 0.05);
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: variables.$primary;
+          border-radius: 2px;
         }
 
         li {
-          display: inline-block;
+          display: inline-flex;
+          align-items: center;
           padding: 0;
           margin: 0;
 
           &:not(:last-child):after {
-            content: "|";
-            color: variables.$border_color;
-            display: inline-block;
-            margin-inline-start: 15px;
+            content: "";
+            display: none;
           }
 
           a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             color: variables.$gray;
-            padding-bottom: 5px;
-            border-bottom: 2px solid variables.$gray_light_three;
+            padding: 5px 4px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            filter: grayscale(1);
 
             &:focus, &:active, &:hover {
               outline: none;
               box-shadow: none;
-              border-color: variables.$gray;
+              color: variables.$primary;
+              border-color: variables.$primary;
               text-decoration: none;
+              filter: none;
             }
 
             &.jetexir-section-link-current {
               color: variables.$primary;
               border-color: variables.$primary;
+              filter: none;
+
+              .jetexir-section-link-title {
+                font-weight: 600;
+              }
+            }
+
+            svg {
+              width: 20px;
+              height: 20px;
+              flex-shrink: 0;
+            }
+
+            .jetexir-section-link-title {
+              font-size: 0.9em;
             }
           }
         }

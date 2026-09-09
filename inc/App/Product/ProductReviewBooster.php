@@ -43,6 +43,7 @@ class ProductReviewBooster extends Addon implements AddonInterface {
    * @var string
    */
   public string $currentTab = 'product';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 -0.5 25 25"><path stroke="#873eff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.5 12a7 7 0 0 0 11.027 5.726L19.5 18v-6a7 7 0 1 0-14 0" clip-rule="evenodd"/></svg>';
 
   /**
    * Cache key prefix for the cached aggregates (used with the Cache helper).
@@ -690,7 +691,8 @@ class ProductReviewBooster extends Addon implements AddonInterface {
   public function addSectionSettings( array $sections ): array {
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'Review Booster', 'jetexir' ),
-      'desc'         => esc_html__( 'Make the native WooCommerce reviews load faster. Cached rating aggregates, lazy review list, and zero frontend weight outside product pages.', 'jetexir' ),
+      'desc'         => esc_html__( 'Make the native WooCommerce reviews load faster', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => array(
         'startgrid_cache'  => array(
@@ -791,15 +793,13 @@ class ProductReviewBooster extends Addon implements AddonInterface {
    * @return array Addon title, description, tags, category, icon, and more info link.
    */
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 -0.5 25 25"><path stroke="#873eff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.5 12a7 7 0 0 0 11.027 5.726L19.5 18v-6a7 7 0 1 0-14 0" clip-rule="evenodd"/></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Review Booster', 'jetexir' ),
       'desc'           => esc_html__( 'Make the native WooCommerce reviews load faster. Cached rating aggregates, lazy review list, and zero frontend weight outside product pages.', 'jetexir' ),
       'tags'           => array( esc_html__( 'Review', 'jetexir' ), esc_html__( 'Comment', 'jetexir' ) ),
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/review-booster',
       'settings_key'   => $this->addonID,
     );

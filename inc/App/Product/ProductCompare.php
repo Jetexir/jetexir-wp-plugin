@@ -14,6 +14,7 @@ class ProductCompare extends Addon implements AddonInterface {
   public string $addonID = 'product-compare';
   public string $currentTab = 'product';
   public string $currentSection = 'compare';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><path d="M12 3h-1C7.229 3 5.343 3 4.172 4.172S3 7.229 3 11v2c0 3.771 0 5.657 1.172 6.828S7.229 21 11 21h1"/><path stroke-dasharray="2.5 3" stroke-linecap="round" d="M11 3h4c2.828 0 4.243 0 5.121.879C21 4.757 21 6.172 21 9v6c0 2.828 0 4.243-.879 5.121C19.243 21 17.828 21 15 21h-4"/><path stroke-linecap="round" d="M12 2v20"/></g></svg>';
   private const shortCode = 'jetexir_products_compare';
   private const cookieName = 'wc_products_compare';
   private const maxItems = 4;
@@ -455,6 +456,7 @@ class ProductCompare extends Addon implements AddonInterface {
     $sections[ $this->currentSection ] = array(
       'title'        => esc_html__( 'Compare', 'jetexir' ),
       'desc'         => esc_html__( 'Product compare', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => $settings
     );
@@ -463,15 +465,13 @@ class ProductCompare extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><path d="M12 3h-1C7.229 3 5.343 3 4.172 4.172S3 7.229 3 11v2c0 3.771 0 5.657 1.172 6.828S7.229 21 11 21h1"/><path stroke-dasharray="2.5 3" stroke-linecap="round" d="M11 3h4c2.828 0 4.243 0 5.121.879C21 4.757 21 6.172 21 9v6c0 2.828 0 4.243-.879 5.121C19.243 21 17.828 21 15 21h-4"/><path stroke-linecap="round" d="M12 2v20"/></g></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Products Compare', 'jetexir' ),
       'desc'           => esc_html__( 'Let customers compare products side by side on a dedicated compare page.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/product-comparison',
       'settings_key'   => $this->addonID,
     );

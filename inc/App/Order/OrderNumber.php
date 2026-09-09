@@ -16,6 +16,8 @@ class OrderNumber extends Addon implements AddonInterface {
 
   public string $currentTab = 'order';
 
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g fill="#873eff"><path d="M8.38 19.75a.75.75 0 0 1-.54-.22L5.34 17a.75.75 0 0 1 0-1.06.77.77 0 0 1 1.07 0l2 2 2-2a.77.77 0 0 1 1.07 0 .75.75 0 0 1 0 1.06l-2.5 2.5a.74.74 0 0 1-.6.25"/><path d="M8.38 19.75a.76.76 0 0 1-.76-.75V5a.76.76 0 0 1 .76-.75.75.75 0 0 1 .74.75v14a.75.75 0 0 1-.74.75M17.12 11.25a.75.75 0 0 1-.74-.75V6.44l-.38.22a.754.754 0 1 1-.73-1.32l.65-.34a1.19 1.19 0 0 1 1.22-.11 1.29 1.29 0 0 1 .74 1.18v4.43a.76.76 0 0 1-.76.75M16.62 17.25A2.25 2.25 0 1 1 18.88 15a2.24 2.24 0 0 1-2.26 2.25m0-3a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5"/><path d="M16.11 19.25h-.49a.75.75 0 1 1 0-1.5h.49a1.28 1.28 0 0 0 1.25-1.19V15a.75.75 0 0 1 .74-.75.76.76 0 0 1 .76.75v1.64a2.79 2.79 0 0 1-2.75 2.61"/></g></svg>';
+
   public function initAction(): void {
     if ( $this->getSetting( 'order_number_format', '' ) ) {
       // Update all order numbers
@@ -243,6 +245,7 @@ class OrderNumber extends Addon implements AddonInterface {
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'Number', 'jetexir' ),
       'desc'         => esc_html__( 'Custom order number', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => array(
         'order_number_start_grid'  => array(
@@ -366,15 +369,13 @@ class OrderNumber extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g fill="#873eff"><path d="M8.38 19.75a.75.75 0 0 1-.54-.22L5.34 17a.75.75 0 0 1 0-1.06.77.77 0 0 1 1.07 0l2 2 2-2a.77.77 0 0 1 1.07 0 .75.75 0 0 1 0 1.06l-2.5 2.5a.74.74 0 0 1-.6.25"/><path d="M8.38 19.75a.76.76 0 0 1-.76-.75V5a.76.76 0 0 1 .76-.75.75.75 0 0 1 .74.75v14a.75.75 0 0 1-.74.75M17.12 11.25a.75.75 0 0 1-.74-.75V6.44l-.38.22a.754.754 0 1 1-.73-1.32l.65-.34a1.19 1.19 0 0 1 1.22-.11 1.29 1.29 0 0 1 .74 1.18v4.43a.76.76 0 0 1-.76.75M16.62 17.25A2.25 2.25 0 1 1 18.88 15a2.24 2.24 0 0 1-2.26 2.25m0-3a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5"/><path d="M16.11 19.25h-.49a.75.75 0 1 1 0-1.5h.49a1.28 1.28 0 0 0 1.25-1.19V15a.75.75 0 0 1 .74-.75.76.76 0 0 1 .76.75v1.64a2.79 2.79 0 0 1-2.75 2.61"/></g></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Order Number', 'jetexir' ),
       'desc'           => esc_html__( 'Generate custom sequential or formatted order numbers for your store.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Order', 'jetexir' ) ],
       'cat'            => 'order',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/order-numbers',
       'settings_key'   => $this->addonID,
     );

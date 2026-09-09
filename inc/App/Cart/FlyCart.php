@@ -11,6 +11,7 @@ use Jetexir\Interfaces\AddonInterface;
 class FlyCart extends Addon implements AddonInterface {
   public string $addonID = 'fly-cart';
   public string $currentTab = 'cart';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><path stroke-linecap="round" d="m2 3 .265.088c1.32.44 1.98.66 2.357 1.184S5 5.492 5 6.883V9.5c0 2.828 0 4.243.879 5.121.878.879 2.293.879 5.121.879h8"/><path d="M7.5 18a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM16.5 18a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/><path stroke-linecap="round" d="M11 9H8"/><path d="M5 6h11.45c2.055 0 3.083 0 3.528.674.444.675.04 1.619-.77 3.508l-.429 1c-.378.882-.567 1.322-.942 1.57-.376.248-.856.248-1.815.248H5"/></g></svg>';
 
   public function initAction(): void {
     add_action( 'wp_ajax_jetexir_fly_cart_update', [ $this, 'updateCart' ] );
@@ -300,7 +301,8 @@ class FlyCart extends Addon implements AddonInterface {
     }
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'Fly Cart', 'jetexir' ),
-      'desc'         => esc_html__( 'Fly Cart', 'jetexir' ),
+      'desc'         => esc_html__( 'Slide-in floating cart', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => [
         'fly_cart_start_grid_icon' => array(
@@ -527,15 +529,13 @@ class FlyCart extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><g stroke="#873eff" stroke-width="1.5"><path stroke-linecap="round" d="m2 3 .265.088c1.32.44 1.98.66 2.357 1.184S5 5.492 5 6.883V9.5c0 2.828 0 4.243.879 5.121.878.879 2.293.879 5.121.879h8"/><path d="M7.5 18a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM16.5 18a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/><path stroke-linecap="round" d="M11 9H8"/><path d="M5 6h11.45c2.055 0 3.083 0 3.528.674.444.675.04 1.619-.77 3.508l-.429 1c-.378.882-.567 1.322-.942 1.57-.376.248-.856.248-1.815.248H5"/></g></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Fly Cart', 'jetexir' ),
       'desc'           => esc_html__( 'Slide-in floating cart that lets customers view and edit cart without leaving the page.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Cart', 'jetexir' ) ],
       'cat'            => 'cart',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/fly-cart',
       'settings_key'   => $this->addonID,
     );

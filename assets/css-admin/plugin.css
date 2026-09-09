@@ -2273,42 +2273,67 @@ body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links {
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul {
   display: flex;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
   list-style: none;
   margin: 0;
-  padding: 0;
   white-space: nowrap;
   overflow-x: auto;
-  height: 30px;
+  max-width: 100%;
+  height: auto;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul::-webkit-scrollbar {
-  display: none;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.05);
+}
+body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul::-webkit-scrollbar-thumb {
+  background: #873eff;
+  border-radius: 2px;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding: 0;
   margin: 0;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li:not(:last-child):after {
-  content: "|";
-  color: #E6E2F5;
-  display: inline-block;
-  margin-inline-start: 15px;
+  content: "";
+  display: none;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #525252;
-  padding-bottom: 5px;
-  border-bottom: 2px solid #f3f3f3;
+  padding: 5px 4px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  filter: grayscale(1);
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:focus, body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:active, body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:hover {
   outline: none;
   box-shadow: none;
-  border-color: #525252;
+  color: #873eff;
+  border-color: #873eff;
   text-decoration: none;
+  filter: none;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a.jetexir-section-link-current {
   color: #873eff;
   border-color: #873eff;
+  filter: none;
+}
+body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a.jetexir-section-link-current .jetexir-section-link-title {
+  font-weight: 600;
+}
+body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a .jetexir-section-link-title {
+  font-size: 0.9em;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links p {
   margin-top: 20px;

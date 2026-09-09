@@ -42,6 +42,7 @@ class ProductExtraFields extends Addon implements AddonInterface {
    * @var string
    */
   public string $currentSection = 'product-extra-fields';
+  public string $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="#873eff" stroke="#873eff" stroke-width=".648" viewBox="0 0 24 24"><path d="M22 6H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm0 4H2V7h20v3h.001M22 17H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zm0 4H2v-3h20v3h.001M10 14v1H2v-1zM2 3h8v1H2z"/></svg>';
 
   /**
    * Cart item data key holding the selected extras.
@@ -901,7 +902,8 @@ class ProductExtraFields extends Addon implements AddonInterface {
   public function addSectionSettings( array $sections ): array {
     $sections[ $this->addonID ] = array(
       'title'        => esc_html__( 'Product Extra Fields', 'jetexir' ),
-      'desc'         => esc_html__( 'Extra fields with options and prices, stored as cart item meta data.', 'jetexir' ),
+      'desc'         => esc_html__( 'Extra fields with options and prices', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings_key' => $this->addonID,
       'settings'     => array(
         'pex_start_grid'     => array(
@@ -966,15 +968,13 @@ class ProductExtraFields extends Addon implements AddonInterface {
    * @return array Addon title, description, tags, category, icon, and more info link.
    */
   public function info(): array {
-    $icon = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="#873eff" stroke="#873eff" stroke-width=".648" viewBox="0 0 24 24"><path d="M22 6H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm0 4H2V7h20v3h.001M22 17H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1zm0 4H2v-3h20v3h.001M10 14v1H2v-1zM2 3h8v1H2z"/></svg>';
-
     return array(
       'id'             => $this->addonID,
       'title'          => esc_html__( 'Product Extra Fields', 'jetexir' ),
       'desc'           => esc_html__( 'Add priced extra product fields saved as order item meta data.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Product', 'jetexir' ), esc_html__( 'Cart', 'jetexir' ) ],
       'cat'            => 'product',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/extra-fields',
       'settings_key'   => $this->addonID,
     );

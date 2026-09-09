@@ -216,7 +216,7 @@ abstract class Addon {
     return $addons;
   }
 
-  private function getInfo( $key = null, $default = null ) {
+  protected function getInfo( $key = null, $default = null ) {
     $addon = Cache::get( $this->addonID . '_internal_addon_info', false );
 
     if ( ! is_array( $addon ) ) {

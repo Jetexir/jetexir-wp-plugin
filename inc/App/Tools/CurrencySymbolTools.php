@@ -15,6 +15,7 @@ class CurrencySymbolTools extends Addon implements AddonInterface {
   public string $addonID = 'currency-symbol-tools';
   public string $currentTab = 'tools';
   public string $currentSection = 'currency-symbol';
+  public string $icon = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6 16C6 18.2091 7.79086 20 10 20H14C16.2091 20 18 18.2091 18 16C18 13.7909 16.2091 12 14 12H10C7.79086 12 6 10.2091 6 8C6 5.79086 7.79086 4 10 4H14C16.2091 4 18 5.79086 18 8M12 2V22" stroke="#873eff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>';
 
   public function initAction(): void {
     add_filter( 'woocommerce_currency_symbol', [ $this, 'changeCurrencySymbol' ], 10, 2 );
@@ -78,7 +79,9 @@ class CurrencySymbolTools extends Addon implements AddonInterface {
 
     $sections[ $this->currentSection ] = array(
       'title'        => esc_html__( 'Currency Symbol', 'jetexir' ),
-      'settings_key' => $this->info()['settings_key'],
+      'settings_key' => $this->addonID,
+      'desc'         => esc_html__( 'Change the WooCommerce currency symbol', 'jetexir' ),
+      'icon'         => $this->icon,
       'settings'     => array(
         'start_grid_currency_symbol_1' => array(
           'title' => esc_html__( 'Currency Symbol', 'jetexir' ),
@@ -144,7 +147,7 @@ class CurrencySymbolTools extends Addon implements AddonInterface {
   }
 
   public function info(): array {
-    $icon = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6 16C6 18.2091 7.79086 20 10 20H14C16.2091 20 18 18.2091 18 16C18 13.7909 16.2091 12 14 12H10C7.79086 12 6 10.2091 6 8C6 5.79086 7.79086 4 10 4H14C16.2091 4 18 5.79086 18 8M12 2V22" stroke="#873eff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>';
+
 
     return array(
       'id'             => $this->addonID,
@@ -152,7 +155,7 @@ class CurrencySymbolTools extends Addon implements AddonInterface {
       'desc'           => esc_html__( 'Change the WooCommerce currency symbol and its placement.', 'jetexir' ),
       'tags'           => [ esc_html__( 'Currency', 'jetexir' ) ],
       'cat'            => 'customizations',
-      'icon'           => $icon,
+      'icon'           => $this->icon,
       'more_info_link' => '{jetexir_website}/addons/currency-symbols',
       'settings_key'   => $this->addonID,
     );
