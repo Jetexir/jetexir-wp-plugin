@@ -5,7 +5,7 @@ namespace Jetexir\App\Product;
 defined( 'ABSPATH' ) || exit;
 
 use Jetexir\Addons\Addon;
-use Jetexir\Helper\{Param, PostMeta, Sanitizing, Templates};
+use Jetexir\Helper\{Cache, Param, PostMeta, Sanitizing, Schema, Templates};
 use Jetexir\Interfaces\AddonInterface;
 
 class ProductFAQ extends Addon implements AddonInterface {
@@ -22,34 +22,172 @@ class ProductFAQ extends Addon implements AddonInterface {
 
     // Front
     add_filter( 'woocommerce_product_tabs', [ $this, 'productTab' ], 9999 );
+    // FAQ schema (Product + FAQPage, linked via mainEntity)
+    add_action( 'wp_head', [ $this, 'printFAQSchema' ] );
+  }
+
+  /**
+   * Build the merged FAQ list for a product.
+   *
+   * Merges global FAQs (Settings) and per-product FAQs (post meta) in the
+   * order defined by the `global_position` setting, then runs the public
+   * filter `jetexir_product_faq_items`.
+   *
+   * @param int $productID Product (post) ID.
+   *
+   * @return array Merged FAQ items, each with `question` and `answer` keys.
+   */
+  private function getMergedFAQs( int $productID ): array {
+    $cached = Cache::get( 'product_faq_items_' . $productID, false );
+    if ( is_array( $cached ) ) {
+      return $cached;
+    }
+
+    $globalPosition = $this->getSetting( 'global_position', 'before' );
+    $globalFAQs     = $this->getSetting( 'product_faq', [] );
+    $productFAQs    = PostMeta::get( $productID, JETEXIR_INPUT_PREFIX . 'product_faq' );
+    $productFAQs    = is_array( $productFAQs ) ? $productFAQs : [];
+
+    $FAQs = $globalPosition === 'before'
+      ? array_merge( $globalFAQs, $productFAQs )
+      : array_merge( $productFAQs, $globalFAQs );
+
+    /** @var array $FAQs */
+    $FAQs = (array) apply_filters( 'jetexir_product_faq_items', $FAQs, $productID );
+
+    // Defensive: strip incomplete entries so schema consumers never see
+    // an Answer with an empty name.
+    $FAQItems = array_values( array_filter( $FAQs, static function ( $item ): bool {
+      return ! empty( trim( (string) ( $item['question'] ?? '' ) ) )
+             && ! empty( trim( (string) ( $item['answer'] ?? '' ) ) );
+    } ) );
+    Cache::set( 'product_faq_items_' . $productID, $FAQItems );
+
+    return $FAQItems;
+  }
+
+  /**
+   * Build the top-level schema wrapper(s) for a product.
+   *
+   * Emits a single `FAQPage` block whose `mainEntity` holds the product
+   * FAQs. Google reads this alongside the `Product` block that
+   * `WC_Structured_Data` already emits on product pages, and AI search
+   * engines index the FAQPage entity directly.
+   *
+   * @param int $productID Product (post) ID.
+   *
+   * @return array Wrapper blocks (0 or 1).
+   */
+  public function buildGlobalFAQSchema( int $productID ): array {
+    if ( ! $this->shouldDisplaySchema( $productID ) ) {
+      return array();
+    }
+
+    $block = $this->buildFAQPageBlock( $productID );
+
+    return $block === null ? array() : array( $block );
+  }
+
+  /**
+   * Build a `Product` block that embeds the FAQs as `mainEntity`.
+   *
+   * Public helper for consumers that want a single `Product` JSON-LD
+   * block (with the FAQ questions attached) instead of a standalone
+   * `FAQPage`. Returns null when the product has no FAQ items.
+   *
+   * @param int $productID Product (post) ID.
+   *
+   * @return array|null
+   */
+  public function buildProductWithFAQsSchema( int $productID ): ?array {
+    if ( ! $this->shouldDisplaySchema( $productID ) ) {
+      return null;
+    }
+
+    return Schema::product(
+      get_permalink( $productID ),
+      $this->buildMainEntities( $productID )
+    );
+  }
+
+  private function shouldDisplaySchema( int $productID ): bool {
+    // Respect the per-product tab toggle: no tab, no schema.
+    $enable = PostMeta::get( $productID, JETEXIR_INPUT_PREFIX . 'product_faq_enable' );
+    $enable = $enable === '' ? 1 : (int) $enable;
+
+    if ( $enable === 0 ) {
+      return false;
+    }
+
+    return ! empty( $this->getMergedFAQs( $productID ) );
+  }
+
+  private function buildFAQPageBlock( int $productID ): ?array {
+    return Schema::faqPage(
+      $this->buildMainEntities( $productID ),
+      get_permalink( $productID ) . '#faq'
+    );
+  }
+
+  private function buildMainEntities( int $productID ): array {
+    $FAQs = $this->getMergedFAQs( $productID );
+
+    /**
+     * FAQ schema items
+     *
+     * Filter the items that become schema `mainEntity` entries. Use this
+     * to add/remove FAQs for schema only (the visible tab still uses
+     * `jetexir_product_faq_items`).
+     *
+     * @param array $FAQs Merged FAQ items.
+     * @param int $productID Current product ID.
+     *
+     * @return array FAQ items.
+     *
+     * @since 1.0
+     */
+    $FAQs = (array) apply_filters( 'jetexir_product_faq_schema_items', $FAQs, $productID );
+
+    return Schema::questions( $FAQs );
+  }
+
+  /**
+   * Print the FAQ structured data on single product pages.
+   *
+   * Emits a standalone `FAQPage` block. WooCommerce's own
+   * `WC_Structured_Data` already emits a `Product` block; Google and
+   * AI search read them together. For a single `Product` block with
+   * FAQs attached, use `buildProductWithFAQsSchema()`.
+   *
+   * @return void
+   */
+  public function printFAQSchema(): void {
+    if ( ! is_product() ) {
+      return;
+    }
+
+    $productID = (int) get_the_ID();
+    if ( ! $productID ) {
+      return;
+    }
+
+    if ( ! $this->getSetting( 'enable_schema', true ) ) {
+      return;
+    }
+
+    $blocks = $this->buildGlobalFAQSchema( $productID );
+
+    if ( empty( $blocks ) ) {
+      return;
+    }
+
+    Schema::print( $blocks[0] );
   }
 
   public function productTabContent(): void {
-    $productID          = get_the_ID();
-    $globalFAQsPosition = $this->getSetting( 'global_position', 'before' );
-    $globalFAQs         = $this->getSetting( 'product_faq', [] );
-    $buttonIcon         = $this->getSetting( 'button_icon', 'chevron' );
-    $productFAQs        = PostMeta::get( $productID, JETEXIR_INPUT_PREFIX . 'product_faq' );
-    $productFAQs        = is_array( $productFAQs ) ? $productFAQs : [];
-
-    if ( $globalFAQsPosition === 'before' ) {
-      $FAQs = array_merge( $globalFAQs, $productFAQs );
-    } else {
-      $FAQs = array_merge( $productFAQs, $globalFAQs );
-    }
-
-    /**
-     * Product FAQ items
-     *
-     * @param array $FAQs FAQs items
-     * @param string $productID Current product ID
-     *
-     * @return array FAQ items
-     *
-     * @since 1.0
-     *
-     */
-    $FAQs = (array) apply_filters( 'jetexir_product_faq_items', $FAQs, $productID );
+    $productID  = get_the_ID();
+    $buttonIcon = $this->getSetting( 'button_icon', 'chevron' );
+    $FAQs       = $this->getMergedFAQs( $productID );
 
     /**
      * Product FAQ title
@@ -234,6 +372,15 @@ class ProductFAQ extends Addon implements AddonInterface {
           'id'    => 'product_faq_start_grid_1',
           'title' => esc_html__( 'Frequently asked questions', 'jetexir' ),
           'type'  => 'startgrid',
+        ),
+        'enable_schema'            => array(
+          'id'       => 'enable_schema',
+          'title'    => esc_html__( 'Enable FAQ schema', 'jetexir' ),
+          'type'     => 'toggle',
+          'value'    => 1,
+          'default'  => true,
+          'sanitize' => 'bool',
+          'desc'     => esc_html__( 'Emit valid FAQPage JSON-LD on product pages for Google rich results and AI search.', 'jetexir' ),
         ),
         'tab_title'                => array(
           'id'          => 'tab_title',

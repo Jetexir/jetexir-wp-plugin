@@ -1,24 +1,49 @@
 # Copyright (C) 2026 Parsa Kafi
 # This file is distributed under the GPLv3.
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Jetexir 1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jetexir\n"
-"POT-Creation-Date: 2026-09-07 01:48+0330\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"POT-Creation-Date: 2026-09-08T23:31:02+02:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: jetexir\n"
-"X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e\n"
-"X-Poedit-Basepath: ../..\n"
-"X-Poedit-SearchPath-0: .\n"
 
-#: inc/Addons/Addons.php:38 inc/Addons/Addons.php:79 inc/Addons/Addons.php:239
+#. Plugin Name of the plugin
+#: Jetexir.php
+#: inc/Admin/AdminPages.php:131
+#: inc/Admin/AdminPages.php:147
+msgid "Jetexir"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: Jetexir.php
+msgid "https://jetexir.ir"
+msgstr ""
+
+#. Description of the plugin
+#: Jetexir.php
+msgid "Jetexir, First plugin you need for your WooCommerce store."
+msgstr ""
+
+#. Author of the plugin
+#: Jetexir.php
+msgid "Parsa Kafi"
+msgstr ""
+
+#. Author URI of the plugin
+#: Jetexir.php
+msgid "https://parsa.ws"
+msgstr ""
+
+#: inc/Addons/Addons.php:38
+#: inc/Addons/Addons.php:79
+#: inc/Addons/Addons.php:239
 msgid "Addons"
 msgstr ""
 
@@ -62,11 +87,14 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
-#: inc/Addons/Addons.php:253 inc/Admin/AdminProduct.php:31
-#: inc/Admin/AdminProduct.php:60 inc/App/Product/ProductCall.php:213
+#: inc/Addons/Addons.php:253
+#: inc/Admin/AdminProduct.php:31
+#: inc/Admin/AdminProduct.php:60
+#: inc/App/Product/ProductCall.php:213
 #: inc/App/Product/ProductCompare.php:472
 #: inc/App/Product/ProductExtraFields.php:975
-#: inc/App/Product/ProductFAQ.php:330 inc/App/Product/ProductFastSearch.php:324
+#: inc/App/Product/ProductFAQ.php:538
+#: inc/App/Product/ProductFastSearch.php:324
 #: inc/App/Product/ProductPriceVariation.php:140
 #: inc/App/Product/ProductQuantity.php:919
 #: inc/App/Product/ProductRelated.php:540
@@ -78,32 +106,45 @@ msgstr ""
 msgid "Product"
 msgstr ""
 
-#: inc/Addons/Addons.php:254 inc/Admin/AdminCart.php:27
-#: inc/Admin/AdminCart.php:56 inc/App/Cart/CartToastNotices.php:295
-#: inc/App/Cart/FlyCart.php:177 inc/App/Cart/FlyCart.php:187
-#: inc/App/Cart/FlyCart.php:336 inc/App/Cart/FlyCart.php:411
-#: inc/App/Cart/FlyCart.php:491 inc/App/Cart/FlyCart.php:536
-#: inc/App/Cart/MenuCart.php:221 inc/App/Product/ProductExtraFields.php:975
+#: inc/Addons/Addons.php:254
+#: inc/Admin/AdminCart.php:27
+#: inc/Admin/AdminCart.php:56
+#: inc/App/Cart/CartToastNotices.php:295
+#: inc/App/Cart/FlyCart.php:177
+#: inc/App/Cart/FlyCart.php:187
+#: inc/App/Cart/FlyCart.php:336
+#: inc/App/Cart/FlyCart.php:411
+#: inc/App/Cart/FlyCart.php:491
+#: inc/App/Cart/FlyCart.php:536
+#: inc/App/Cart/MenuCart.php:221
+#: inc/App/Product/ProductExtraFields.php:975
 #: inc/App/Tools/AnnouncementBarTools.php:454
 #: inc/Templates/plugin/fly-cart/fly_cart_modal.php:13
 msgid "Cart"
 msgstr ""
 
-#: inc/Addons/Addons.php:255 inc/Admin/AdminCheckout.php:27
-#: inc/Admin/AdminCheckout.php:56 inc/App/Cart/FlyCart.php:179
-#: inc/App/Cart/FlyCart.php:431 inc/App/Cart/FlyCart.php:500
+#: inc/Addons/Addons.php:255
+#: inc/Admin/AdminCheckout.php:27
+#: inc/Admin/AdminCheckout.php:56
+#: inc/App/Cart/FlyCart.php:179
+#: inc/App/Cart/FlyCart.php:431
+#: inc/App/Cart/FlyCart.php:500
 #: inc/App/Checkout/CheckoutFields.php:730
 #: inc/App/Tools/AnnouncementBarTools.php:455
 msgid "Checkout"
 msgstr ""
 
-#: inc/Addons/Addons.php:256 inc/Admin/AdminOrder.php:33
-#: inc/Admin/AdminOrder.php:62 inc/App/Checkout/CheckoutFields.php:131
-#: inc/App/Order/OrderNumber.php:375 inc/App/Order/OrderStatus.php:604
+#: inc/Addons/Addons.php:256
+#: inc/Admin/AdminOrder.php:33
+#: inc/Admin/AdminOrder.php:62
+#: inc/App/Checkout/CheckoutFields.php:131
+#: inc/App/Order/OrderNumber.php:375
+#: inc/App/Order/OrderStatus.php:604
 msgid "Order"
 msgstr ""
 
-#: inc/Addons/Addons.php:257 inc/App/Order/FirstOrderCoupon.php:587
+#: inc/Addons/Addons.php:257
+#: inc/App/Order/FirstOrderCoupon.php:587
 msgid "Marketing"
 msgstr ""
 
@@ -115,7 +156,8 @@ msgstr ""
 msgid "Merchandising"
 msgstr ""
 
-#: inc/Addons/Addons.php:260 inc/App/Checkout/CheckoutFields.php:130
+#: inc/Addons/Addons.php:260
+#: inc/App/Checkout/CheckoutFields.php:130
 msgid "Shipping"
 msgstr ""
 
@@ -143,7 +185,8 @@ msgstr ""
 msgid "Save active addons"
 msgstr ""
 
-#: inc/Admin/AdminAssets.php:91 inc/App/Cart/FlyCart.php:146
+#: inc/Admin/AdminAssets.php:91
+#: inc/App/Cart/FlyCart.php:146
 #: inc/App/Product/ProductWishList.php:509
 msgid "Remove"
 msgstr ""
@@ -164,7 +207,8 @@ msgstr ""
 msgid "Tools to enhance your WooCommerce checkout"
 msgstr ""
 
-#: inc/Admin/AdminDashboard.php:27 inc/App/Tools/DashboardStyles.php:502
+#: inc/Admin/AdminDashboard.php:27
+#: inc/App/Tools/DashboardStyles.php:502
 #: inc/Plugin/Plugin.php:20
 msgid "Dashboard"
 msgstr ""
@@ -181,8 +225,10 @@ msgstr ""
 msgid "Jetexir is here to help you sell more in your store. To get started, go to the Addons tab and activate the required addons."
 msgstr ""
 
-#: inc/Admin/AdminGeneral.php:23 inc/Admin/AdminGeneral.php:50
-#: inc/App/General/Styles.php:98 inc/App/Product/ProductFastSearch.php:219
+#: inc/Admin/AdminGeneral.php:23
+#: inc/Admin/AdminGeneral.php:50
+#: inc/App/General/Styles.php:98
+#: inc/App/Product/ProductFastSearch.php:219
 #: inc/App/Product/ProductGeneral.php:32
 msgid "General"
 msgstr ""
@@ -193,10 +239,6 @@ msgstr ""
 
 #: inc/Admin/AdminOrder.php:63
 msgid "Tools to enhance your WooCommerce orders"
-msgstr ""
-
-#: inc/Admin/AdminPages.php:131 inc/Admin/AdminPages.php:147
-msgid "Jetexir"
 msgstr ""
 
 #: inc/Admin/AdminPages.php:144
@@ -219,7 +261,8 @@ msgstr ""
 msgid "Error saving settings!"
 msgstr ""
 
-#: inc/Admin/AdminSettings.php:632 inc/Providers/UI/AbstractDataTableUI.php:438
+#: inc/Admin/AdminSettings.php:632
+#: inc/Providers/UI/AbstractDataTableUI.php:438
 #: inc/Templates/plugin/data-table/data_table_bulk_action.php:35
 msgid "Save changes"
 msgstr ""
@@ -228,7 +271,8 @@ msgstr ""
 msgid "Discard changes"
 msgstr ""
 
-#: inc/Admin/AdminTools.php:34 inc/Admin/AdminTools.php:63
+#: inc/Admin/AdminTools.php:34
+#: inc/Admin/AdminTools.php:63
 msgid "Tools"
 msgstr ""
 
@@ -236,7 +280,8 @@ msgstr ""
 msgid "Tools for WordPress and WooCommerce"
 msgstr ""
 
-#: inc/Admin/AdminWordPress.php:28 inc/Admin/AdminWordPress.php:45
+#: inc/Admin/AdminWordPress.php:28
+#: inc/Admin/AdminWordPress.php:45
 #: inc/Admin/AdminWordPress.php:74
 msgid "WordPress"
 msgstr ""
@@ -257,12 +302,15 @@ msgstr ""
 msgid "Added to cart."
 msgstr ""
 
-#: inc/App/Cart/CartToastNotices.php:86 inc/App/Cart/CartToastNotices.php:267
+#. translators: %s: product name.
+#: inc/App/Cart/CartToastNotices.php:86
+#: inc/App/Cart/CartToastNotices.php:267
 #, php-format
 msgid "%s added to cart."
 msgstr ""
 
-#: inc/App/Cart/CartToastNotices.php:134 inc/App/Cart/CartToastNotices.php:293
+#: inc/App/Cart/CartToastNotices.php:134
+#: inc/App/Cart/CartToastNotices.php:293
 msgid "Toast Notices"
 msgstr ""
 
@@ -282,7 +330,8 @@ msgstr ""
 msgid "Turn default WooCommerce notices into toasts. Disable to keep native notices."
 msgstr ""
 
-#: inc/App/Cart/CartToastNotices.php:153 inc/App/Cart/FlyCart.php:313
+#: inc/App/Cart/CartToastNotices.php:153
+#: inc/App/Cart/FlyCart.php:313
 #: inc/App/Product/ProductSocialShare.php:302
 #: inc/App/Tools/AnnouncementBarTools.php:424
 msgid "Position"
@@ -363,7 +412,8 @@ msgstr ""
 msgid "Minimal (outline)"
 msgstr ""
 
-#: inc/App/Cart/CartToastNotices.php:233 inc/App/Tools/DashboardStyles.php:287
+#: inc/App/Cart/CartToastNotices.php:233
+#: inc/App/Tools/DashboardStyles.php:287
 msgid "Accent color"
 msgstr ""
 
@@ -398,10 +448,12 @@ msgstr ""
 msgid "Notices"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:43 inc/App/Cart/FlyCart.php:70
+#: inc/App/Cart/FlyCart.php:43
+#: inc/App/Cart/FlyCart.php:70
 #: inc/App/Order/FirstOrderCoupon.php:444
 #: inc/App/Product/ProductCompare.php:221
-#: inc/App/Product/ProductWishList.php:162 inc/AppHelper/DataTableUI.php:25
+#: inc/App/Product/ProductWishList.php:162
+#: inc/AppHelper/DataTableUI.php:25
 #: inc/AppHelper/DataTableUI.php:129
 msgid "Security code is not valid, page will be refreshed."
 msgstr ""
@@ -410,20 +462,27 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:88 inc/App/Cart/FlyCart.php:342
+#: inc/App/Cart/FlyCart.php:88
+#: inc/App/Cart/FlyCart.php:342
 msgid "Your cart is currently empty!"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:124 inc/App/Product/ProductQuantity.php:705
+#: inc/App/Cart/FlyCart.php:124
+#: inc/App/Product/ProductQuantity.php:705
 msgid "Reduce quantity"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:141 inc/App/Product/ProductQuantity.php:729
+#: inc/App/Cart/FlyCart.php:141
+#: inc/App/Product/ProductQuantity.php:729
+#: inc/App/Product/ProductVariationImageSwatches.php:665
+#: inc/App/Product/ProductVariationImageSwatches.php:896
 msgid "Increase quantity"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:155 inc/App/Cart/FlyCart.php:359
-#: inc/App/Cart/FlyCart.php:374 inc/App/Cart/MenuCart.php:188
+#: inc/App/Cart/FlyCart.php:155
+#: inc/App/Cart/FlyCart.php:359
+#: inc/App/Cart/FlyCart.php:374
+#: inc/App/Cart/MenuCart.php:188
 msgid "Subtotal"
 msgstr ""
 
@@ -431,12 +490,14 @@ msgstr ""
 msgid "Discount"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:161 inc/App/Cart/FlyCart.php:382
+#: inc/App/Cart/FlyCart.php:161
+#: inc/App/Cart/FlyCart.php:382
 #: inc/App/Cart/MenuCart.php:187
 msgid "Total"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:302 inc/App/Cart/FlyCart.php:303
+#: inc/App/Cart/FlyCart.php:302
+#: inc/App/Cart/FlyCart.php:303
 #: inc/App/Cart/FlyCart.php:534
 msgid "Fly Cart"
 msgstr ""
@@ -461,19 +522,25 @@ msgstr ""
 msgid "Bottom Right"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:326 inc/App/Cart/MenuCart.php:164
+#: inc/App/Cart/FlyCart.php:326
+#: inc/App/Cart/MenuCart.php:164
 #: inc/App/Product/ProductSocialShare.php:401
 #: inc/App/Product/ProductWishList.php:758
 #: inc/App/Product/ProductWishList.php:771
 msgid "Icon"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:334 inc/App/Order/FirstOrderCoupon.php:537
-#: inc/App/Order/OrderStatus.php:285 inc/App/Order/OrderStatus.php:420
-#: inc/App/Order/OrderStatus.php:453 inc/App/Product/ProductExtraFields.php:606
+#. translators: %s: Title
+#: inc/App/Cart/FlyCart.php:334
+#: inc/App/Order/FirstOrderCoupon.php:537
+#: inc/App/Order/OrderStatus.php:285
+#: inc/App/Order/OrderStatus.php:420
+#: inc/App/Order/OrderStatus.php:453
+#: inc/App/Product/ProductExtraFields.php:606
 #: inc/App/Product/ProductExtraFields.php:765
 #: inc/App/Product/ProductExtraFields.php:872
-#: inc/App/Product/ProductFAQ.php:240 inc/App/Product/ProductRelated.php:250
+#: inc/App/Product/ProductFAQ.php:448
+#: inc/App/Product/ProductRelated.php:250
 #: inc/App/Product/ProductSocialShare.php:390
 #: inc/App/Tools/AnnouncementBarTools.php:236
 #: inc/App/Tools/AnnouncementBarTools.php:332
@@ -493,8 +560,10 @@ msgstr ""
 msgid "Product price"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:358 inc/App/Cart/MenuCart.php:176
-#: inc/App/Product/Product.php:33 inc/App/Product/ProductExtraFields.php:822
+#: inc/App/Cart/FlyCart.php:358
+#: inc/App/Cart/MenuCart.php:176
+#: inc/App/Product/Product.php:33
+#: inc/App/Product/ProductExtraFields.php:822
 #: inc/App/Product/ProductRelated.php:265
 msgid "Price"
 msgstr ""
@@ -535,7 +604,8 @@ msgstr ""
 msgid "Hide on"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:464 inc/App/Tools/AnnouncementBarTools.php:452
+#: inc/App/Cart/FlyCart.php:464
+#: inc/App/Tools/AnnouncementBarTools.php:452
 msgid "Home"
 msgstr ""
 
@@ -543,7 +613,8 @@ msgstr ""
 msgid "Hide on Home page"
 msgstr ""
 
-#: inc/App/Cart/FlyCart.php:473 inc/App/Tools/AnnouncementBarTools.php:453
+#: inc/App/Cart/FlyCart.php:473
+#: inc/App/Tools/AnnouncementBarTools.php:453
 msgid "Blog"
 msgstr ""
 
@@ -579,8 +650,10 @@ msgstr ""
 msgid "items"
 msgstr ""
 
-#: inc/App/Cart/MenuCart.php:92 inc/App/Cart/MenuCart.php:106
-#: inc/App/Cart/MenuCart.php:107 inc/App/Cart/MenuCart.php:112
+#: inc/App/Cart/MenuCart.php:92
+#: inc/App/Cart/MenuCart.php:106
+#: inc/App/Cart/MenuCart.php:107
+#: inc/App/Cart/MenuCart.php:112
 #: inc/App/Cart/MenuCart.php:219
 msgid "Menu Cart"
 msgstr ""
@@ -633,11 +706,13 @@ msgstr ""
 msgid "Display Fly Cart modal"
 msgstr ""
 
-#: inc/App/Cart/MenuCart.php:199 inc/App/Order/FirstOrderCoupon.php:560
+#: inc/App/Cart/MenuCart.php:199
+#: inc/App/Order/FirstOrderCoupon.php:560
 msgid "Cart page"
 msgstr ""
 
-#: inc/App/Cart/MenuCart.php:200 inc/App/Order/FirstOrderCoupon.php:561
+#: inc/App/Cart/MenuCart.php:200
+#: inc/App/Order/FirstOrderCoupon.php:561
 msgid "Checkout page"
 msgstr ""
 
@@ -653,8 +728,15 @@ msgstr ""
 msgid "Field not found!"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:324 inc/App/Order/OrderStatus.php:285
-#: inc/App/Order/OrderStatus.php:289 inc/App/Product/ProductExtraFields.php:606
+#. translators: %s: Field name
+#. translators: %s: Title
+#. translators: %s: Slug
+#. translators: %s: Options
+#. translators: %s: Text
+#: inc/App/Checkout/CheckoutFields.php:324
+#: inc/App/Order/OrderStatus.php:285
+#: inc/App/Order/OrderStatus.php:289
+#: inc/App/Product/ProductExtraFields.php:606
 #: inc/App/Product/ProductExtraFields.php:614
 #: inc/App/Tools/AnnouncementBarTools.php:236
 #: inc/App/Tools/AnnouncementBarTools.php:239
@@ -662,6 +744,7 @@ msgstr ""
 msgid "%s field is empty!"
 msgstr ""
 
+#. translators: %s: Field name
 #: inc/App/Checkout/CheckoutFields.php:324
 #: inc/App/Checkout/CheckoutFields.php:460
 #: inc/App/Checkout/CheckoutFields.php:577
@@ -677,17 +760,21 @@ msgstr ""
 msgid "Field added successfully."
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:388 inc/App/Order/OrderStatus.php:352
+#: inc/App/Checkout/CheckoutFields.php:388
+#: inc/App/Order/OrderStatus.php:352
 msgid "Order status removed!"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:399 inc/App/Order/OrderStatus.php:363
+#: inc/App/Checkout/CheckoutFields.php:399
+#: inc/App/Order/OrderStatus.php:363
 #: inc/App/Product/ProductExtraFields.php:678
 #: inc/App/Tools/AnnouncementBarTools.php:310
 msgid "Selected item not found!"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:418 inc/App/Product/ProductCall.php:174
+#. translators: %s: Text
+#: inc/App/Checkout/CheckoutFields.php:418
+#: inc/App/Product/ProductCall.php:174
 #: inc/App/Product/ProductExtraFields.php:879
 #: inc/App/Product/ProductSocialShare.php:402
 #: inc/App/Product/ProductWishList.php:759
@@ -698,7 +785,8 @@ msgid "Text"
 msgstr ""
 
 #: inc/App/Checkout/CheckoutFields.php:419
-#: inc/App/Checkout/CheckoutFields.php:503 inc/App/Order/OrderNumber.php:244
+#: inc/App/Checkout/CheckoutFields.php:503
+#: inc/App/Order/OrderNumber.php:244
 msgid "Number"
 msgstr ""
 
@@ -733,11 +821,13 @@ msgstr ""
 #: inc/App/Checkout/CheckoutFields.php:449
 #: inc/App/Product/ProductExtraFields.php:796
 #: inc/App/Product/ProductExtraFields.php:874
-#: inc/App/Product/ProductWishList.php:706 inc/Helper/HTML.php:876
+#: inc/App/Product/ProductWishList.php:706
+#: inc/Helper/HTML.php:876
 msgid "Type"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:461 inc/App/Order/OrderStatus.php:428
+#: inc/App/Checkout/CheckoutFields.php:461
+#: inc/App/Order/OrderStatus.php:428
 msgid "Use english alphabetic characters"
 msgstr ""
 
@@ -780,7 +870,8 @@ msgid "Display"
 msgstr ""
 
 #: inc/App/Checkout/CheckoutFields.php:525
-#: inc/App/Product/ProductExtraFields.php:784 inc/Helper/HTML.php:1010
+#: inc/App/Product/ProductExtraFields.php:784
+#: inc/Helper/HTML.php:1010
 msgid "Required"
 msgstr ""
 
@@ -802,7 +893,8 @@ msgstr ""
 msgid "Edit field"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:569 inc/App/Order/OrderStatus.php:447
+#: inc/App/Checkout/CheckoutFields.php:569
+#: inc/App/Order/OrderStatus.php:447
 #: inc/App/Product/ProductExtraFields.php:869
 #: inc/App/Tools/AnnouncementBarTools.php:326
 #: inc/Providers/UI/AbstractDataTableUI.php:437
@@ -810,23 +902,28 @@ msgstr ""
 msgid "Add new"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:574 inc/App/Order/OrderStatus.php:450
+#: inc/App/Checkout/CheckoutFields.php:574
+#: inc/App/Order/OrderStatus.php:450
 #: inc/App/Tools/AnnouncementBarTools.php:329
 msgid "Enable"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:575 inc/App/Order/OrderStatus.php:451
+#: inc/App/Checkout/CheckoutFields.php:575
+#: inc/App/Order/OrderStatus.php:451
 #: inc/App/Tools/AnnouncementBarTools.php:330
 msgid "Disable"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:576 inc/App/Order/OrderStatus.php:452
+#: inc/App/Checkout/CheckoutFields.php:576
+#: inc/App/Order/OrderStatus.php:452
 #: inc/App/Tools/AnnouncementBarTools.php:331
 msgid "Delete"
 msgstr ""
 
-#: inc/App/Checkout/CheckoutFields.php:579 inc/App/Order/OrderStatus.php:457
-#: inc/App/Order/OrderStatus.php:588 inc/App/Product/ProductExtraFields.php:887
+#: inc/App/Checkout/CheckoutFields.php:579
+#: inc/App/Order/OrderStatus.php:457
+#: inc/App/Order/OrderStatus.php:588
+#: inc/App/Product/ProductExtraFields.php:887
 #: inc/App/Tools/AnnouncementBarTools.php:336
 msgid "Status"
 msgstr ""
@@ -908,7 +1005,8 @@ msgstr ""
 msgid "General plugin styles"
 msgstr ""
 
-#: inc/App/General/Styles.php:79 inc/App/General/Styles.php:972
+#: inc/App/General/Styles.php:79
+#: inc/App/General/Styles.php:972
 msgid "Styles"
 msgstr ""
 
@@ -924,9 +1022,12 @@ msgstr ""
 msgid "Primary color"
 msgstr ""
 
-#: inc/App/General/Styles.php:128 inc/App/General/Styles.php:189
-#: inc/App/General/Styles.php:405 inc/App/General/Styles.php:547
-#: inc/App/General/Styles.php:763 inc/App/Order/OrderStatus.php:399
+#: inc/App/General/Styles.php:128
+#: inc/App/General/Styles.php:189
+#: inc/App/General/Styles.php:405
+#: inc/App/General/Styles.php:547
+#: inc/App/General/Styles.php:763
+#: inc/App/Order/OrderStatus.php:399
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:303
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:418
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:430
@@ -938,9 +1039,12 @@ msgstr ""
 msgid "Text color"
 msgstr ""
 
-#: inc/App/General/Styles.php:153 inc/App/General/Styles.php:239
-#: inc/App/General/Styles.php:430 inc/App/General/Styles.php:597
-#: inc/App/General/Styles.php:813 inc/App/Order/OrderStatus.php:406
+#: inc/App/General/Styles.php:153
+#: inc/App/General/Styles.php:239
+#: inc/App/General/Styles.php:430
+#: inc/App/General/Styles.php:597
+#: inc/App/General/Styles.php:813
+#: inc/App/Order/OrderStatus.php:406
 msgid "Background color"
 msgstr ""
 
@@ -948,18 +1052,22 @@ msgstr ""
 msgid "Elements"
 msgstr ""
 
-#: inc/App/General/Styles.php:214 inc/App/General/Styles.php:572
+#: inc/App/General/Styles.php:214
+#: inc/App/General/Styles.php:572
 #: inc/App/General/Styles.php:788
 msgid "Hover text color"
 msgstr ""
 
-#: inc/App/General/Styles.php:264 inc/App/General/Styles.php:622
+#: inc/App/General/Styles.php:264
+#: inc/App/General/Styles.php:622
 #: inc/App/General/Styles.php:838
 msgid "Hover background color"
 msgstr ""
 
-#: inc/App/General/Styles.php:289 inc/App/General/Styles.php:455
-#: inc/App/General/Styles.php:647 inc/App/General/Styles.php:863
+#: inc/App/General/Styles.php:289
+#: inc/App/General/Styles.php:455
+#: inc/App/General/Styles.php:647
+#: inc/App/General/Styles.php:863
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:435
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:452
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:696
@@ -967,18 +1075,23 @@ msgstr ""
 msgid "Border color"
 msgstr ""
 
-#: inc/App/General/Styles.php:314 inc/App/General/Styles.php:672
+#: inc/App/General/Styles.php:314
+#: inc/App/General/Styles.php:672
 #: inc/App/General/Styles.php:888
 msgid "Hover border color"
 msgstr ""
 
-#: inc/App/General/Styles.php:339 inc/App/General/Styles.php:480
-#: inc/App/General/Styles.php:697 inc/App/General/Styles.php:913
+#: inc/App/General/Styles.php:339
+#: inc/App/General/Styles.php:480
+#: inc/App/General/Styles.php:697
+#: inc/App/General/Styles.php:913
 msgid "Border radius"
 msgstr ""
 
-#: inc/App/General/Styles.php:366 inc/App/General/Styles.php:507
-#: inc/App/General/Styles.php:724 inc/App/General/Styles.php:940
+#: inc/App/General/Styles.php:366
+#: inc/App/General/Styles.php:507
+#: inc/App/General/Styles.php:724
+#: inc/App/General/Styles.php:940
 msgid "Border width"
 msgstr ""
 
@@ -996,6 +1109,10 @@ msgstr ""
 
 #: inc/App/General/Styles.php:973
 msgid "General Styles"
+msgstr ""
+
+#: inc/App/Order/FirstOrderCoupon.php:224
+msgid "Copied!"
 msgstr ""
 
 #: inc/App/Order/FirstOrderCoupon.php:224
@@ -1042,6 +1159,7 @@ msgstr ""
 msgid "First order discount coupon"
 msgstr ""
 
+#. translators: %s: WooCommerce coupons admin URL
 #: inc/App/Order/FirstOrderCoupon.php:509
 #, php-format
 msgid "To mark a coupon as a first-order discount, edit it under <a href=\"%s\">WooCommerce &rarr; Marketing &rarr; Coupons</a> and enable the \"First order discount\" option in the Usage restriction tab."
@@ -1093,10 +1211,12 @@ msgstr ""
 msgid "Offer a discount coupon to customers placing their very first order."
 msgstr ""
 
-#: inc/App/Order/OrderNumber.php:71 inc/App/Order/OrderNumber.php:373
+#: inc/App/Order/OrderNumber.php:71
+#: inc/App/Order/OrderNumber.php:373
 msgid "Order Number"
 msgstr ""
 
+#. translators: %d: Order number updated count
 #: inc/App/Order/OrderNumber.php:238
 #, php-format
 msgid "%d Order numbers updated."
@@ -1166,7 +1286,8 @@ msgstr ""
 msgid "Start Number"
 msgstr ""
 
-#: inc/App/Order/OrderNumber.php:299 inc/App/Order/OrderNumber.php:312
+#: inc/App/Order/OrderNumber.php:299
+#: inc/App/Order/OrderNumber.php:312
 msgid "Use in \"Sequential Number\" methods"
 msgstr ""
 
@@ -1194,12 +1315,15 @@ msgstr ""
 msgid "Generate custom sequential or formatted order numbers for your store."
 msgstr ""
 
+#. translators: %s: Order status name
 #: inc/App/Order/OrderStatus.php:89
 #, php-format
 msgid "Change status to %s"
 msgstr ""
 
-#: inc/App/Order/OrderStatus.php:110 inc/App/Order/OrderStatus.php:143
+#. translators: %s: Order status name
+#: inc/App/Order/OrderStatus.php:110
+#: inc/App/Order/OrderStatus.php:143
 #, php-format
 msgid "Change order status to %s"
 msgstr ""
@@ -1208,7 +1332,9 @@ msgstr ""
 msgid "Change status:"
 msgstr ""
 
-#: inc/App/Order/OrderStatus.php:289 inc/App/Order/OrderStatus.php:427
+#. translators: %s: Slug
+#: inc/App/Order/OrderStatus.php:289
+#: inc/App/Order/OrderStatus.php:427
 #: inc/App/Order/OrderStatus.php:456
 msgid "Slug"
 msgstr ""
@@ -1237,7 +1363,8 @@ msgstr ""
 msgid "Status slug"
 msgstr ""
 
-#: inc/App/Order/OrderStatus.php:444 inc/App/Order/OrderStatus.php:589
+#: inc/App/Order/OrderStatus.php:444
+#: inc/App/Order/OrderStatus.php:589
 msgid "Custom Order Status"
 msgstr ""
 
@@ -1257,7 +1384,8 @@ msgstr ""
 msgid "Default order status"
 msgstr ""
 
-#: inc/App/Order/OrderStatus.php:532 inc/App/Order/OrderStatus.php:551
+#: inc/App/Order/OrderStatus.php:532
+#: inc/App/Order/OrderStatus.php:551
 #: inc/App/Tools/CurrencySymbolTools.php:92
 msgid "No changes"
 msgstr ""
@@ -1266,6 +1394,7 @@ msgstr ""
 msgid "Fallback delete order status"
 msgstr ""
 
+#. translators: %s: Payment gateway title
 #: inc/App/Order/OrderStatus.php:550
 #, php-format
 msgid "Default order status for \"%s\" method"
@@ -1291,7 +1420,8 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: inc/App/Product/Product.php:36 inc/App/Product/ProductRelated.php:329
+#: inc/App/Product/Product.php:36
+#: inc/App/Product/ProductRelated.php:329
 msgid "Brand"
 msgstr ""
 
@@ -1303,9 +1433,12 @@ msgstr ""
 msgid "Weight"
 msgstr ""
 
-#: inc/App/Product/ProductCall.php:48 inc/App/Product/ProductCall.php:98
-#: inc/App/Product/ProductCall.php:112 inc/App/Product/ProductCall.php:125
-#: inc/App/Product/ProductCall.php:142 inc/App/Product/ProductCall.php:176
+#: inc/App/Product/ProductCall.php:48
+#: inc/App/Product/ProductCall.php:98
+#: inc/App/Product/ProductCall.php:112
+#: inc/App/Product/ProductCall.php:125
+#: inc/App/Product/ProductCall.php:142
+#: inc/App/Product/ProductCall.php:176
 #: inc/App/Product/ProductCall.php:177
 msgid "Call for Price"
 msgstr ""
@@ -1366,7 +1499,8 @@ msgstr ""
 msgid "Show a Call button on products that have no price set."
 msgstr ""
 
-#: inc/App/Product/ProductCompare.php:52 inc/App/Product/ProductCompare.php:189
+#: inc/App/Product/ProductCompare.php:52
+#: inc/App/Product/ProductCompare.php:189
 msgid "Your product compare list is empty"
 msgstr ""
 
@@ -1411,6 +1545,7 @@ msgstr ""
 msgid "Compare page"
 msgstr ""
 
+#. translators: %s: Shortcode
 #: inc/App/Product/ProductCompare.php:358
 #, php-format
 msgid "Insert shortcode in the compare page %s"
@@ -1469,11 +1604,13 @@ msgstr ""
 msgid "Choose an option"
 msgstr ""
 
+#. translators: %s: extras title.
 #: inc/App/Product/ProductExtraFields.php:231
 #, php-format
 msgid "%s is a required field."
 msgstr ""
 
+#. translators: %s: Options
 #: inc/App/Product/ProductExtraFields.php:614
 msgid "Options"
 msgstr ""
@@ -1602,76 +1739,93 @@ msgstr ""
 msgid "Add priced extra product fields saved as order item meta data."
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:65 inc/App/Product/ProductFAQ.php:93
-#: inc/App/Product/ProductFAQ.php:168 inc/App/Product/ProductFAQ.php:242
-#: inc/App/Product/ProductFAQ.php:243
+#: inc/App/Product/ProductFAQ.php:264
+#: inc/App/Product/ProductFAQ.php:292
+#: inc/App/Product/ProductFAQ.php:367
+#: inc/App/Product/ProductFAQ.php:450
+#: inc/App/Product/ProductFAQ.php:451
 msgid "FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:190
+#: inc/App/Product/ProductFAQ.php:389
 msgid "Enable Product FAQ"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:195
+#: inc/App/Product/ProductFAQ.php:394
 msgid "Product FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:202 inc/App/Product/ProductFAQ.php:204
-#: inc/App/Product/ProductFAQ.php:293 inc/App/Product/ProductFAQ.php:294
+#: inc/App/Product/ProductFAQ.php:401
+#: inc/App/Product/ProductFAQ.php:403
+#: inc/App/Product/ProductFAQ.php:501
+#: inc/App/Product/ProductFAQ.php:502
 msgid "Question"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:211 inc/App/Product/ProductFAQ.php:213
-#: inc/App/Product/ProductFAQ.php:299 inc/App/Product/ProductFAQ.php:303
+#: inc/App/Product/ProductFAQ.php:410
+#: inc/App/Product/ProductFAQ.php:412
+#: inc/App/Product/ProductFAQ.php:507
+#: inc/App/Product/ProductFAQ.php:511
 msgid "Answer"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:229 inc/App/Product/ProductFAQ.php:288
+#: inc/App/Product/ProductFAQ.php:428
+#: inc/App/Product/ProductFAQ.php:496
 msgid "FAQ"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:230
+#: inc/App/Product/ProductFAQ.php:429
 msgid "Product frequently asked questions"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:235
+#: inc/App/Product/ProductFAQ.php:434
 msgid "Frequently asked questions"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:244
+#: inc/App/Product/ProductFAQ.php:439
+msgid "Enable FAQ schema"
+msgstr ""
+
+#: inc/App/Product/ProductFAQ.php:444
+msgid "Emit valid FAQPage JSON-LD on product pages for Google rich results and AI search."
+msgstr ""
+
+#: inc/App/Product/ProductFAQ.php:452
 msgid "Product FAQ tab title"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:248
+#: inc/App/Product/ProductFAQ.php:456
 msgid "Global FAQ position"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:251
+#: inc/App/Product/ProductFAQ.php:459
 msgid "Before Product FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:252
+#: inc/App/Product/ProductFAQ.php:460
 msgid "After Product FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:259 inc/App/Product/ProductWishList.php:717
+#: inc/App/Product/ProductFAQ.php:467
+#: inc/App/Product/ProductWishList.php:717
 msgid "Button icon"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:277 inc/App/Product/ProductFAQ.php:282
+#: inc/App/Product/ProductFAQ.php:485
+#: inc/App/Product/ProductFAQ.php:490
 msgid "Global FAQs"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:311
+#: inc/App/Product/ProductFAQ.php:519
 #: inc/Templates/plugin/data-table/data_table_modal.php:44
 msgid "Add"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:328
+#: inc/App/Product/ProductFAQ.php:536
 msgid "Products FAQ"
 msgstr ""
 
-#: inc/App/Product/ProductFAQ.php:329
+#: inc/App/Product/ProductFAQ.php:537
 msgid "Add an accordion FAQ section to individual product pages."
 msgstr ""
 
@@ -1867,6 +2021,8 @@ msgid "The maximum value changes based on the minimum and step."
 msgstr ""
 
 #: inc/App/Product/ProductQuantity.php:752
+#: inc/App/Product/ProductVariationImageSwatches.php:662
+#: inc/App/Product/ProductVariationImageSwatches.php:893
 msgid "Quantity"
 msgstr ""
 
@@ -2166,10 +2322,19 @@ msgstr ""
 msgid "Reviews"
 msgstr ""
 
+#. translators: %d: review count
 #: inc/App/Product/ProductReviewBooster.php:178
 #, php-format
 msgid "Reviews (%d)"
 msgstr ""
+
+#. translators: %d: review count
+#: inc/App/Product/ProductReviewBooster.php:268
+#, php-format
+msgid "Based on %d review"
+msgid_plural "Based on %d reviews"
+msgstr[0] ""
+msgstr[1] ""
 
 #: inc/App/Product/ProductReviewBooster.php:286
 #: inc/App/Product/ProductReviewBooster.php:675
@@ -2526,6 +2691,7 @@ msgstr ""
 msgid "After product categories"
 msgstr ""
 
+#. translators: %s: Shortcode
 #: inc/App/Product/ProductSocialShare.php:314
 #, php-format
 msgid "You can display social share with %s shortcode."
@@ -2700,6 +2866,7 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
+#. translators: %s: stock quantity.
 #: inc/App/Product/ProductVariationImageSwatches.php:465
 #, php-format
 msgid "%s in stock"
@@ -2710,6 +2877,17 @@ msgstr ""
 msgid "Your selection:"
 msgstr ""
 
+#: inc/App/Product/ProductVariationImageSwatches.php:655
+#: inc/App/Product/ProductVariationImageSwatches.php:887
+msgid "Product quantity"
+msgstr ""
+
+#: inc/App/Product/ProductVariationImageSwatches.php:658
+#: inc/App/Product/ProductVariationImageSwatches.php:890
+msgid "Decrease quantity"
+msgstr ""
+
+#. translators: %s: sample price amount.
 #: inc/App/Product/ProductVariationImageSwatches.php:772
 msgid "Toman"
 msgstr ""
@@ -3278,6 +3456,7 @@ msgstr ""
 msgid "Add tab to \"My account\" page"
 msgstr ""
 
+#. translators: %s: Shortcode
 #: inc/App/Product/ProductWishList.php:627
 #, php-format
 msgid "Insert shortcode in the custom wishlist page %s"
@@ -3410,6 +3589,7 @@ msgstr ""
 msgid "Announcement Bar"
 msgstr ""
 
+#. translators: %s: Shortcode
 #: inc/App/Tools/AnnouncementBarTools.php:371
 #, php-format
 msgid "Announcement Bar shortcode: %s"
@@ -3591,15 +3771,18 @@ msgstr ""
 msgid "Change the WooCommerce currency symbol and its placement."
 msgstr ""
 
-#: inc/App/Tools/DashboardStyles.php:242 inc/App/Tools/DashboardStyles.php:500
+#: inc/App/Tools/DashboardStyles.php:242
+#: inc/App/Tools/DashboardStyles.php:500
 msgid "Dashboard Styles"
 msgstr ""
 
-#: inc/App/Tools/DashboardStyles.php:243 inc/App/Tools/DashboardStyles.php:501
+#: inc/App/Tools/DashboardStyles.php:243
+#: inc/App/Tools/DashboardStyles.php:501
 msgid "Restyle the WooCommerce My Account dashboard. Pick a theme, tune colors, add a banner, and customize the greeting."
 msgstr ""
 
-#: inc/App/Tools/DashboardStyles.php:247 inc/App/Tools/DashboardStyles.php:252
+#: inc/App/Tools/DashboardStyles.php:247
+#: inc/App/Tools/DashboardStyles.php:252
 msgid "Theme"
 msgstr ""
 
@@ -3896,137 +4079,4 @@ msgstr ""
 
 #: inc/Templates/plugin/data-table/data_table_table.php:49
 msgid "No entries!"
-msgstr ""
-
-#: node_modules/yargs-parser/build/lib/yargs-parser.js:422
-#, javascript-format
-msgid "Argument unexpected for: %s"
-msgstr ""
-
-#: node_modules/yargs-parser/build/lib/yargs-parser.js:431
-#: node_modules/yargs-parser/build/lib/yargs-parser.js:445
-#: node_modules/yargs-parser/build/lib/yargs-parser.js:498
-#, javascript-format
-msgid "Not enough arguments following: %s"
-msgstr ""
-
-#: node_modules/yargs-parser/build/lib/yargs-parser.js:635
-#, javascript-format
-msgid "Invalid JSON config file: %s"
-msgstr ""
-
-#: node_modules/yargs-parser/build/lib/yargs-parser.js:964
-#, javascript-format
-msgid "Invalid configuration: %s, opts.count excludes opts.array."
-msgstr ""
-
-#: node_modules/yargs-parser/build/lib/yargs-parser.js:968
-#, javascript-format
-msgid "Invalid configuration: %s, opts.count excludes opts.narg."
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:92
-msgid "Positionals:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:189
-#: node_modules/yargs/build/lib/usage.js:192
-msgid "command"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:198
-msgid "Commands:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:217
-msgid "default"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:219
-msgid "aliases:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:223
-#: node_modules/yargs/build/lib/usage.js:329
-#, javascript-format
-msgid "deprecated: %s"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:226
-#: node_modules/yargs/build/lib/usage.js:330
-msgid "deprecated"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:245
-msgid "Options:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:317
-msgid "boolean"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:319
-msgid "count"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:321
-#: node_modules/yargs/build/lib/usage.js:323
-msgid "string"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:325
-msgid "array"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:327
-msgid "number"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:336
-msgid "required"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:338
-msgid "choices:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:359
-msgid "Examples:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:464
-msgid "generated-value"
-msgstr ""
-
-#: node_modules/yargs/build/lib/usage.js:481
-msgid "default:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/validation.js:160
-msgid "Invalid values:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/validation.js:162
-#, javascript-format
-msgid "Argument: %s, Given: %s, Choices: %s"
-msgstr ""
-
-#: node_modules/yargs/build/lib/validation.js:221
-msgid "Implications failed:"
-msgstr ""
-
-#: node_modules/yargs/build/lib/validation.js:255
-#: node_modules/yargs/build/lib/validation.js:266
-#, javascript-format
-msgid "Arguments %s and %s are mutually exclusive"
-msgstr ""
-
-#: node_modules/yargs/build/lib/validation.js:285
-#, javascript-format
-msgid "Did you mean %s?"
-msgstr ""
-
-#: node_modules/yargs/build/lib/yargs-factory.js:183
-#, javascript-format
-msgid "Argument check failed: %s"
 msgstr ""

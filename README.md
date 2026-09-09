@@ -1,5 +1,9 @@
 # Jetexir
 
+## Download
+
+Production-ready version from WordPress.org: https://wordpress.org/plugins/jetexir/
+
 Jetexir integrates with WooCommerce to help you further enhance your website.
 
 Free forever and open source (GPLv3). All 24 add-ons are included at no cost, with no premium tier and no hidden upsells.
