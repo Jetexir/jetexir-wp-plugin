@@ -57,7 +57,7 @@ class Number {
     ];
 
     foreach ( $ranges as $base ) {
-      for ( $i = 0; $i <= 9; $i++ ) {
+      for ( $i = 0; $i <= 9; $i ++ ) {
         $from[] = mb_chr( $base + $i );
         $to[]   = (string) $i;
       }

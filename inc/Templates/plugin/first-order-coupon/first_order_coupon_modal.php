@@ -8,7 +8,8 @@ defined( 'ABSPATH' ) or die();
   <div class="jetexir-modal-dialog">
     <div class="jetexir-modal-content">
       <div class="jetexir-modal-header">
-        <span class="jetexir-modal-title" id="jetexirFirstOrderCouponModalLabel"><?php echo esc_html( $args['modal_title'] ?? '' ); ?></span>
+        <span class="jetexir-modal-title"
+              id="jetexirFirstOrderCouponModalLabel"><?php echo esc_html( $args['modal_title'] ?? '' ); ?></span>
         <button type="button" class="jetexir-button jetexir-button-close" data-jetexir-dismiss="modal"
                 aria-label="<?php esc_html_e( 'Close', 'jetexir' ) ?>"></button>
       </div>

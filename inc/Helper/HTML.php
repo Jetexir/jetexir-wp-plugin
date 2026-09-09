@@ -288,16 +288,16 @@ class HTML {
       return '';
     }
 
-    $defaultArgs     = array( 'public' => true );
-    $args            = wp_parse_args( $data['args'], $defaultArgs );
-    $postTypes       = get_post_types( $args, 'objects' );
+    $defaultArgs = array( 'public' => true );
+    $args        = wp_parse_args( $data['args'], $defaultArgs );
+    $postTypes   = get_post_types( $args, 'objects' );
 
     // Allow callers to exclude specific post types (e.g. attachment) via an
     // 'ignore' array in the field data. Backward compatible: when omitted, all
     // fetched public post types are kept.
     $ignore = isset( $data['ignore'] ) ? (array) $data['ignore'] : array();
     if ( ! empty( $ignore ) ) {
-      $ignore  = array_map( 'sanitize_key', $ignore );
+      $ignore    = array_map( 'sanitize_key', $ignore );
       $postTypes = array_filter( $postTypes, static function ( $postType ) use ( $ignore ) {
         return ! in_array( $postType->name, $ignore, true );
       } );

@@ -13,7 +13,7 @@ class Schema {
    * sanitization, so callers can drop incomplete entries.
    *
    * @param string $question Raw question text.
-   * @param string $answer   Raw answer HTML.
+   * @param string $answer Raw answer HTML.
    *
    * @return array|null Question entity, or null when incomplete.
    */
@@ -66,8 +66,8 @@ class Schema {
   /**
    * Wrap entities in an `FAQPage` JSON-LD block.
    *
-   * @param array  $entities Question entities for `mainEntity`.
-   * @param string $id       Optional `@id` for the block.
+   * @param array $entities Question entities for `mainEntity`.
+   * @param string $id Optional `@id` for the block.
    *
    * @return array|null FAQPage block, or null when there are no entities.
    */
@@ -94,8 +94,8 @@ class Schema {
   /**
    * Wrap entities in a `Product` JSON-LD block.
    *
-   * @param string $url      Product URL used for the `@id` (`URL#product`).
-   * @param array  $entities Entities for `mainEntity`.
+   * @param string $url Product URL used for the `@id` (`URL#product`).
+   * @param array $entities Entities for `mainEntity`.
    *
    * @return array|null Product block, or null when there are no entities.
    */
@@ -117,8 +117,8 @@ class Schema {
   /**
    * Build a `BreadcrumbList` block.
    *
-   * @param array  $trail Ordered trail, each item with `name` and optional `item` URL.
-   * @param string $id    Optional `@id` for the block.
+   * @param array $trail Ordered trail, each item with `name` and optional `item` URL.
+   * @param string $id Optional `@id` for the block.
    *
    * @return array|null BreadcrumbList block, or null when empty.
    */
@@ -265,7 +265,7 @@ class Schema {
     }
 
     if ( ! empty( $args['availability'] ) ) {
-      $availability = trim( (string) $args['availability'] );
+      $availability          = trim( (string) $args['availability'] );
       $block['availability'] = strpos( $availability, 'schema.org' ) !== false ? $availability : 'https://schema.org/' . ltrim( $availability, '/' );
     }
 
@@ -288,9 +288,9 @@ class Schema {
    * Build an `AggregateRating` block.
    *
    * @param float $ratingValue Average rating value.
-   * @param int   $reviewCount Number of reviews.
-   * @param int   $bestRating  Best rating value.
-   * @param int   $worstRating Worst rating value.
+   * @param int $reviewCount Number of reviews.
+   * @param int $bestRating Best rating value.
+   * @param int $worstRating Worst rating value.
    *
    * @return array|null AggregateRating block, or null when count is zero.
    */
@@ -381,7 +381,7 @@ class Schema {
    * Build a `Person` block.
    *
    * @param string $name Person name.
-   * @param string $url  Optional URL.
+   * @param string $url Optional URL.
    *
    * @return array|null Person block, or null when empty.
    */
@@ -407,7 +407,7 @@ class Schema {
   /**
    * Build an `ImageObject` block.
    *
-   * @param string $url     Image URL.
+   * @param string $url Image URL.
    * @param string $caption Optional caption.
    *
    * @return array|null ImageObject block, or null when URL is empty.
@@ -436,9 +436,9 @@ class Schema {
   /**
    * Build a `WebSite` block with optional `SearchAction`.
    *
-   * @param string $name               Site name.
-   * @param string $url                Site URL.
-   * @param string $searchUrlTemplate  Search URL template containing `{search_term_string}`.
+   * @param string $name Site name.
+   * @param string $url Site URL.
+   * @param string $searchUrlTemplate Search URL template containing `{search_term_string}`.
    *
    * @return array|null WebSite block, or null when name and URL are empty.
    */

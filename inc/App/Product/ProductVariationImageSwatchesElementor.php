@@ -773,7 +773,7 @@ class ProductVariationImageSwatchesElementor extends Widget_Base {
         'size_units' => array( 'px' ),
         'range'      => array( 'px' => array( 'min' => 0, 'max' => 50 ) ),
         'selectors'  => array(
-          '{{WRAPPER}} .jetexir-vis-summary'       => 'gap:{{SIZE}}{{UNIT}};',
+          '{{WRAPPER}} .jetexir-vis-summary'      => 'gap:{{SIZE}}{{UNIT}};',
           '{{WRAPPER}} .jetexir-vis-summary-meta' => 'gap:{{SIZE}}{{UNIT}};',
         ),
       )
