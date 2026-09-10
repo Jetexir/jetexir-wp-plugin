@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:             Jetexir
- * Plugin URI:              https://jetexir.ir
- * Donate link:             https://jetexir.ir/donate
+ * Plugin URI:              https://jetexir.com
+ * Donate link:             https://jetexir.com/donate
  * Description:             Jetexir, First plugin you need for your WooCommerce store.
  * Version:                 1.1
  * Author:                  Parsa Kafi
@@ -50,7 +50,7 @@ final class Jetexir {
     define( 'JETEXIR_PLUGIN_URL', plugins_url( '/', JETEXIR_PLUGIN_FILE_PATH ) );
     define( 'JETEXIR_INPUT_PREFIX', JETEXIR_PLUGIN_KEY . '_' );
     define( 'JETEXIR_CLASS_PREFIX', 'jetexir-' );
-    define( 'JETEXIR_WEBSITE', 'https://jetexir.ir' );
+    define( 'JETEXIR_WEBSITE', 'https://jetexir.com' );
 
     add_action( 'init', static function () {
       if ( ! function_exists( 'get_plugin_data' ) ) {

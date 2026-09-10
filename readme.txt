@@ -1,6 +1,6 @@
 === Jetexir for WooCommerce ===
 Contributors: parselearn
-Donate link: https://jetexir.ir/donate
+Donate link: https://jetexir.com/donate
 Tags: WooCommerce, Product, Cart, Checkout, Order
 Requires at least: 6.7
 Tested up to: 7.1
@@ -175,7 +175,7 @@ Yes. Your settings are stored in the WordPress options table and are preserved a
 - **Improved:** Added type casting (array/bool/int/string) to filter return values to prevent display/type errors.
 - **Added:** New plugin install/update routine that seeds default settings and tracks the plugin version.
 - **Added:** Configurable Product FAQ tab title, FAQ items filter, and FAQ tab priority filter.
-- **Added:** "More info" links for all add-ons now point to the Jetexir website (https://jetexir.ir).
+- **Added:** "More info" links for all add-ons now point to the Jetexir website (https://jetexir.com).
 - **Added:** Additional SVG attributes (`stroke`, `stroke-width`, `style`) to the media sanitizer.
 
 ### 1.0 - 2026-08-10
