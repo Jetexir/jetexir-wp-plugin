@@ -389,30 +389,25 @@ body.toplevel_page_#{variables.$plugin_key} {
           a {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 0;
             color: variables.$gray;
             padding: 5px 4px;
             border-bottom: 2px solid transparent;
-            transition: all 0.2s ease;
+            transition: gap 0.25s ease, color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
             filter: grayscale(1);
 
             &:focus, &:active, &:hover {
               outline: none;
               box-shadow: none;
-              color: variables.$primary;
-              border-color: variables.$primary;
               text-decoration: none;
-              filter: none;
+              gap: 6px;
             }
 
             &.jetexir-section-link-current {
               color: variables.$primary;
               border-color: variables.$primary;
               filter: none;
-
-              .jetexir-section-link-title {
-                font-weight: 600;
-              }
+              gap: 6px;
             }
 
             svg {
@@ -423,6 +418,21 @@ body.toplevel_page_#{variables.$plugin_key} {
 
             .jetexir-section-link-title {
               font-size: 0.9em;
+              font-weight: 600;
+              max-width: 0;
+              opacity: 0;
+              overflow: hidden;
+              white-space: nowrap;
+              transform: translateX(-4px);
+              transition: max-width 0.3s ease, opacity 0.25s ease, transform 0.3s ease;
+            }
+
+            &:focus, &:active, &:hover, &.jetexir-section-link-current {
+              .jetexir-section-link-title {
+                max-width: 200px;
+                opacity: 1;
+                transform: translateX(0);
+              }
             }
           }
         }

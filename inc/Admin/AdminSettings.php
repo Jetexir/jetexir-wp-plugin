@@ -702,9 +702,7 @@ class AdminSettings {
             'section' => $key
           ] ) ) . '" title="' . esc_html( $title . ' - ' . $section['desc'] ) . '" class="jetexir-section-link' . ( $isActive ? ' jetexir-section-link-current' : '' ) . '">';
         echo wp_kses( $icon, Sanitizing::svgAllowedTags() );
-        if ( $isActive ) {
-          echo '<span class="jetexir-section-link-title">' . esc_html( $title ) . '</span>';
-        }
+        echo '<span class="jetexir-section-link-title">' . esc_html( $title ) . '</span>';
         echo '</a>';
         echo '</li>';
       }

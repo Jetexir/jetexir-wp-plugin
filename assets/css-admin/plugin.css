@@ -2304,28 +2304,24 @@ body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li:not(:last-
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 0;
   color: #525252;
   padding: 5px 4px;
   border-bottom: 2px solid transparent;
-  transition: all 0.2s ease;
+  transition: gap 0.25s ease, color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
   filter: grayscale(1);
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:focus, body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:active, body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:hover {
   outline: none;
   box-shadow: none;
-  color: #873eff;
-  border-color: #873eff;
   text-decoration: none;
-  filter: none;
+  gap: 6px;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a.jetexir-section-link-current {
   color: #873eff;
   border-color: #873eff;
   filter: none;
-}
-body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a.jetexir-section-link-current .jetexir-section-link-title {
-  font-weight: 600;
+  gap: 6px;
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a svg {
   width: 20px;
@@ -2334,6 +2330,18 @@ body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a svg {
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a .jetexir-section-link-title {
   font-size: 0.9em;
+  font-weight: 600;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateX(-4px);
+  transition: max-width 0.3s ease, opacity 0.25s ease, transform 0.3s ease;
+}
+body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:focus .jetexir-section-link-title, body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:active .jetexir-section-link-title, body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a:hover .jetexir-section-link-title, body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links ul li a.jetexir-section-link-current .jetexir-section-link-title {
+  max-width: 200px;
+  opacity: 1;
+  transform: translateX(0);
 }
 body.toplevel_page_jetexir .jetexir-wrap .jetexir-section-links p {
   margin-top: 20px;
