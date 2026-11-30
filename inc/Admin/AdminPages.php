@@ -144,7 +144,7 @@ class AdminPages {
                title="<?php esc_html_e( 'Jetexir website', 'jetexir' ) ?>" class="jetexir-logo-wrap">
               <img src="<?php echo esc_url( Assets::url( 'images/jetexir.svg' ) ) ?>" alt="Logo" class="jetexir-logo">
               <span class="jetexir-logo-title">
-                <span><?php esc_html_e( 'Jetexir', 'jetexir' ); ?></span>
+                <span><?php esc_html_e( 'Jetexir', 'jetexir' ); ?> <span class="version"><?php echo JETEXIR_PLUGIN_VERSION ?></span></span>
                 <span><?php esc_html_e( 'for WooCommerce', 'jetexir' ); ?></span>
               </span>
             </a>
