@@ -157,9 +157,10 @@ Yes. Your settings are stored in the WordPress options table and are preserved a
 70. Addons page
 
 == Changelog ==
-### 1.2
+### 1.2 - 2026-09-10
 - **Added:** Product Review Booster optimizing native WooCommerce reviews with cached rating aggregates, lazy-loaded review list via AJAX, and zero frontend weight outside product pages.
 - **Added:** Product FAQ structured data with FAQPage JSON-LD schema for Google rich results and AI search engines.
+- **Improved:** Centralized the SVG allowlist and sanitization in a shared helper used by both output filtering and media uploads.
 
 ### 1.1 - 2026-09-03
 - **Added:** Product Extra Fields with priced options stored as cart item metadata and copied into order items.

@@ -1,16 +1,19 @@
 # Changelog
 
-## 1.2 - 2026-09-09
+## 1.2 - 2026-09-10
 
 **Add-ons & features**
 
 - Add Product Review Booster: performance layer for native WooCommerce reviews with cached rating aggregates (average, count, star distribution), lazy-loaded review list via AJAX, and conditional frontend loading (product pages only).
 - Add Product FAQ structured data: FAQPage JSON-LD schema output for Google rich results and AI search, with Schema helper class providing reusable schema.org entity builders (Question, Answer, FAQPage, Product, BreadcrumbList, Organization, and more).
--
+- Add add-on icons to the settings section links and reveal the active section title on hover/focus.
 
 **Quality & improvements**
 
--
+- Add an `SVG` helper that centralizes the SVG allowlist and sanitization shared by `wp_kses` output and media uploads.
+- Point all plugin metadata, admin links, and readme URLs at the new `jetexir.com` domain.
+- Regenerate POT/PO/MO translation files for the new 1.2 strings.
+- Reformat helper, template, and add-on code for consistent style.
 
 ## 1.1 - 2026-09-03
 
