@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Jetexir\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-10 13:25+0330\n"
-"PO-Revision-Date: 2026-09-10 13:27+0330\n"
+"POT-Creation-Date: 2026-12-01 00:00+0330\n"
+"PO-Revision-Date: 2026-12-01 00:01+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fa_IR\n"
@@ -31,7 +31,7 @@ msgstr "افزونه‌های جت‌اکسیر"
 
 #: inc/Addons/Addons.php:64
 msgid "To load the add-on initial hooks, the page refreshes."
-msgstr "برای فعال کردن کدهای (قلاب‌های) اولیه افزونه، صفحه به‌روز می‌شود."
+msgstr "برای بارگذاری هوک‌های اولیه افزونه، صفحه تازه‌سازی می‌شود."
 
 #: inc/Addons/Addons.php:88
 msgid "Addons settings saved."
@@ -62,12 +62,12 @@ msgid ""
 "Jetexir integrates with WooCommerce to help you further enhance your website. "
 "You can enable or disable these integrations below."
 msgstr ""
-"جت‌اکسیر با ووکامرس ادغام می‌شود تا به شما در بهبود بیشتر وب‌سایتتان کمک کند. "
-"می‌توانید این ادغام‌ها را در زیر فعال یا غیرفعال کنید."
+"جت‌اکسیر با ووکامرس ادغام می‌شود تا وب‌سایت را بهتر کند. این ادغام‌ها را در ادامه "
+"فعال یا غیرفعال کنید."
 
 #: inc/Addons/Addons.php:252
 msgid "Recommended"
-msgstr "توصیه شده"
+msgstr "پیشنهادی"
 
 #: inc/Addons/Addons.php:253 inc/Admin/AdminProduct.php:27
 #: inc/Admin/AdminProduct.php:56 inc/App/Product/ProductCall.php:213
@@ -139,7 +139,7 @@ msgstr "سئو"
 
 #: inc/Addons/Addons.php:264
 msgid "Utility"
-msgstr "سودمند"
+msgstr "کاربردی"
 
 #: inc/Addons/Addons.php:279
 msgid "Other addons"
@@ -156,7 +156,7 @@ msgstr "حذف"
 
 #: inc/Admin/AdminAssets.php:92
 msgid "Are you sure you want to delete this item(s)?"
-msgstr "آیا مطمئن هستید که می‌خواهید این مورد(ها) را حذف کنید؟"
+msgstr "مطمئن هستید که می‌خواهید این موارد را حذف کنید؟"
 
 #: inc/Admin/AdminAssets.php:93
 msgid "Click to copy this text."
@@ -164,11 +164,11 @@ msgstr "برای کپی کردن این متن کلیک کنید."
 
 #: inc/Admin/AdminCart.php:57
 msgid "Tools to enhance your WooCommerce cart"
-msgstr "ابزارهایی برای بهبود سبد خرید ووکامرس شما"
+msgstr "ابزارهایی برای بهبود سبد خرید ووکامرس"
 
 #: inc/Admin/AdminCheckout.php:57
 msgid "Tools to enhance your WooCommerce checkout"
-msgstr "ابزارهایی برای بهبود پرداخت ووکامرس شما"
+msgstr "ابزارهایی برای بهبود پرداخت ووکامرس"
 
 #: inc/Admin/AdminDashboard.php:27 inc/App/Tools/DashboardStyles.php:503
 #: inc/Plugin/Plugin.php:20
@@ -188,8 +188,8 @@ msgid ""
 "Jetexir is here to help you sell more in your store. To get started, go to the "
 "Addons tab and activate the required addons."
 msgstr ""
-"جت‌اکسیر اینجاست تا به شما در فروش بیشتر فروشگاهتان کمک کند. برای شروع، به تب "
-"افزونه‌ها بروید و افزونه‌های مورد نیاز را فعال کنید."
+"جت‌اکسیر کمک می‌کند در فروشگاهتان بیشتر بفروشید. برای شروع، به تب افزونه‌ها بروید و "
+"افزونه‌های لازم را فعال کنید."
 
 #: inc/Admin/AdminGeneral.php:23 inc/Admin/AdminGeneral.php:50
 #: inc/App/General/Styles.php:99 inc/App/Product/ProductFastSearch.php:221
@@ -203,7 +203,7 @@ msgstr "تنظیمات عمومی"
 
 #: inc/Admin/AdminOrder.php:63
 msgid "Tools to enhance your WooCommerce orders"
-msgstr "ابزارهایی برای بهبود سفارشات ووکامرس شما"
+msgstr "ابزارهایی برای بهبود سفارش‌های ووکامرس"
 
 #. Plugin Name of the plugin/theme
 #: inc/Admin/AdminPages.php:131 inc/Admin/AdminPages.php:147
@@ -220,7 +220,7 @@ msgstr "برای ووکامرس"
 
 #: inc/Admin/AdminProduct.php:57
 msgid "Tools to enhance your WooCommerce products"
-msgstr "ابزارهایی برای بهبود محصولات ووکامرس شما"
+msgstr "ابزارهایی برای بهبود محصولات ووکامرس"
 
 #: inc/Admin/AdminSettings.php:111
 msgid "Settings saved."
@@ -258,7 +258,7 @@ msgstr "گزینه‌های سفارشی‌سازی وردپرس"
 
 #: inc/Admin/AdminWordPress.php:75
 msgid "Tools to enhance your WordPress site"
-msgstr "ابزارهایی برای بهبود سایت وردپرس شما"
+msgstr "ابزارهایی برای بهبود سایت وردپرس"
 
 #: inc/App/AppAssets.php:32
 msgid "Your site does not have SSL support, For example: https://example.com"
@@ -276,7 +276,7 @@ msgstr "%s به سبد خرید اضافه شد."
 
 #: inc/App/Cart/CartToastNotices.php:136 inc/App/Cart/CartToastNotices.php:294
 msgid "Toast Notices"
-msgstr "اعلانی‌ها به‌عنوان توست"
+msgstr "اعلان‌های توست"
 
 #: inc/App/Cart/CartToastNotices.php:137
 msgid ""
@@ -292,14 +292,14 @@ msgstr "رفتار"
 
 #: inc/App/Cart/CartToastNotices.php:147
 msgid "Convert WooCommerce notices"
-msgstr "تبدیل اعلانی‌های ووکامرس"
+msgstr "تبدیل اعلان‌های ووکامرس"
 
 #: inc/App/Cart/CartToastNotices.php:148
 msgid ""
 "Turn default WooCommerce notices into toasts. Disable to keep native notices."
 msgstr ""
-"اعلانی‌های پیش‌فرض ووکامرس را به توست تبدیل کنید. غیرفعال کنید تا اعلانی‌های بومی "
-"باقی بمانند."
+"اعلان‌های پیش‌فرض ووکامرس را به توست تبدیل کنید. برای نگه داشتن اعلان‌های اصلی، "
+"غیرفعال کنید."
 
 #: inc/App/Cart/CartToastNotices.php:156 inc/App/Cart/FlyCart.php:315
 #: inc/App/Product/ProductSocialShare.php:304
@@ -333,7 +333,7 @@ msgstr "بسته شدن خودکار (ثانیه)"
 
 #: inc/App/Cart/CartToastNotices.php:171
 msgid "Seconds before a toast disappears. Set 0 to keep it until closed."
-msgstr "ثانیه‌هایی قبل از محو شدن توست. برای ماندگاری تا بسته شدن، 0 تنظیم کنید."
+msgstr "مدت نمایش توست به ثانیه. برای ماندن تا بستن دستی، 0 بگذارید."
 
 #: inc/App/Cart/CartToastNotices.php:184
 msgid "Show close button"
@@ -341,7 +341,7 @@ msgstr "نمایش دکمه بستن"
 
 #: inc/App/Cart/CartToastNotices.php:192
 msgid "Pause on hover"
-msgstr "توقف در شناوری موس"
+msgstr "مکث هنگام نگه داشتن موس"
 
 #: inc/App/Cart/CartToastNotices.php:200
 msgid "Edge offset"
@@ -349,7 +349,7 @@ msgstr "فاصله از لبه"
 
 #: inc/App/Cart/CartToastNotices.php:201
 msgid "Distance in pixels from the screen edge."
-msgstr "فاصله به پیکسل از لبه صفحه."
+msgstr "فاصله از لبه صفحه به پیکسل."
 
 #: inc/App/Cart/CartToastNotices.php:217
 msgid "View"
@@ -363,7 +363,7 @@ msgstr "سبک"
 
 #: inc/App/Cart/CartToastNotices.php:223
 msgid "Visual preset for the toast box."
-msgstr "پیش‌تنظیم بصری برای جعبه توست."
+msgstr "قالب ظاهری آماده برای کادر توست."
 
 #: inc/App/Cart/CartToastNotices.php:227 inc/App/Product/ProductSocialShare.php:430
 msgid "Default"
@@ -387,7 +387,7 @@ msgstr "رنگ اکسنت"
 
 #: inc/App/Cart/CartToastNotices.php:237
 msgid "Used for the side bar, icon and progress on the colored style."
-msgstr "برای نوار کناری، آیکون و نشانگر پیشرفت در سبک رنگی استفاده می‌شود."
+msgstr "در سبک رنگی، برای نوار کناری، آیکون و نوار پیشرفت استفاده می‌شود."
 
 #: inc/App/Cart/CartToastNotices.php:244
 #: inc/App/Product/ProductVariationImageSwatchesElementor.php:395
@@ -422,14 +422,14 @@ msgstr ""
 
 #: inc/App/Cart/CartToastNotices.php:296
 msgid "Notices"
-msgstr "اعلانی‌ها"
+msgstr "اعلان‌ها"
 
 #: inc/App/Cart/FlyCart.php:44 inc/App/Cart/FlyCart.php:71
 #: inc/App/Order/FirstOrderCoupon.php:446 inc/App/Product/ProductCompare.php:222
 #: inc/App/Product/ProductWishList.php:163 inc/AppHelper/DataTableUI.php:25
 #: inc/AppHelper/DataTableUI.php:129
 msgid "Security code is not valid, page will be refreshed."
-msgstr "کد امنیتی معتبر نیست، صفحه به‌روز خواهد شد."
+msgstr "کد امنیتی معتبر نیست، صفحه تازه‌سازی می‌شود."
 
 #: inc/App/Cart/FlyCart.php:83
 msgid "Loading..."
@@ -437,7 +437,7 @@ msgstr "در حال بارگذاری..."
 
 #: inc/App/Cart/FlyCart.php:89 inc/App/Cart/FlyCart.php:344
 msgid "Your cart is currently empty!"
-msgstr "سبد خرید شما در حال حاضر خالی است!"
+msgstr "سبد خرید شما خالی است!"
 
 #: inc/App/Cart/FlyCart.php:125 inc/App/Product/ProductQuantity.php:706
 msgid "Reduce quantity"
@@ -452,7 +452,7 @@ msgstr "افزایش مقدار"
 #: inc/App/Cart/FlyCart.php:156 inc/App/Cart/FlyCart.php:361
 #: inc/App/Cart/FlyCart.php:376 inc/App/Cart/MenuCart.php:190
 msgid "Subtotal"
-msgstr "جمع جزئی"
+msgstr "جمع جزء"
 
 #: inc/App/Cart/FlyCart.php:159
 msgid "Discount"
@@ -469,7 +469,7 @@ msgstr "سبد خرید شناور"
 
 #: inc/App/Cart/FlyCart.php:304
 msgid "Slide-in floating cart"
-msgstr ""
+msgstr "سبد خرید شناور کشویی"
 
 #: inc/App/Cart/FlyCart.php:310
 msgid "Fly Cart Icon"
@@ -550,7 +550,7 @@ msgstr "دکمه پرداخت"
 
 #: inc/App/Cart/FlyCart.php:440
 msgid "Reload cart"
-msgstr "بارگذاری دوباره سبد خرید"
+msgstr "بارگذاری مجدد سبد خرید"
 
 #: inc/App/Cart/FlyCart.php:441
 msgid "Reload the shopping cart after the page opens."
@@ -615,15 +615,15 @@ msgstr "موارد"
 #: inc/App/Cart/MenuCart.php:93 inc/App/Cart/MenuCart.php:107
 #: inc/App/Cart/MenuCart.php:114 inc/App/Cart/MenuCart.php:221
 msgid "Menu Cart"
-msgstr "فهرست سبد خرید"
+msgstr "سبد خرید منو"
 
 #: inc/App/Cart/MenuCart.php:108 inc/App/Cart/MenuCart.php:222
 msgid "Display a cart icon with item count in your site menu."
-msgstr "نماد سبد خرید را با تعداد اقلام در منوی سایت خود نمایش دهید."
+msgstr "نماد سبد خرید را با تعداد اقلام در منوی سایت نمایش دهید."
 
 #: inc/App/Cart/MenuCart.php:119
 msgid "Select the menu(s) to display the Menu Cart"
-msgstr "فهرست(ها) را برای نمایش سبد خرید انتخاب کنید"
+msgstr "منوها را برای نمایش سبد خرید انتخاب کنید"
 
 #: inc/App/Cart/MenuCart.php:133
 msgid "Hide empty cart"
@@ -631,23 +631,23 @@ msgstr "پنهان کردن سبد خرید خالی"
 
 #: inc/App/Cart/MenuCart.php:141
 msgid "Hide on cart & checkout page"
-msgstr "پنهان شدن در صفحه سبد خرید و پرداخت"
+msgstr "پنهان کردن در صفحه سبد خرید و پرداخت"
 
 #: inc/App/Cart/MenuCart.php:149
 msgid "Add menu styles"
-msgstr "افزودن سبک‌های فهرست"
+msgstr "افزودن سبک‌های منو"
 
 #: inc/App/Cart/MenuCart.php:150
 msgid "Styles to better display the menu"
-msgstr "سبک‌ها برای نمایش بهتر فهرست"
+msgstr "سبک‌ها برای نمایش بهتر منو"
 
 #: inc/App/Cart/MenuCart.php:161
 msgid "Menu Cart content"
-msgstr "محتوای فهرست سبد خرید"
+msgstr "محتوای سبد خرید منو"
 
 #: inc/App/Cart/MenuCart.php:174
 msgid "Menu content"
-msgstr "محتوای فهرست"
+msgstr "محتوای منو"
 
 #: inc/App/Cart/MenuCart.php:177
 msgid "Products count"
@@ -699,7 +699,7 @@ msgstr "فیلد یافت نشد!"
 #: inc/App/Tools/AnnouncementBarTools.php:240
 #, php-format
 msgid "%s field is empty!"
-msgstr "%s فیلد خالی است!"
+msgstr "فیلد %s خالی است!"
 
 #: inc/App/Checkout/CheckoutFields.php:326 inc/App/Checkout/CheckoutFields.php:462
 #: inc/App/Checkout/CheckoutFields.php:579
@@ -773,7 +773,7 @@ msgstr "نوع"
 
 #: inc/App/Checkout/CheckoutFields.php:463 inc/App/Order/OrderStatus.php:429
 msgid "Use english alphabetic characters"
-msgstr "از حروف الفبای انگلیسی استفاده کنید"
+msgstr "فقط از حروف انگلیسی استفاده کنید"
 
 #: inc/App/Checkout/CheckoutFields.php:472 inc/App/Checkout/CheckoutFields.php:580
 msgid "Label"
@@ -785,7 +785,7 @@ msgstr "جایگذار"
 
 #: inc/App/Checkout/CheckoutFields.php:484
 msgid "Default Value"
-msgstr "مقدار پیش فرض"
+msgstr "مقدار پیش‌فرض"
 
 #: inc/App/Checkout/CheckoutFields.php:490
 msgid "CSS Class"
@@ -793,7 +793,7 @@ msgstr "کلاس CSS"
 
 #: inc/App/Checkout/CheckoutFields.php:491
 msgid "Separate with space"
-msgstr "با فضای خالی جدا کنید"
+msgstr "با فاصله از هم جدا کنید"
 
 #: inc/App/Checkout/CheckoutFields.php:497
 msgid "Validation"
@@ -819,7 +819,7 @@ msgstr "مورد نیاز"
 
 #: inc/App/Checkout/CheckoutFields.php:536
 msgid "Display in Emails"
-msgstr "نمايش در ايميل‌ها"
+msgstr "نمایش در ایمیل‌ها"
 
 #: inc/App/Checkout/CheckoutFields.php:546
 msgid "Display in Order Detail Pages"
@@ -886,7 +886,7 @@ msgstr "نوع صفحه پرداخت"
 
 #: inc/App/Checkout/CheckoutFields.php:667
 msgid "Classic"
-msgstr "کلاسيک"
+msgstr "کلاسیک"
 
 #: inc/App/Checkout/CheckoutFields.php:668
 msgid "Blocks"
@@ -927,7 +927,7 @@ msgstr "فعال کردن حالت اشکال‌زدایی"
 msgid ""
 "By enabling this option, the uncompressed version of the JS and CSS files will "
 "be loaded."
-msgstr "با فعال کردن این گزینه، نسخه فشرده نشده فایل‌های JS و CSS بارگذاری می‌شود."
+msgstr "با فعال کردن این گزینه، نسخه غیرفشرده فایل‌های JS و CSS بارگذاری می‌شود."
 
 #: inc/App/General/Debug.php:45
 msgid "Debug"
@@ -990,12 +990,12 @@ msgstr "عناصر"
 #: inc/App/General/Styles.php:215 inc/App/General/Styles.php:573
 #: inc/App/General/Styles.php:789
 msgid "Hover text color"
-msgstr "رنگ متن بالا آمدن موس"
+msgstr "رنگ متن هنگام هاور"
 
 #: inc/App/General/Styles.php:265 inc/App/General/Styles.php:623
 #: inc/App/General/Styles.php:839
 msgid "Hover background color"
-msgstr "رنگ پس‌زمینه بالا آمدن موس"
+msgstr "رنگ پس‌زمینه هنگام هاور"
 
 #: inc/App/General/Styles.php:290 inc/App/General/Styles.php:456
 #: inc/App/General/Styles.php:648 inc/App/General/Styles.php:864
@@ -1009,7 +1009,7 @@ msgstr "رنگ حاشیه"
 #: inc/App/General/Styles.php:315 inc/App/General/Styles.php:673
 #: inc/App/General/Styles.php:889
 msgid "Hover border color"
-msgstr "رنگ حاشیه بالا آمدن موس"
+msgstr "رنگ حاشیه هنگام هاور"
 
 #: inc/App/General/Styles.php:340 inc/App/General/Styles.php:481
 #: inc/App/General/Styles.php:698 inc/App/General/Styles.php:914
@@ -1023,7 +1023,7 @@ msgstr "عرض حاشیه"
 
 #: inc/App/General/Styles.php:401
 msgid "Input box"
-msgstr "جعبه ورودی"
+msgstr "کادر ورودی"
 
 #: inc/App/General/Styles.php:543
 msgid "Primary Button"
@@ -1031,7 +1031,7 @@ msgstr "دکمه اصلی"
 
 #: inc/App/General/Styles.php:759
 msgid "Secondary Button"
-msgstr "دکمه دومی"
+msgstr "دکمه دوم"
 
 #: inc/App/General/Styles.php:974
 msgid "General Styles"
@@ -1055,7 +1055,7 @@ msgstr "تخفیف اولین سفارش"
 
 #: inc/App/Order/FirstOrderCoupon.php:270
 msgid "Only for customers without any processing/completed order."
-msgstr "فقط برای مشتریانی که هیچ سفارش در حال پردازش/تکمیل‌شده‌ای ندارند."
+msgstr "فقط برای مشتریانی که هیچ سفارش در حال پردازش یا تکمیل‌شده ندارند."
 
 #: inc/App/Order/FirstOrderCoupon.php:405 inc/App/Order/FirstOrderCoupon.php:426
 #: inc/App/Order/FirstOrderCoupon.php:456
@@ -1104,7 +1104,7 @@ msgstr "برگه پیشنهاد"
 
 #: inc/App/Order/FirstOrderCoupon.php:532
 msgid "Show the first-order discount offer sheet to eligible customers."
-msgstr "برگه پیشنهاد تخفیف اولین سفارش را به مشتریان واجد شرایط نمایش دهید."
+msgstr "پیشنهاد تخفیف اولین سفارش را به مشتریان واجد شرایط نشان دهید."
 
 #: inc/App/Order/FirstOrderCoupon.php:541
 msgid "Coupon offer modal title."
@@ -1132,11 +1132,11 @@ msgstr "نمایش در صفحات"
 
 #: inc/App/Order/FirstOrderCoupon.php:559
 msgid "Choose where to display the coupon offer sheet."
-msgstr "انتخاب کنید که برگه پیشنهاد کوپن در کجا نمایش داده شود."
+msgstr "انتخاب کنید پیشنهاد کوپن کجا نمایش داده شود."
 
 #: inc/App/Order/FirstOrderCoupon.php:587
 msgid "Offer a discount coupon to customers placing their very first order."
-msgstr "به مشتریانی که اولین سفارش خود را ثبت می‌کنند، کوپن تخفیف ارائه دهید."
+msgstr "به مشتریانی که برای اولین بار سفارش می‌دهند کوپن تخفیف بدهید."
 
 #: inc/App/Order/OrderNumber.php:73 inc/App/Order/OrderNumber.php:374
 msgid "Order Number"
@@ -1230,7 +1230,7 @@ msgstr "پیگیری سفارش از طریق شماره سفارشی"
 
 #: inc/App/Order/OrderNumber.php:340
 msgid "Apply for all orders"
-msgstr "برای همه سفارشات اقدام کنید"
+msgstr "اعمال برای همه سفارش‌ها"
 
 #: inc/App/Order/OrderNumber.php:347
 msgid "Update all order numbers based on the new settings."
@@ -1242,7 +1242,7 @@ msgstr "به‌روزرسانی تمام شماره‌های سفارش"
 
 #: inc/App/Order/OrderNumber.php:375
 msgid "Generate custom sequential or formatted order numbers for your store."
-msgstr "شماره سفارش‌های سفارشی متوالی یا قالب‌بندی‌شده برای فروشگاه شما تولید کنید."
+msgstr "برای فروشگاه شماره سفارش ترتیبی یا قالب‌بندی‌شده بسازید."
 
 #. translators: %s: Order status name
 #: inc/App/Order/OrderStatus.php:90
@@ -1419,11 +1419,11 @@ msgstr "برای قیمت تماس بگیرید"
 
 #: inc/App/Product/ProductCall.php:212
 msgid "Show a Call button on products that have no price set."
-msgstr "نمایش دکمه تماس روی محصولاتی که قیمتی برای آن‌ها تنظیم نشده است."
+msgstr "در محصولاتی که قیمت ندارند دکمه تماس را نشان دهید."
 
 #: inc/App/Product/ProductCompare.php:53 inc/App/Product/ProductCompare.php:190
 msgid "Your product compare list is empty"
-msgstr "لیست مقایسه محصولات شما خالی است"
+msgstr "لیست مقایسه محصول خالی است"
 
 #: inc/App/Product/ProductCompare.php:122
 #: inc/App/Product/ProductVariationImageSwatches.php:148
@@ -1439,7 +1439,7 @@ msgstr "مقایسه"
 
 #: inc/App/Product/ProductCompare.php:322
 msgid "It is not possible to add more than %number% product to the comparison."
-msgstr "اضافه کردن بیش از %number% محصول به مقایسه امکان‌پذیر نیست."
+msgstr "نمی‌توانید بیش از %number% محصول را با هم مقایسه کنید."
 
 #: inc/App/Product/ProductCompare.php:329
 msgid "Product Compare"
@@ -1508,8 +1508,7 @@ msgstr "ویژگی‌های محصول"
 msgid ""
 "Your product attributes is empty, Add attribute in \"Products > Attributes\" "
 "menu."
-msgstr ""
-"ویژگی‌های محصول شما خالی است، ویژگی را در منوی «محصولات > ویژگی‌ها» اضافه کنید."
+msgstr "ویژگی محصول خالی است، در منوی «محصولات > ویژگی‌ها» ویژگی اضافه کنید."
 
 #: inc/App/Product/ProductCompare.php:458
 msgid "Product compare"
@@ -1521,9 +1520,7 @@ msgstr "مقایسه محصولات"
 
 #: inc/App/Product/ProductCompare.php:471
 msgid "Let customers compare products side by side on a dedicated compare page."
-msgstr ""
-"به مشتریان اجازه دهید محصولات را در یک صفحه مقایسه اختصاصی در کنار هم مقایسه "
-"کنند."
+msgstr "مشتریان می‌توانند محصولات را در یک صفحه مقایسه اختصاصی کنار هم مقایسه کنند."
 
 #: inc/App/Product/ProductExtraFields.php:145
 msgid "Choose an option"
@@ -1606,7 +1603,7 @@ msgstr ""
 
 #: inc/App/Product/ProductExtraFields.php:824
 msgid "Fixed price added to the cart when this text field is filled in."
-msgstr "قیمت ثابتی که هنگام پر کردن این فیلد متنی به سبد خرید اضافه می‌شود."
+msgstr "وقتی این فیلد متنی پر شود، این قیمت ثابت به سبد خرید اضافه می‌شود."
 
 #: inc/App/Product/ProductExtraFields.php:836
 msgid "Product Categories"
@@ -1776,7 +1773,7 @@ msgstr "در حال جستجو..."
 #: inc/App/Product/ProductFastSearch.php:86
 #: inc/App/Product/ProductReviewBooster.php:376
 msgid "Security check failed, please refresh the page."
-msgstr "بررسی امنیتی ناموفق بود، لطفاً صفحه را بازخوانی کنید."
+msgstr "بررسی امنیتی موفق نبود، لطفاً صفحه را تازه‌سازی کنید."
 
 #: inc/App/Product/ProductFastSearch.php:215
 #: inc/App/Product/ProductFastSearch.php:323
@@ -1802,7 +1799,7 @@ msgstr "حداقل کاراکتر"
 
 #: inc/App/Product/ProductFastSearch.php:236
 msgid "Start searching after this many typed characters."
-msgstr "پس از این تعداد کاراکتر تایپ شده، جستجو شروع شود."
+msgstr "بعد از تایپ این تعداد کاراکتر، جستجو شروع شود."
 
 #: inc/App/Product/ProductFastSearch.php:249
 msgid "Results limit"
@@ -1810,7 +1807,7 @@ msgstr "محدودیت نتایج"
 
 #: inc/App/Product/ProductFastSearch.php:250
 msgid "Maximum number of results shown in the dropdown."
-msgstr "حداکثر تعداد نتایج نمایش داده شده در منوی کشویی."
+msgstr "حداکثر تعداد نتایج در منوی کشویی."
 
 #: inc/App/Product/ProductFastSearch.php:263
 msgid "Search in"
@@ -1818,7 +1815,7 @@ msgstr "جستجو در"
 
 #: inc/App/Product/ProductFastSearch.php:264
 msgid "Select the content types to include in live results."
-msgstr "انواع محتوا را برای گنجاندن در نتایج زنده انتخاب کنید."
+msgstr "انتخاب کنید چه نوع محتوایی در نتایج زنده باشد."
 
 #: inc/App/Product/ProductFastSearch.php:287
 msgid "Show thumbnail"
@@ -1948,7 +1945,7 @@ msgstr "مقدار گام برای این تنوع محصول را وارد کن
 
 #: inc/App/Product/ProductQuantity.php:458
 msgid "You have reached the maximum number of items in your cart for this product."
-msgstr "شما به حداکثر تعداد اقلام موجود در سبد خرید خود برای این محصول رسیده‌اید."
+msgstr "به حداکثر تعداد این محصول در سبد خرید رسیده‌اید."
 
 #: inc/App/Product/ProductQuantity.php:580
 msgid "The maximum value changes based on the minimum and step."
@@ -2055,7 +2052,7 @@ msgstr "تعداد محصول"
 
 #: inc/App/Product/ProductQuantity.php:920
 msgid "Add quantity stepper buttons with min, max, and step limits."
-msgstr "افزودن دکمه‌های تنظیم تعداد با محدودیت‌های حداقل، حداکثر و گام."
+msgstr "دکمه‌های کم و زیاد تعداد با محدودیت حداقل، حداکثر و گام."
 
 #: inc/App/Product/ProductRelated.php:176 inc/App/Product/ProductRelated.php:234
 #: inc/App/Product/ProductRelated.php:253 inc/App/Product/ProductRelated.php:254
@@ -2101,7 +2098,7 @@ msgstr "آخرین تغییر"
 
 #: inc/App/Product/ProductRelated.php:265
 msgid "Menu order"
-msgstr "ترتیب فهرست"
+msgstr "ترتیب منو"
 
 #: inc/App/Product/ProductRelated.php:267
 msgid "None"
@@ -2125,7 +2122,7 @@ msgstr "نزولی"
 
 #: inc/App/Product/ProductRelated.php:290
 msgid "Display related products by"
-msgstr "نمايش محصولات مرتبط براساس"
+msgstr "نمایش محصولات مرتبط براساس"
 
 #: inc/App/Product/ProductRelated.php:295
 #: inc/App/Tools/AnnouncementBarTools.php:444
@@ -2138,7 +2135,7 @@ msgstr "مستثنی کردن دسته‌ها"
 
 #: inc/App/Product/ProductRelated.php:313
 msgid "Choose the categories to exclude from the related products section."
-msgstr "دسته‌هایی را که می‌خواهید از بخش محصولات مرتبط حذف کنید، انتخاب کنید."
+msgstr "انتخاب کنید کدام دسته‌ها در بخش محصولات مرتبط نباشند."
 
 #: inc/App/Product/ProductRelated.php:322
 #: inc/App/Tools/AnnouncementBarTools.php:445
@@ -2289,7 +2286,7 @@ msgstr "هنوز نظری وجود ندارد."
 
 #: inc/App/Product/ProductReviewBooster.php:677
 msgid "Could not load reviews. Please try again."
-msgstr "بارگذاری نظرات ممکن نشد. لطفاً دوباره تلاش کنید."
+msgstr "نظرات بارگذاری نشد. لطفاً دوباره تلاش کنید."
 
 #: inc/App/Product/ProductReviewBooster.php:678
 msgid "Verified owner"
